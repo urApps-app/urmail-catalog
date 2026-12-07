@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-07T14:45:32Z",
+  "publisher": "urmail-official",
+  "plugins": [
+    {
+      "id": "urmail-ai",
+      "name": "AI Mail Assistant",
+      "kind": "plugin",
+      "publisher": "urmail-official",
+      "description": "Privacy-first AI assistant for email reading, writing, and phishing analysis supporting OpenAI-compatible gateways, Anthropic, Azure OpenAI, and local Ollama.",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "digest": "sha256:9c5cb4526157ba990f3ab331c71f5fcd5e056ba8c703d8321fe0946326598ca2",
+          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v1.0.0/urmail-ai.urplug",
+          "signature": "yW08nr2EsUwwTd4QYlPLPgYtlABBUSRqpSIVgw09OsT9GGwniGeyggY3vDzclvzMa1lIuCE9+ltN1fWagG0iDA==",
+          "published_at": "2026-12-07T14:45:32Z",
+          "compatibility": {
+            "host_abi": "^2.0.0",
+            "host_api": "^1.0.0",
+            "urmail_version": ">=1.0.0 <2.0.0",
+            "tested_up_to": "1.0.0"
+          },
+          "host_capabilities": [
+            "core:api@1",
+            "core:kv@1",
+            "net:http@1"
+          ],
+          "scopes": [],
+          "delegated_scopes": [],
+          "allowed_hosts": [
+            "*"
+          ],
+          "hooks": [],
+          "routes": []
+        }
+      ]
+    },
+    {
+      "id": "external-mail",
+      "name": "External Mail Sync",
+      "kind": "plugin",
+      "publisher": "urmail-official",
+      "description": "Connect and synchronize external mailboxes via Gmail API, Microsoft Graph API, and generic IMAP/SMTP with BYO OAuth, periodic incremental sync, and unified inbox aggregation.",
+      "releases": [
+        {
+          "version": "1.1.2",
+          "digest": "sha256:e8471544e01f08e6070d51a3d602a8862e1ab89dd78830e6504d38665c90563d",
+          "download_url": "https://github.com/urApps-app/urmail-plugin-external-mail/releases/download/v1.0.0/external-mail.urplug",
+          "signature": "1CaD3N/GzZ3vw9VoO5MXQn++cTwiAuEbmKzAhBpspakhLBIdMwQ2nshsdmtNzEqPIRUhGVLb+9kCkjpEGofeAQ==",
+          "published_at": "2026-12-07T14:45:32Z",
+          "compatibility": {
+            "host_abi": "^2.0.0",
+            "host_api": "^1.0.0",
+            "urmail_version": ">=1.0.0 <2.0.0",
+            "tested_up_to": "1.0.0"
+          },
+          "host_capabilities": [
+            "core:api@1",
+            "core:kv@1",
+            "net:http@1",
+            "net:imap_smtp@1"
+          ],
+          "scopes": [],
+          "delegated_scopes": [],
+          "allowed_hosts": [
+            "*"
+          ],
+          "hooks": [],
+          "routes": []
+        }
+      ]
+    },
+    {
+      "id": "telegram-bot",
+      "name": "Telegram Bot",
+      "kind": "plugin",
+      "publisher": "urmail-official",
+      "description": "Official urMail.cn Telegram Bot plugin: real-time new email notifications, on-demand AI summaries, quick actions, reply/compose, Push 2FA approvals, admin alerts, and platform ops status.",
+      "releases": [
+        {
+          "version": "2.1.0",
+          "digest": "sha256:ebb4f20c56a3d0e32a57a10b897900c6bbbd049cc68276aee1b59d9ad6ad8dbd",
+          "download_url": "https://github.com/urApps-app/urmail-plugin-telegram-bot/releases/download/v1.0.0/telegram-bot.urplug",
+          "signature": "QOUpwGGRV50uI547yzz25QLYAscEY0knj38+fdIsLJUgbGZXziCT0MAHbCj6VsftwRZYChrs3dL1o8ttQ6xeAA==",
+          "published_at": "2026-12-07T14:45:32Z",
+          "compatibility": {
+            "host_abi": "^2.0.0",
+            "host_api": "^1.0.0",
+            "urmail_version": ">=1.0.0 <2.0.0",
+            "tested_up_to": "1.0.0"
+          },
+          "host_capabilities": [
+            "core:api@1",
+            "core:kv@1",
+            "net:http@1"
+          ],
+          "scopes": [
+            "ops:read",
+            "alerts:read"
+          ],
+          "delegated_scopes": [
+            "mail:read",
+            "mail:send",
+            "ai:summarize",
+            "auth:challenge:respond"
+          ],
+          "allowed_hosts": [
+            "api.telegram.org"
+          ],
+          "hooks": [],
+          "routes": [
+            {
+              "path_prefix": "/hooks/telegram/webhook",
+              "kind": "http",
+              "auth": "public"
+            },
+            {
+              "path_prefix": "/tg-app",
+              "kind": "static",
+              "auth": "public"
+            },
+            {
+              "path_prefix": "/tg-app/api",
+              "kind": "http",
+              "auth": "plugin_session"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "themes": [
+    {
+      "id": "frost",
+      "name": "Frost",
+      "kind": "theme",
+      "theme_type": "skin",
+      "publisher": "urmail-official",
+      "description": "Cool modern enterprise webmail theme with glacier blue accents, sharp corners, and floating card layout.",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "digest": "sha256:a55c522dcea860eca2492c2932cebc1951e74d7ce3ceb230a9f95bf4f48ffa65",
+          "download_url": "https://github.com/urApps-app/urmail-theme-frost/releases/download/v1.0.0/frost.urtheme",
+          "signature": "S5W7aRpkBTXzPaN6v8TVq5yylUMFtBHGznEMTSpWBdDIZW7gQ2OJvv7FPmoHKdwysD4tBXmIqySyUa8eezbuDA==",
+          "published_at": "2026-12-07T14:45:32Z",
+          "compatibility": {
+            "webmail_api": "^1.1.0",
+            "theme_sdk": "^1.0.0",
+            "urmail_version": "*"
+          }
+        }
+      ]
+    }
+  ]
+}
