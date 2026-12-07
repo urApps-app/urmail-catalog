@@ -63,7 +63,10 @@ def main() -> None:
                 "delegated_scopes": m.get("delegated_scopes", []),
                 "allowed_hosts": m.get("allowed_hosts", []),
                 "hooks": m.get("hooks", []),
-                "routes": m.get("routes", []),
+                "routes": [
+                    r["path_prefix"] if isinstance(r, dict) else r
+                    for r in m.get("routes", [])
+                ],
             }],
         })
 
