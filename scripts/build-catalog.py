@@ -44,7 +44,7 @@ def main() -> None:
     plugins = []
     for archive_path, gh_repo in plugin_specs:
         m, digest, sig = inspect_archive(archive_path)
-        download_url = f"https://github.com/{gh_repo}/releases/download/v1.0.0/{archive_path.name}"
+        download_url = f"https://github.com/{gh_repo}/releases/download/v{m['version']}/{archive_path.name}"
         plugins.append({
             "id": m["id"],
             "name": m.get("name", m["id"]),
@@ -70,7 +70,7 @@ def main() -> None:
     themes = []
     for archive_path, gh_repo in theme_specs:
         m, digest, sig = inspect_archive(archive_path)
-        download_url = f"https://github.com/{gh_repo}/releases/download/v1.0.0/{archive_path.name}"
+        download_url = f"https://github.com/{gh_repo}/releases/download/v{m['version']}/{archive_path.name}"
         themes.append({
             "id": m["id"],
             "name": m.get("name", m["id"]),
