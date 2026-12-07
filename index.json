@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-07T17:06:48Z",
+  "generated_at": "2026-12-07T17:13:34Z",
   "publisher": "urmail-official",
   "plugins": [
     {
@@ -15,7 +15,7 @@
           "digest": "sha256:7e9be9f571203f53910e1a7f76c1255f6579e0319d9d37cee514ea1b96d25658",
           "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v1.1.1/urmail-ai.urplug",
           "signature": "HjAiZgX0u8cPqUWg8xVbU3NkJX/OJNKUvbm4sWpio6tHjaTwpxtOJAsuKJrfOD6Df2AngiSgzeEnfgD5BsoFAw==",
-          "published_at": "2026-12-07T17:06:48Z",
+          "published_at": "2026-12-07T17:13:34Z",
           "compatibility": {
             "host_abi": "^2.0.0",
             "host_api": "^1.0.0",
@@ -51,7 +51,7 @@
           "digest": "sha256:4f7a2f0293586f118447bdee89c9d250c6aa234cd411d388424d880e00113c6c",
           "download_url": "https://github.com/urApps-app/urmail-plugin-external-mail/releases/download/v1.2.1/external-mail.urplug",
           "signature": "jAHMICQwdn71noQTMXRx1tjEideJ65QU+xlNoumBgmbAAW0wRPnoZq+FIvl5MqC+XNFeQ1VFRPwWijLLYbkdBg==",
-          "published_at": "2026-12-07T17:06:48Z",
+          "published_at": "2026-12-07T17:13:34Z",
           "compatibility": {
             "host_abi": "^2.0.0",
             "host_api": "^1.0.0",
@@ -89,7 +89,7 @@
           "digest": "sha256:c172e3993adf02a7cc84dcfcfb8a56df4a56591294add5f877d75086401205b7",
           "download_url": "https://github.com/urApps-app/urmail-plugin-telegram-bot/releases/download/v2.2.1/telegram-bot.urplug",
           "signature": "gTB0V9UcETM4nYDPv2KpowpOz9iGJqJ8O8FiqVOtQrgJV8g8AqdS9U8DdCDPxw8r/C7guGdQgPodFmDt8YNSCQ==",
-          "published_at": "2026-12-07T17:06:48Z",
+          "published_at": "2026-12-07T17:13:34Z",
           "compatibility": {
             "host_abi": "^2.0.0",
             "host_api": "^1.0.0",
@@ -138,7 +138,7 @@
           "digest": "sha256:ee37abe26c79dd94d0af155ceef3e47193ff10f04c36ad527708a0c963016bc4",
           "download_url": "https://github.com/urApps-app/urmail-theme-frost/releases/download/v1.1.1/frost.urtheme",
           "signature": "IyfzIbesv/ZvEXLEx1xP02gMGNgh7ZcHpdXdwBJOapmmabmnO/mvSoji8pXzAONwxqZmH8N/qRRyNr3vSJaSDQ==",
-          "published_at": "2026-12-07T17:06:48Z",
+          "published_at": "2026-12-07T17:13:34Z",
           "compatibility": {
             "webmail_api": "^1.1.0",
             "theme_sdk": "^1.0.0",
