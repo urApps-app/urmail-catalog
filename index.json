@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T15:57:21Z",
+  "generated_at": "2026-12-08T15:57:24Z",
   "publisher": "urmail-official",
   "plugins": [
     {
@@ -9,7 +9,46 @@
       "kind": "plugin",
       "publisher": "urmail-official",
       "description": "Privacy-first AI assistant for email reading, writing, and phishing analysis supporting OpenAI-compatible gateways, Anthropic, Azure OpenAI, and local Ollama.",
+      "i18n": {
+        "zh-CN": {
+          "name": "AI 邮件助手",
+          "description": "隐私优先的 AI 邮件助手，支持阅读摘要、辅助撰写与钓鱼风险分析，兼容 OpenAI 协议网关、Anthropic、Azure OpenAI 与本地 Ollama。",
+          "readme": "支持平台统一配置或个人 BYOK 密钥，在阅读、撰写邮件及首页工作台提供智能摘要、起草回复与按需钓鱼检测。"
+        },
+        "en": {
+          "name": "AI Mail Assistant",
+          "description": "Privacy-first AI assistant for email reading, writing, and phishing analysis supporting OpenAI-compatible gateways, Anthropic, Azure OpenAI, and local Ollama.",
+          "readme": "Supports platform-wide configuration or personal BYOK keys, delivering email summarization, reply drafting, and on-demand phishing analysis in workspace mail and home."
+        }
+      },
       "releases": [
+        {
+          "version": "2.1.0",
+          "digest": "sha256:7cf0fc5e5e7a4c0be4400b036e68bcae4de20ccd06708dc6036b3d0a267b2a14",
+          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v2.1.0/urmail-ai.urplug",
+          "signature": "IkkVIq0l8B3+vgyV8YGAR8JNQt6hQis7tZgNEVil6+LTLoQGtcmEeKZz8EOaNP1X3uLuQj6KnePxVuM/A/inCg==",
+          "published_at": "2026-12-08T15:57:24Z",
+          "compatibility": {
+            "host_abi": "^2.0.0",
+            "host_api": "^1.0.0",
+            "urmail_version": ">=1.0.0 <2.0.0",
+            "tested_up_to": "1.0.0"
+          },
+          "host_capabilities": [
+            "core:api@1",
+            "core:kv@1",
+            "net:http@1"
+          ],
+          "scopes": [],
+          "delegated_scopes": [
+            "mail:read"
+          ],
+          "allowed_hosts": [
+            "*"
+          ],
+          "hooks": [],
+          "routes": []
+        },
         {
           "version": "2.0.0",
           "digest": "sha256:3304d6f92d9812d751bae8e7f375a54db5c19b7c0bedc52cd4f22811c219f7a6",
