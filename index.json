@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T13:57:38Z",
+  "generated_at": "2026-12-08T14:04:25Z",
   "publisher": "urmail-official",
   "plugins": [
     {
@@ -10,6 +10,33 @@
       "publisher": "urmail-official",
       "description": "Privacy-first AI assistant for email reading, writing, and phishing analysis supporting OpenAI-compatible gateways, Anthropic, Azure OpenAI, and local Ollama.",
       "releases": [
+        {
+          "version": "1.2.2",
+          "digest": "sha256:a0eb565544c2e955b86b52654710f562661c51cb5318ef31fa4587732904271c",
+          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v1.2.2/urmail-ai.urplug",
+          "signature": "RJZrmnoIBc3PuZ0J4zePvJqU8oIpVoIc0nrSdXIvDX1TzwODnudVwVJY+kqaShDta07DfZMYygeyepmZ6Gm1Bw==",
+          "published_at": "2026-12-08T14:04:25Z",
+          "compatibility": {
+            "host_abi": "^2.0.0",
+            "host_api": "^1.0.0",
+            "urmail_version": ">=1.0.0 <2.0.0",
+            "tested_up_to": "1.0.0"
+          },
+          "host_capabilities": [
+            "core:api@1",
+            "core:kv@1",
+            "net:http@1"
+          ],
+          "scopes": [],
+          "delegated_scopes": [
+            "mail:read"
+          ],
+          "allowed_hosts": [
+            "*"
+          ],
+          "hooks": [],
+          "routes": []
+        },
         {
           "version": "1.2.1",
           "digest": "sha256:314e14ba2b9548982a72dc9d3c8b98c8cc2020eddb6a71c8f14aa4873273a362",
