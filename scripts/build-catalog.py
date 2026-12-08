@@ -134,6 +134,10 @@ def upsert_extension(
         entry["theme_type"] = m.get("theme_type", "skin")
     entry["publisher"] = m.get("publisher", "urmail-official")
     entry["description"] = m.get("description", "")
+    if isinstance(m.get("i18n"), dict) and m["i18n"]:
+        entry["i18n"] = m["i18n"]
+    elif existing_entry and isinstance(existing_entry.get("i18n"), dict) and existing_entry["i18n"]:
+        entry["i18n"] = existing_entry["i18n"]
     entry["releases"] = merged_releases
 
     if existing_entry is not None:
