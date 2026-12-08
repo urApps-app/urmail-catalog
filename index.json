@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T15:58:53Z",
+  "generated_at": "2026-12-08T16:00:39Z",
   "publisher": "urmail-official",
   "plugins": [
     {
@@ -27,7 +27,7 @@
           "digest": "sha256:7cf0fc5e5e7a4c0be4400b036e68bcae4de20ccd06708dc6036b3d0a267b2a14",
           "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v2.1.0/urmail-ai.urplug",
           "signature": "IkkVIq0l8B3+vgyV8YGAR8JNQt6hQis7tZgNEVil6+LTLoQGtcmEeKZz8EOaNP1X3uLuQj6KnePxVuM/A/inCg==",
-          "published_at": "2026-12-08T15:57:24Z",
+          "published_at": "2026-12-08T16:00:39Z",
           "compatibility": {
             "host_abi": "^2.0.0",
             "host_api": "^1.0.0",
