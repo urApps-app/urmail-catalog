@@ -81,6 +81,10 @@ def build_release_entry(
     }
 
 
+def _release_without_published_at(rel: dict[str, Any]) -> dict[str, Any]:
+    return {k: v for k, v in rel.items() if k != "published_at"}
+
+
 def merge_releases(
     existing_releases: list[dict[str, Any]],
     new_releases: list[dict[str, Any]],
@@ -93,6 +97,8 @@ def merge_releases(
     for rel in new_releases:
         ver = rel.get("version")
         if ver:
+            if ver in by_version and _release_without_published_at(by_version[ver]) == _release_without_published_at(rel):
+                continue
             by_version[ver] = rel
     return sorted(
         by_version.values(),
@@ -188,17 +194,27 @@ def main() -> None:
     sig_path = out_dir / "index.json.sig"
     now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
+    existing_on_disk: dict[str, Any] | None = load_existing_index(index_path) if index_path.exists() else None
+
     if args.upsert_archive:
         if not args.repo or not args.kind:
             parser.error("--upsert-archive requires --repo and --kind")
         archive_path = pathlib.Path(args.upsert_archive).resolve()
-        existing = load_existing_index(index_path)
+        existing = existing_on_disk if existing_on_disk is not None else load_existing_index(index_path)
         plugins = list(existing.get("plugins", []))
         themes = list(existing.get("themes", []))
         if args.kind == "plugin":
             plugins = upsert_extension(plugins, "plugin", archive_path, args.repo, now, merge_existing=True)
         else:
             themes = upsert_extension(themes, "theme", archive_path, args.repo, now, merge_existing=True)
+        if (
+            index_path.exists()
+            and (not args.key or sig_path.exists())
+            and plugins == existing.get("plugins", [])
+            and themes == existing.get("themes", [])
+        ):
+            print(f"no changes to {index_path}")
+            return
         index_obj = {
             "schema_version": existing.get("schema_version", 1),
             "generated_at": now,
@@ -217,11 +233,12 @@ def main() -> None:
             (root / "themes/frost/dist/frost.urtheme", "urApps-app/urmail-theme-frost"),
         ]
 
-        if args.merge_existing and index_path.exists():
-            existing = load_existing_index(index_path)
+        if args.merge_existing and existing_on_disk is not None:
+            existing = existing_on_disk
             plugins = list(existing.get("plugins", []))
             themes = list(existing.get("themes", []))
         else:
+            existing = existing_on_disk
             plugins = []
             themes = []
 
@@ -229,6 +246,16 @@ def main() -> None:
             plugins = upsert_extension(plugins, "plugin", archive_path, gh_repo, now, merge_existing=args.merge_existing)
         for archive_path, gh_repo in theme_specs:
             themes = upsert_extension(themes, "theme", archive_path, gh_repo, now, merge_existing=args.merge_existing)
+
+        if (
+            existing is not None
+            and index_path.exists()
+            and (not args.key or sig_path.exists())
+            and plugins == existing.get("plugins", [])
+            and themes == existing.get("themes", [])
+        ):
+            print(f"no changes to {index_path}")
+            return
 
         index_obj = {
             "schema_version": 1,
