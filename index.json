@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T15:57:24Z",
+  "generated_at": "2026-12-08T15:58:11Z",
   "publisher": "urmail-official",
   "plugins": [
     {
@@ -331,7 +331,56 @@
       "kind": "plugin",
       "publisher": "urmail-official",
       "description": "Official urMail.cn Telegram Bot plugin: real-time new email notifications, on-demand AI summaries, quick actions, reply/compose, Push 2FA approvals, admin alerts, and platform ops status.",
+      "i18n": {
+        "zh-CN": {
+          "name": "Telegram 机器人",
+          "description": "官方 urMail.cn Telegram 机器人插件：实时新邮件通知、按需 AI 摘要、快捷操作、回复/撰写邮件、推送 2FA 审批、管理员告警及平台运维状态。",
+          "readme": "在控制台配置来自 @BotFather 的 Bot Token 并测试连接后，成员即可在工作台设置中生成一次性绑定码，将个人邮箱与 Telegram 账号绑定，接收新邮件通知、AI 摘要、2FA 登录审批与快捷回复。"
+        },
+        "en": {
+          "name": "Telegram Bot",
+          "description": "Official urMail.cn Telegram Bot plugin: real-time new email notifications, on-demand AI summaries, quick actions, reply/compose, Push 2FA approvals, admin alerts, and platform ops status.",
+          "readme": "Configure a Bot Token from @BotFather in Console and test the connection. Mailbox users can then generate a one-time link code in Workspace Settings to receive real-time email notifications, AI summaries, 2FA login approvals, and quick reply actions."
+        }
+      },
       "releases": [
+        {
+          "version": "2.6.0",
+          "digest": "sha256:f9319f23741474068b2b08d3d73a1f8821fcc431a46985687ce32776f39e84c4",
+          "download_url": "https://github.com/urApps-app/urmail-plugin-telegram-bot/releases/download/v2.6.0/telegram-bot.urplug",
+          "signature": "Z0+Wfs2esPJmyRymxKr3baYEK1cRHbAVkQ3o/M8Rsc42Rt3lM6xfa3S7IRa9JZMLfBr/MM4oSUfFaxUJ6zCrAg==",
+          "published_at": "2026-12-08T15:58:11Z",
+          "compatibility": {
+            "host_abi": "^2.0.0",
+            "host_api": "^1.0.0",
+            "urmail_version": ">=1.0.0 <2.0.0",
+            "tested_up_to": "1.0.0"
+          },
+          "host_capabilities": [
+            "core:api@1",
+            "core:kv@1",
+            "net:http@1"
+          ],
+          "scopes": [
+            "ops:read",
+            "alerts:read"
+          ],
+          "delegated_scopes": [
+            "mail:read",
+            "mail:send",
+            "ai:summarize",
+            "auth:challenge:respond"
+          ],
+          "allowed_hosts": [
+            "api.telegram.org"
+          ],
+          "hooks": [],
+          "routes": [
+            "/hooks/telegram/webhook",
+            "/tg-app",
+            "/tg-app/api"
+          ]
+        },
         {
           "version": "2.5.0",
           "digest": "sha256:1b7c8dd200c48126149fb20adb56d6c31a68f46489d45bc5a94466b3bd5bf91a",
