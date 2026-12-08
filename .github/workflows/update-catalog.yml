@@ -1,0 +1,99 @@
+name: Update urmail-catalog
+
+on:
+  repository_dispatch:
+    types: [extension-released]
+  workflow_dispatch:
+    inputs:
+      repo:
+        description: "GitHub repository (owner/repo)"
+        required: true
+        type: string
+      tag:
+        description: "Release tag (e.g. v1.2.1)"
+        required: true
+        type: string
+      kind:
+        description: "Extension kind (plugin or theme)"
+        required: true
+        type: choice
+        options:
+          - plugin
+          - theme
+      asset:
+        description: "Release asset filename (e.g. urmail-ai.urplug)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  update-catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout urmail-catalog
+        uses: actions/checkout@v4
+
+      - name: Resolve dispatch parameters
+        id: params
+        run: |
+          if [ "${{ github.event_name }}" = "repository_dispatch" ]; then
+            echo "repo=${{ github.event.client_payload.repo }}" >> "$GITHUB_OUTPUT"
+            echo "tag=${{ github.event.client_payload.tag }}" >> "$GITHUB_OUTPUT"
+            echo "kind=${{ github.event.client_payload.kind }}" >> "$GITHUB_OUTPUT"
+            echo "asset=${{ github.event.client_payload.asset }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "repo=${{ inputs.repo }}" >> "$GITHUB_OUTPUT"
+            echo "tag=${{ inputs.tag }}" >> "$GITHUB_OUTPUT"
+            echo "kind=${{ inputs.kind }}" >> "$GITHUB_OUTPUT"
+            echo "asset=${{ inputs.asset }}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Download release asset
+        run: |
+          URL="https://github.com/${{ steps.params.outputs.repo }}/releases/download/${{ steps.params.outputs.tag }}/${{ steps.params.outputs.asset }}"
+          echo "Downloading ${URL}"
+          curl -fsSL -L -o "/tmp/${{ steps.params.outputs.asset }}" "${URL}"
+
+      - name: Clone urmail for urmailctl
+        run: git clone --depth 1 https://github.com/urApps-app/urmail.git /tmp/urmail
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: /tmp/urmail/go.mod
+
+      - name: Build urmailctl
+        run: (cd /tmp/urmail && go build -o /tmp/urmailctl ./cmd/urmailctl)
+
+      - name: Upsert extension and sign catalog
+        env:
+          URMAIL_OFFICIAL_SIGNING_KEY: ${{ secrets.URMAIL_OFFICIAL_SIGNING_KEY }}
+        run: |
+          if [ -z "${URMAIL_OFFICIAL_SIGNING_KEY}" ]; then
+            echo "URMAIL_OFFICIAL_SIGNING_KEY secret is not set" >&2
+            exit 1
+          fi
+          printf '%s\n' "${URMAIL_OFFICIAL_SIGNING_KEY}" > /tmp/signing.key
+          chmod 600 /tmp/signing.key
+          python3 scripts/build-catalog.py \
+            --out-dir . \
+            --urmailctl /tmp/urmailctl \
+            --key /tmp/signing.key \
+            --upsert-archive "/tmp/${{ steps.params.outputs.asset }}" \
+            --repo "${{ steps.params.outputs.repo }}" \
+            --kind "${{ steps.params.outputs.kind }}"
+          rm -f /tmp/signing.key
+
+      - name: Commit and push updated catalog
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.json index.json.sig
+          if git diff --cached --quiet; then
+            echo "No changes to index.json or index.json.sig"
+            exit 0
+          fi
+          git commit -m "chore(catalog): upsert ${{ steps.params.outputs.repo }}@${{ steps.params.outputs.tag }}"
+          git push
