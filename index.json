@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T08:33:38Z",
+  "generated_at": "2026-12-08T10:13:42Z",
   "publisher": "urmail-official",
   "plugins": [
     {
@@ -140,6 +140,43 @@
       "publisher": "urmail-official",
       "description": "Official urMail.cn Telegram Bot plugin: real-time new email notifications, on-demand AI summaries, quick actions, reply/compose, Push 2FA approvals, admin alerts, and platform ops status.",
       "releases": [
+        {
+          "version": "2.4.0",
+          "digest": "sha256:e43b8f6d1900df9a3582a8ae3d39da762490256812a11fb675d2e5467d52e64c",
+          "download_url": "https://github.com/urApps-app/urmail-plugin-telegram-bot/releases/download/v2.4.0/telegram-bot.urplug",
+          "signature": "LWuUtjAiv7+s4pnC7mNCLCJ5fTN06hLG+D0hdBtSk8IRpfck/4aFjDiXCr/T3wfAN9qD4y/Ahj0OziGROrXEAg==",
+          "published_at": "2026-12-08T10:13:42Z",
+          "compatibility": {
+            "host_abi": "^2.0.0",
+            "host_api": "^1.0.0",
+            "urmail_version": ">=1.0.0 <2.0.0",
+            "tested_up_to": "1.0.0"
+          },
+          "host_capabilities": [
+            "core:api@1",
+            "core:kv@1",
+            "net:http@1"
+          ],
+          "scopes": [
+            "ops:read",
+            "alerts:read"
+          ],
+          "delegated_scopes": [
+            "mail:read",
+            "mail:send",
+            "ai:summarize",
+            "auth:challenge:respond"
+          ],
+          "allowed_hosts": [
+            "api.telegram.org"
+          ],
+          "hooks": [],
+          "routes": [
+            "/hooks/telegram/webhook",
+            "/tg-app",
+            "/tg-app/api"
+          ]
+        },
         {
           "version": "2.3.1",
           "digest": "sha256:5a678db3733af73320506ed5b6d6f602ada46bec5eff8461c7cc8921037596fc",
