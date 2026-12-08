@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T15:16:50Z",
+  "generated_at": "2026-12-08T15:20:25Z",
   "publisher": "urmail-official",
   "plugins": [
     {
@@ -100,6 +100,35 @@
       "publisher": "urmail-official",
       "description": "Connect and synchronize external mailboxes via Gmail API, Microsoft Graph API, and generic IMAP/SMTP with BYO OAuth, periodic incremental sync, and unified inbox aggregation.",
       "releases": [
+        {
+          "version": "2.0.0",
+          "digest": "sha256:98f0f20c77f256d7bfc23d77ff8f29d78e8ffdad86355d195952c2012334f253",
+          "download_url": "https://github.com/urApps-app/urmail-plugin-external-mail/releases/download/v2.0.0/external-mail.urplug",
+          "signature": "wYrVul6m8qgzH93+uW56v4qKS6QU5F7ACrfACWUTGYay03fhNhKXli6dSdN4ElvDJ6S+I7wPryBIk4+TiGG1Dw==",
+          "published_at": "2026-12-08T15:20:25Z",
+          "compatibility": {
+            "host_abi": "^2.0.0",
+            "host_api": "^1.0.0",
+            "urmail_version": ">=1.0.0 <2.0.0",
+            "tested_up_to": "1.0.0"
+          },
+          "host_capabilities": [
+            "core:api@1",
+            "core:kv@1",
+            "net:http@1",
+            "net:imap_smtp@1"
+          ],
+          "scopes": [],
+          "delegated_scopes": [
+            "mail:read",
+            "mail:write"
+          ],
+          "allowed_hosts": [
+            "*"
+          ],
+          "hooks": [],
+          "routes": []
+        },
         {
           "version": "1.3.2",
           "digest": "sha256:68579ad027f38f0c3a8ae763a631de7870afd256ebf340af32313db85d377081",
