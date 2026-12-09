@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T15:40:59Z",
+  "generated_at": "2026-12-09T15:41:12Z",
   "publisher": "urmail-official",
   "plugins": [
     {
@@ -604,6 +604,44 @@
         "locales_dir": "i18n"
       },
       "releases": [
+        {
+          "version": "3.0.1",
+          "digest": "sha256:af9de3d1876dcdf9c7cca5d801bba64f914ef11aedfabc83e54f7005ad7f8a05",
+          "download_url": "https://github.com/urApps-app/urmail-plugin-telegram-bot/releases/download/v3.0.1/telegram-bot.urplug",
+          "signature": "C5Y0OE6BrKbQvC3qsWYpbQHqASexOe8smZclsfsr4cTnFR2Fy/qWl5RgEyJwKE14ob5sKdO9Iha8kCXUrJ3fAg==",
+          "published_at": "2026-12-09T15:41:12Z",
+          "compatibility": {
+            "host_abi": "^2.0.0",
+            "host_api": "^1.0.0",
+            "core_sdk": "^2.0.0",
+            "urmail_version": ">=1.0.0 <2.0.0",
+            "tested_up_to": "1.2.0"
+          },
+          "host_capabilities": [
+            "core:api@1",
+            "core:kv@1",
+            "net:http@1"
+          ],
+          "scopes": [
+            "ops:read",
+            "alerts:read"
+          ],
+          "delegated_scopes": [
+            "mail:read",
+            "mail:send",
+            "ai:summarize",
+            "auth:challenge:respond"
+          ],
+          "allowed_hosts": [
+            "api.telegram.org"
+          ],
+          "hooks": [],
+          "routes": [
+            "/hooks/telegram/webhook",
+            "/tg-app",
+            "/tg-app/api"
+          ]
+        },
         {
           "version": "3.0.0",
           "digest": "sha256:b49b1a8656f1dbf06ae9611dd61eaa7c0dedca93b78398885f1be4fb50a92d23",
