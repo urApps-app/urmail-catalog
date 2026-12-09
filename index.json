@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T15:04:30Z",
+  "generated_at": "2026-12-09T15:07:25Z",
   "publisher": "urmail-official",
   "plugins": [
     {
@@ -10,18 +10,38 @@
       "publisher": "urmail-official",
       "description": "Privacy-first AI assistant for email reading, writing, and phishing analysis supporting OpenAI-compatible gateways, Anthropic, Azure OpenAI, and local Ollama.",
       "i18n": {
-        "zh-CN": {
-          "name": "AI 邮件助手",
-          "description": "隐私优先的 AI 邮件助手，支持阅读摘要、辅助撰写与钓鱼风险分析，兼容 OpenAI 协议网关、Anthropic、Azure OpenAI 与本地 Ollama。",
-          "readme": "支持平台统一配置或个人 BYOK 密钥，在阅读、撰写邮件及首页工作台提供智能摘要、起草回复与按需钓鱼检测。"
-        },
-        "en": {
-          "name": "AI Mail Assistant",
-          "description": "Privacy-first AI assistant for email reading, writing, and phishing analysis supporting OpenAI-compatible gateways, Anthropic, Azure OpenAI, and local Ollama.",
-          "readme": "Supports platform-wide configuration or personal BYOK keys, delivering email summarization, reply drafting, and on-demand phishing analysis in workspace mail and home."
-        }
+        "textdomain": "plugin:urmail-ai",
+        "locales_dir": "i18n"
       },
       "releases": [
+        {
+          "version": "3.0.0",
+          "digest": "sha256:2971850dfce3947ba9123065548cfa6962dfc97c3204bac4ba9be42a27aabd8b",
+          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v3.0.0/urmail-ai.urplug",
+          "signature": "l4abSJ+C/daNzw+cbwAtRjILHu/0/sYplkOyWYvstzSRq9OmioW6jMFVLv+50ooSC9ASm6eKAT/P5Poaz5NmDg==",
+          "published_at": "2026-12-09T15:07:25Z",
+          "compatibility": {
+            "host_abi": "^2.0.0",
+            "host_api": "^1.0.0",
+            "core_sdk": "^2.0.0",
+            "urmail_version": ">=1.0.0 <2.0.0",
+            "tested_up_to": "1.2.0"
+          },
+          "host_capabilities": [
+            "core:api@1",
+            "core:kv@1",
+            "net:http@1"
+          ],
+          "scopes": [],
+          "delegated_scopes": [
+            "mail:read"
+          ],
+          "allowed_hosts": [
+            "*"
+          ],
+          "hooks": [],
+          "routes": []
+        },
         {
           "version": "2.2.1",
           "digest": "sha256:6ced05f6af8f37dd3cb6511d212283e3092d2340a1b1b7593995662475691b56",
