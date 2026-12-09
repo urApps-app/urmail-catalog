@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T13:57:45Z",
+  "generated_at": "2026-12-09T15:04:16Z",
   "publisher": "urmail-official",
   "plugins": [
     {
@@ -779,22 +779,25 @@
       "id": "frost",
       "name": "Frost",
       "kind": "theme",
-      "theme_type": "theme",
+      "theme_type": "skin",
       "publisher": "urmail-official",
       "description": "Cool modern enterprise workspace theme with glacier blue accents, sharp corners, and floating card layout.",
       "i18n": {
-        "zh-CN": {
-          "name": "Frost 极光",
-          "description": "清冷现代的企业级工作台主题，采用冰川蓝点缀、利落边角与悬浮卡片布局。",
-          "readme": "Frost 极光主题为 urMail 带来清冽的冬日磨砂玻璃质感、精致中英文排版（Inter 与苹方/思源黑体）以及浅色/深色自适应对比度。支持工作台（/workspace）与经典 Webmail 双壳层、三套风格变体（冰川蓝、北欧岩灰、极光青），并提供主色调覆盖与侧边栏宽度自定义选项。"
-        },
-        "en": {
-          "name": "Frost",
-          "description": "Cool modern enterprise workspace theme with glacier blue accents, sharp corners, and floating card layout.",
-          "readme": "Frost brings crisp winter glassmorphism, refined Inter & CJK typography, and adaptive light/dark contrast to urMail. Designed for both Workspace and classic Webmail shells, it includes three style variations (Glacier, Nordic Slate, Arctic Teal) plus customizable accent color override and sidebar width."
-        }
+        "textdomain": "theme:frost",
+        "locales_dir": "i18n"
       },
       "releases": [
+        {
+          "version": "3.0.0",
+          "digest": "sha256:e046bb2d9f272ad69a3232b26511dc8b180e029c0b1b109f0ae4c27d81a572dd",
+          "download_url": "https://github.com/urApps-app/urmail-theme-frost/releases/download/v3.0.0/frost.urtheme",
+          "signature": "Wy9BZBezRusT4QzOU+VWMretTN2j5SGIL10abXKgpsEolesYQvEq9KZxQHibNWhSAWAFiRi1etiroyeRRhaJBA==",
+          "published_at": "2026-12-09T15:04:16Z",
+          "compatibility": {
+            "core_sdk": "^2.0.0",
+            "urmail_version": "*"
+          }
+        },
         {
           "version": "2.2.0",
           "digest": "sha256:af157693e73f88251d400b897f6602a0cd4e02a12a0d03dd8af44bb32e28e5ed",
