@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T13:32:41Z",
+  "generated_at": "2026-12-09T13:32:45Z",
   "publisher": "urmail-official",
   "plugins": [
     {
@@ -730,15 +730,27 @@
         "zh-CN": {
           "name": "Frost 极光",
           "description": "清冷现代的企业级工作台主题，采用冰川蓝点缀、利落边角与悬浮卡片布局。",
-          "readme": "Frost 极光主题为 urMail.cn 带来清冽的冬日磨砂玻璃质感、精致中英文排版（Inter 与苹方/思源黑体）以及浅色/深色自适应对比度。支持工作台（/workspace）与经典 Webmail 双壳层、三套风格变体（冰川蓝、北欧岩灰、极光青），并提供主色调覆盖与侧边栏宽度自定义选项。"
+          "readme": "Frost 极光主题为 urMail 带来清冽的冬日磨砂玻璃质感、精致中英文排版（Inter 与苹方/思源黑体）以及浅色/深色自适应对比度。支持工作台（/workspace）与经典 Webmail 双壳层、三套风格变体（冰川蓝、北欧岩灰、极光青），并提供主色调覆盖与侧边栏宽度自定义选项。"
         },
         "en": {
           "name": "Frost",
           "description": "Cool modern enterprise workspace theme with glacier blue accents, sharp corners, and floating card layout.",
-          "readme": "Frost brings crisp winter glassmorphism, refined Inter & CJK typography, and adaptive light/dark contrast to urMail.cn. Designed for both Workspace and classic Webmail shells, it includes three style variations (Glacier, Nordic Slate, Arctic Teal) plus customizable accent color override and sidebar width."
+          "readme": "Frost brings crisp winter glassmorphism, refined Inter & CJK typography, and adaptive light/dark contrast to urMail. Designed for both Workspace and classic Webmail shells, it includes three style variations (Glacier, Nordic Slate, Arctic Teal) plus customizable accent color override and sidebar width."
         }
       },
       "releases": [
+        {
+          "version": "2.2.0",
+          "digest": "sha256:af157693e73f88251d400b897f6602a0cd4e02a12a0d03dd8af44bb32e28e5ed",
+          "download_url": "https://github.com/urApps-app/urmail-theme-frost/releases/download/v2.2.0/frost.urtheme",
+          "signature": "uU3aEjbI+Lp6XGGVkdhZ/4UyR8KPH5dxkq8pbRtQVOLXdk4pcMmojN6nmiAoptmMovQ421gFkF77ZACm+k0cAg==",
+          "published_at": "2026-12-09T13:32:45Z",
+          "compatibility": {
+            "webmail_api": "^1.2.0",
+            "theme_sdk": "^1.0.0",
+            "urmail_version": "*"
+          }
+        },
         {
           "version": "2.1.0",
           "digest": "sha256:476bbbf46f5a14c32e155ce549cccbf8b54cea68b7ea8d06fc5958b4a99ba682",
