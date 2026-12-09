@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T15:07:25Z",
+  "generated_at": "2026-12-09T15:07:47Z",
   "publisher": "urmail-official",
   "plugins": [
     {
@@ -267,18 +267,40 @@
       "publisher": "urmail-official",
       "description": "Connect and synchronize external mailboxes via Gmail API, Microsoft Graph API, and generic IMAP/SMTP with BYO OAuth, periodic incremental sync, and unified inbox aggregation.",
       "i18n": {
-        "zh-CN": {
-          "name": "外部邮箱聚合同步",
-          "description": "通过 Gmail API、Microsoft Graph API 与通用 IMAP/SMTP 连接外部邮箱，支持 BYO OAuth、定时增量同步与统一收件箱聚合。",
-          "readme": "支持通过 Gmail API、Microsoft Graph API 或通用 IMAP/SMTP 连接多个外部邮箱，提供 BYO OAuth 2.0 授权、后台定时增量同步、附件下载与统一收件箱聚合视图。"
-        },
-        "en": {
-          "name": "External Mail Sync",
-          "description": "Connect and synchronize external mailboxes via Gmail API, Microsoft Graph API, and generic IMAP/SMTP with BYO OAuth, periodic incremental sync, and unified inbox aggregation.",
-          "readme": "Connect multiple external mailboxes via Gmail API, Microsoft Graph API, or generic IMAP/SMTP with BYO OAuth 2.0, periodic incremental background sync, attachment downloads, and a unified inbox view."
-        }
+        "textdomain": "plugin:external-mail",
+        "locales_dir": "i18n"
       },
       "releases": [
+        {
+          "version": "3.0.0",
+          "digest": "sha256:3d7ec430cd3969652d2266bc46a1767ca9f459ca67f6b07a3aae970dd45209b5",
+          "download_url": "https://github.com/urApps-app/urmail-plugin-external-mail/releases/download/v3.0.0/external-mail.urplug",
+          "signature": "3UPFoKxZAa8YkkzDGYQ1UROWbjAiDrK1y6TGfS5bG/Ezg3l/wBxcqKQ5Sy76rOnqrv1QwIEkSuIkhjMNLgkUBg==",
+          "published_at": "2026-12-09T15:07:47Z",
+          "compatibility": {
+            "host_abi": "^2.0.0",
+            "host_api": "^1.0.0",
+            "core_sdk": "^2.0.0",
+            "urmail_version": ">=1.0.0 <2.0.0",
+            "tested_up_to": "1.2.0"
+          },
+          "host_capabilities": [
+            "core:api@1",
+            "core:kv@1",
+            "net:http@1",
+            "net:imap_smtp@1"
+          ],
+          "scopes": [],
+          "delegated_scopes": [
+            "mail:read",
+            "mail:write"
+          ],
+          "allowed_hosts": [
+            "*"
+          ],
+          "hooks": [],
+          "routes": []
+        },
         {
           "version": "2.2.1",
           "digest": "sha256:7c66527ced2def1c3add5cf46ba6ed9a8a3b0b351dd07a8ede5aabefbac0906a",
