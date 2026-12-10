@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-10T01:40:45Z",
+  "generated_at": "2026-12-10T01:40:48Z",
   "publisher": "urmail-official",
   "plugins": [
     {
@@ -606,10 +606,10 @@
       "releases": [
         {
           "version": "3.0.1",
-          "digest": "sha256:af9de3d1876dcdf9c7cca5d801bba64f914ef11aedfabc83e54f7005ad7f8a05",
+          "digest": "sha256:c3d3f9aa6d8b772cda9178b2d441d9e89209463a4e09c9d9ed27d5302f746fee",
           "download_url": "https://github.com/urApps-app/urmail-plugin-telegram-bot/releases/download/v3.0.1/telegram-bot.urplug",
-          "signature": "C5Y0OE6BrKbQvC3qsWYpbQHqASexOe8smZclsfsr4cTnFR2Fy/qWl5RgEyJwKE14ob5sKdO9Iha8kCXUrJ3fAg==",
-          "published_at": "2026-12-09T15:41:12Z",
+          "signature": "fdzUW8CgCJ1iDHDg1mnTQ/f8h1NFZV3G1J1QviHahW04BNqqxazVwa3QmGY96+Sy3qerx6IQDg18lLTiXR0IBQ==",
+          "published_at": "2026-12-10T01:40:48Z",
           "compatibility": {
             "host_abi": "^2.0.0",
             "host_api": "^1.0.0",
