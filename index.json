@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-10T01:40:27Z",
+  "generated_at": "2026-12-10T01:40:45Z",
   "publisher": "urmail-official",
   "plugins": [
     {
@@ -301,10 +301,10 @@
       "releases": [
         {
           "version": "3.0.1",
-          "digest": "sha256:83e9f1a824948693189db0f0f1148c2bd4931c7119f9e43fbb60af19fbfc3504",
+          "digest": "sha256:2cec59d5338098d235e9d24ef47108188edb113f4aba4ddd4f30ac11d3b469b4",
           "download_url": "https://github.com/urApps-app/urmail-plugin-external-mail/releases/download/v3.0.1/external-mail.urplug",
-          "signature": "B5YamfR1ubLh9EHkPtyViy/5Adz2NKtUWGwDxhsYz9b3WD5y7WCmC1HAgTBye+lVtHcA39CbwCWG7G4ClowfBw==",
-          "published_at": "2026-12-09T15:40:05Z",
+          "signature": "vVUzodabNQWUOMq/8CFX7ySopfO5U/GiyzYoXLZovhfU3EyoP3qY9HVSTa480HpKAIJpwaXf6W5jVxZTVOm8Aw==",
+          "published_at": "2026-12-10T01:40:45Z",
           "compatibility": {
             "host_abi": "^2.0.0",
             "host_api": "^1.0.0",
