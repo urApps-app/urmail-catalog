@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-10T02:29:29Z",
+  "generated_at": "2026-12-10T02:29:46Z",
   "publisher": "urmail-official",
   "plugins": [
     {
@@ -1043,6 +1043,17 @@
         "locales_dir": "i18n"
       },
       "releases": [
+        {
+          "version": "3.0.3",
+          "digest": "sha256:a4c59df12cb9373508bc587e0d8f58573f096644f8bc1479f83a432c7f6d9749",
+          "download_url": "https://github.com/urApps-app/urmail-theme-frost/releases/download/v3.0.3/frost.urtheme",
+          "signature": "Hi0UPmyIeOg9pkxiN3CnBAHLxNx3vZbt8dtqyNhN63v24qCuv1KbTlz/XWZPuhno08rqVx2AuSYgz4adsV2eDg==",
+          "published_at": "2026-12-10T02:29:46Z",
+          "compatibility": {
+            "core_sdk": "^2.0.0",
+            "urmail_version": "*"
+          }
+        },
         {
           "version": "3.0.2",
           "digest": "sha256:8be3c6eecff2bada0b4e34237956efd128a5c9d6a79a51ba27de622f2e4795f1",
