@@ -1,6 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-10T05:28:57Z",
+  "sequence": 1,
+  "generated_at": "2026-12-10T13:48:01Z",
+  "expires_at": "2027-06-08T13:48:01Z",
   "publisher": "urmail-official",
   "plugins": [
     {
@@ -14,6 +16,48 @@
         "locales_dir": "i18n"
       },
       "releases": [
+        {
+          "version": "3.1.0",
+          "digest": "sha256:de62a0763596d4954cb82d95240ee9857d4aa2c720da8a21f0912079961386c7",
+          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v3.1.0/urmail-ai.urplug",
+          "signature": "j//N4hSJasDclICCYQzK27BOvXg09CdRRG+x4dVZsebO5EOVH34f+yy4/7Y1xOK5j6NAmSbMGQXoLl6mVtD6AA==",
+          "published_at": "2026-12-10T13:48:01Z",
+          "compatibility": {
+            "host_abi": "^2.0.0",
+            "host_api": "^1.0.0",
+            "core_sdk": "^2.0.0",
+            "urmail_version": ">=1.0.0 <2.0.0",
+            "tested_up_to": "1.2.0",
+            "ui_contract": 1
+          },
+          "host_capabilities": [
+            "core:api@1",
+            "core:kv@1",
+            "net:http@1"
+          ],
+          "scopes": [],
+          "delegated_scopes": [],
+          "allowed_hosts": [
+            "*"
+          ],
+          "events": [],
+          "hooks": [],
+          "backend_hooks": [
+            {
+              "hook": "mail.message.render_meta",
+              "type": "filter",
+              "priority": 20,
+              "security_critical": false,
+              "fail_policy": "fail-open",
+              "timeout_ms": 500
+            }
+          ],
+          "routes": [],
+          "render_mode": "esm",
+          "ui": {
+            "entry": "dist/index.mjs"
+          }
+        },
         {
           "version": "3.0.4",
           "digest": "sha256:080b17ad4e5eed0ec7742f0459599d0a7cd69d9c3b8f16f7597790a04537869b",
