@@ -1,15 +1,88 @@
 #!/usr/bin/env python3
-"""Generate, merge, and sign index.json from built .urplug and .urtheme archives."""
+"""Generate, merge, and sign index.json from built .urplug and .urtheme archives.
+
+Supply-chain guarantees enforced here (see README.md):
+
+* every release entry MUST carry a ``sha256:<64 hex>`` digest (computed from the archive);
+* an existing (id, version) can never be re-published with a different digest;
+* every written index carries a strictly increasing integer ``sequence`` plus
+  ``generated_at`` / ``expires_at`` (all covered by the Ed25519 signature) so that
+  clients can reject rolled-back or stale indexes;
+* repo / tag / asset inputs are validated against strict allow-lists before use.
+"""
+
+from __future__ import annotations
 
 import argparse
 import datetime
 import hashlib
 import json
+import os
 import pathlib
 import re
 import subprocess
+import sys
 import tarfile
 from typing import Any
+
+# ---------------------------------------------------------------------------
+# Input validation (defence in depth: the workflow validates these as well)
+# ---------------------------------------------------------------------------
+
+REPO_RE = re.compile(r"^urApps-app/urmail-(plugin|theme)-[a-z0-9]+(?:-[a-z0-9]+)*$")
+TAG_RE = re.compile(r"^v?[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$")
+ASSET_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,127}\.(urplug|urtheme)$")
+DIGEST_RE = re.compile(r"^sha256:[0-9a-f]{64}$")
+
+DEFAULT_TTL_DAYS = 180
+INDEX_TIME_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
+
+
+class CatalogError(Exception):
+    """Raised for any condition that must fail the catalog build."""
+
+
+def validate_repo(repo: str) -> str:
+    if not isinstance(repo, str) or not REPO_RE.fullmatch(repo):
+        raise CatalogError(
+            f"invalid repo {repo!r}: must match urApps-app/urmail-(plugin|theme)-[a-z0-9-]+"
+        )
+    return repo
+
+
+def validate_tag(tag: str) -> str:
+    if not isinstance(tag, str) or not TAG_RE.fullmatch(tag) or ".." in tag:
+        raise CatalogError(f"invalid tag {tag!r}: must match v?X.Y.Z[-prerelease]")
+    return tag
+
+
+def validate_asset(asset: str) -> str:
+    if (
+        not isinstance(asset, str)
+        or not ASSET_RE.fullmatch(asset)
+        or ".." in asset
+    ):
+        raise CatalogError(
+            f"invalid asset name {asset!r}: allowed [A-Za-z0-9._-] ending with .urplug/.urtheme"
+        )
+    return asset
+
+
+def kind_from_repo(repo: str) -> str:
+    return validate_repo(repo).split("/", 1)[1].split("-", 2)[1]
+
+
+def validate_digest(digest: Any, where: str) -> str:
+    if not isinstance(digest, str) or not digest.strip():
+        raise CatalogError(f"{where}: digest is required")
+    if not DIGEST_RE.fullmatch(digest):
+        raise CatalogError(f"{where}: digest {digest!r} must match sha256:<64 hex>")
+    return digest
+
+
+# ---------------------------------------------------------------------------
+# Archive / manifest handling
+# ---------------------------------------------------------------------------
 
 
 def parse_semver(version: str) -> tuple[int, int, int, int, tuple[tuple[int, Any], ...]]:
@@ -37,12 +110,65 @@ def parse_semver(version: str) -> tuple[int, int, int, int, tuple[tuple[int, Any
 
 
 def inspect_archive(path: pathlib.Path) -> tuple[dict[str, Any], str, str]:
-    raw = path.read_bytes()
+    try:
+        raw = path.read_bytes()
+    except OSError as exc:
+        raise CatalogError(f"cannot read archive {path}: {exc}") from exc
     digest = "sha256:" + hashlib.sha256(raw).hexdigest()
-    with tarfile.open(path, "r:gz") as tf:
-        manifest = json.loads(tf.extractfile("manifest.json").read().decode("utf-8"))
-        sig = tf.extractfile("signature").read().decode("utf-8").strip()
+    try:
+        with tarfile.open(path, "r:gz") as tf:
+            manifest_f = tf.extractfile("manifest.json")
+            sig_f = tf.extractfile("signature")
+            if manifest_f is None or sig_f is None:
+                raise CatalogError(f"{path.name}: archive lacks manifest.json or signature")
+            manifest = json.loads(manifest_f.read().decode("utf-8"))
+            sig = sig_f.read().decode("utf-8").strip()
+    except (tarfile.TarError, KeyError, ValueError) as exc:
+        raise CatalogError(f"{path.name}: cannot read archive: {exc}") from exc
+    if not isinstance(manifest, dict):
+        raise CatalogError(f"{path.name}: manifest.json is not an object")
+    if not sig:
+        raise CatalogError(f"{path.name}: empty signature")
     return manifest, digest, sig
+
+
+def _route_path(route: Any) -> str:
+    if isinstance(route, dict):
+        return route.get("path") or ""
+    return str(route)
+
+
+def _summarize_backend_hooks(hooks: Any) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
+    for hook in hooks or []:
+        if not isinstance(hook, dict):
+            continue
+        item: dict[str, Any] = {
+            "hook": hook.get("hook", ""),
+            "type": hook.get("type", ""),
+            "priority": hook.get("priority", 0),
+            "security_critical": bool(hook.get("security_critical", False)),
+        }
+        # Only mirror optional fields that the manifest really declares so that the
+        # catalog never invents host-side defaults.
+        for key in ("fail_policy", "timeout_ms"):
+            if key in hook:
+                item[key] = hook[key]
+        out.append(item)
+    return out
+
+
+def _ui_summary(manifest: dict[str, Any]) -> tuple[dict[str, Any] | None, str | None]:
+    frontend = manifest.get("frontend")
+    if not isinstance(frontend, dict):
+        return None, None
+    ui: dict[str, Any] = {}
+    if frontend.get("entry"):
+        ui["entry"] = frontend["entry"]
+    if frontend.get("stylesheets"):
+        ui["stylesheets"] = list(frontend["stylesheets"])
+    render_mode = frontend.get("render_mode") or None
+    return (ui or None), render_mode
 
 
 def build_release_entry(
@@ -53,32 +179,44 @@ def build_release_entry(
     download_url: str,
     published_at: str,
 ) -> dict[str, Any]:
-    if kind == "plugin":
-        return {
-            "version": manifest["version"],
-            "digest": digest,
-            "download_url": download_url,
-            "signature": sig,
-            "published_at": published_at,
-            "compatibility": manifest.get("compatibility", {}),
-            "host_capabilities": manifest.get("host_capabilities", []),
-            "scopes": manifest.get("scopes", []),
-            "delegated_scopes": manifest.get("delegated_scopes", []),
-            "allowed_hosts": manifest.get("allowed_hosts", []),
-            "hooks": manifest.get("hooks", []),
-            "routes": [
-                r["path_prefix"] if isinstance(r, dict) else r
-                for r in manifest.get("routes", [])
-            ],
-        }
-    return {
-        "version": manifest["version"],
+    version = manifest.get("version")
+    if not isinstance(version, str) or not version:
+        raise CatalogError("manifest.version is required")
+    where = f"{manifest.get('id', '?')}@{version}"
+    validate_digest(digest, where)
+
+    entry: dict[str, Any] = {
+        "version": version,
         "digest": digest,
         "download_url": download_url,
         "signature": sig,
         "published_at": published_at,
         "compatibility": manifest.get("compatibility", {}),
     }
+    ui, render_mode = _ui_summary(manifest)
+    if kind == "plugin":
+        entry.update(
+            {
+                "host_capabilities": manifest.get("host_capabilities", []),
+                "scopes": manifest.get("scopes", []),
+                "delegated_scopes": manifest.get("delegated_scopes", []),
+                "allowed_hosts": manifest.get("allowed_hosts", []),
+                "events": manifest.get("events", []),
+                "hooks": manifest.get("hooks", []),
+                "backend_hooks": _summarize_backend_hooks(manifest.get("backend_hooks")),
+                "routes": [_route_path(r) for r in manifest.get("routes", [])],
+            }
+        )
+    if render_mode:
+        entry["render_mode"] = render_mode
+    if ui:
+        entry["ui"] = ui
+    return entry
+
+
+# ---------------------------------------------------------------------------
+# Merge logic
+# ---------------------------------------------------------------------------
 
 
 def _release_without_published_at(rel: dict[str, Any]) -> dict[str, Any]:
@@ -88,7 +226,14 @@ def _release_without_published_at(rel: dict[str, Any]) -> dict[str, Any]:
 def merge_releases(
     existing_releases: list[dict[str, Any]],
     new_releases: list[dict[str, Any]],
+    ext_id: str = "?",
 ) -> list[dict[str, Any]]:
+    """Merge releases keyed by version.
+
+    * same version + same digest  -> idempotent; metadata is refreshed but the original
+      ``published_at`` is preserved;
+    * same version + different digest -> :class:`CatalogError` (never overwrite).
+    """
     by_version: dict[str, dict[str, Any]] = {}
     for rel in existing_releases:
         ver = rel.get("version")
@@ -96,10 +241,23 @@ def merge_releases(
             by_version[ver] = rel
     for rel in new_releases:
         ver = rel.get("version")
-        if ver:
-            if ver in by_version and _release_without_published_at(by_version[ver]) == _release_without_published_at(rel):
-                continue
-            by_version[ver] = rel
+        if not ver:
+            continue
+        validate_digest(rel.get("digest"), f"{ext_id}@{ver}")
+        old = by_version.get(ver)
+        if old is not None:
+            old_digest = old.get("digest")
+            if old_digest != rel["digest"]:
+                raise CatalogError(
+                    f"refusing to overwrite {ext_id}@{ver}: existing digest {old_digest!r} "
+                    f"differs from new digest {rel['digest']!r}; publish a new version instead"
+                )
+            refreshed = dict(rel)
+            if old.get("published_at"):
+                refreshed["published_at"] = old["published_at"]
+            by_version[ver] = refreshed
+            continue
+        by_version[ver] = rel
     return sorted(
         by_version.values(),
         key=lambda r: parse_semver(r.get("version", "0.0.0")),
@@ -114,22 +272,41 @@ def upsert_extension(
     gh_repo: str,
     now: str,
     merge_existing: bool = True,
+    tag: str | None = None,
 ) -> list[dict[str, Any]]:
+    validate_repo(gh_repo)
+    if kind_from_repo(gh_repo) != kind:
+        raise CatalogError(f"repo {gh_repo!r} does not match kind {kind!r}")
+    validate_asset(archive_path.name)
+    expected_ext = ".urplug" if kind == "plugin" else ".urtheme"
+    if not archive_path.name.endswith(expected_ext):
+        raise CatalogError(f"{archive_path.name}: kind {kind!r} requires a {expected_ext} archive")
+
     m, digest, sig = inspect_archive(archive_path)
-    ext_id = m["id"]
-    download_url = f"https://github.com/{gh_repo}/releases/download/v{m['version']}/{archive_path.name}"
+    ext_id = m.get("id")
+    if not isinstance(ext_id, str) or not ext_id:
+        raise CatalogError(f"{archive_path.name}: manifest.id is required")
+    version = m.get("version")
+    if not isinstance(version, str) or not version:
+        raise CatalogError(f"{archive_path.name}: manifest.version is required")
+    if m.get("kind") and m["kind"] != kind:
+        raise CatalogError(f"{archive_path.name}: manifest kind {m['kind']!r} != {kind!r}")
+    if tag is not None:
+        validate_tag(tag)
+        # download_url is always built as releases/download/v<version>/..., so the tag must be exactly that.
+        if tag != f"v{version}":
+            raise CatalogError(f"tag {tag!r} does not match manifest version {version!r} (expected v{version})")
+    download_url = f"https://github.com/{gh_repo}/releases/download/v{version}/{archive_path.name}"
     new_release = build_release_entry(kind, m, digest, sig, download_url, now)
 
     existing_entry: dict[str, Any] | None = None
-    result: list[dict[str, Any]] = []
     for item in items:
         if item.get("id") == ext_id:
             existing_entry = item
-        else:
-            result.append(item)
+            break
 
     existing_releases = existing_entry.get("releases", []) if (existing_entry and merge_existing) else []
-    merged_releases = merge_releases(existing_releases, [new_release])
+    merged_releases = merge_releases(existing_releases, [new_release], ext_id)
 
     entry: dict[str, Any] = {
         "id": ext_id,
@@ -148,16 +325,13 @@ def upsert_extension(
 
     if existing_entry is not None:
         # Preserve original ordering in items
-        updated: list[dict[str, Any]] = []
-        for item in items:
-            if item.get("id") == ext_id:
-                updated.append(entry)
-            else:
-                updated.append(item)
-        return updated
+        return [entry if item.get("id") == ext_id else item for item in items]
+    return [*items, entry]
 
-    result.append(entry)
-    return result
+
+# ---------------------------------------------------------------------------
+# Index assembly
+# ---------------------------------------------------------------------------
 
 
 def load_existing_index(index_path: pathlib.Path) -> dict[str, Any]:
@@ -171,7 +345,121 @@ def load_existing_index(index_path: pathlib.Path) -> dict[str, Any]:
     }
 
 
-def main() -> None:
+def current_sequence(existing: dict[str, Any] | None) -> int:
+    """Return the sequence of ``existing`` (0 for legacy indexes that lack it)."""
+    if not existing:
+        return 0
+    seq = existing.get("sequence", 0)
+    if isinstance(seq, bool) or not isinstance(seq, int) or seq < 0:
+        raise CatalogError(f"existing index has invalid sequence {seq!r}")
+    return seq
+
+
+def format_time(ts: datetime.datetime) -> str:
+    return ts.astimezone(datetime.timezone.utc).replace(microsecond=0).strftime(INDEX_TIME_FORMAT)
+
+
+def build_index(
+    existing: dict[str, Any] | None,
+    plugins: list[dict[str, Any]],
+    themes: list[dict[str, Any]],
+    now: datetime.datetime,
+    ttl_days: int = DEFAULT_TTL_DAYS,
+) -> dict[str, Any]:
+    if ttl_days <= 0:
+        raise CatalogError("ttl-days must be positive")
+    generated = now.astimezone(datetime.timezone.utc).replace(microsecond=0)
+    expires = generated + datetime.timedelta(days=ttl_days)
+    return {
+        "schema_version": (existing or {}).get("schema_version", 1),
+        "sequence": current_sequence(existing) + 1,
+        "generated_at": format_time(generated),
+        "expires_at": format_time(expires),
+        "publisher": (existing or {}).get("publisher", "urmail-official"),
+        "plugins": plugins,
+        "themes": themes,
+    }
+
+
+def assert_no_digest_conflicts(
+    existing: dict[str, Any] | None,
+    plugins: list[dict[str, Any]],
+    themes: list[dict[str, Any]],
+) -> None:
+    """Fail if any (kind, id, version) already published now carries a different digest.
+
+    This also protects ``--no-merge-existing`` rebuilds, which drop release history.
+    """
+    if not existing:
+        return
+    for section, new_items in (("plugins", plugins), ("themes", themes)):
+        old_digests = {
+            (item.get("id"), rel.get("version")): rel.get("digest")
+            for item in existing.get(section, [])
+            for rel in item.get("releases", [])
+        }
+        for item in new_items:
+            for rel in item.get("releases", []):
+                key = (item.get("id"), rel.get("version"))
+                old = old_digests.get(key)
+                if old is not None and old != rel.get("digest"):
+                    raise CatalogError(
+                        f"refusing to change digest of {key[0]}@{key[1]}: {old!r} -> {rel.get('digest')!r}"
+                    )
+
+
+def validate_index(index_obj: dict[str, Any]) -> None:
+    """Final sanity check on the structure we are about to sign."""
+    seq = index_obj.get("sequence")
+    if isinstance(seq, bool) or not isinstance(seq, int) or seq < 1:
+        raise CatalogError("index.sequence must be a positive integer")
+    gen = datetime.datetime.strptime(index_obj["generated_at"], INDEX_TIME_FORMAT)
+    exp = datetime.datetime.strptime(index_obj["expires_at"], INDEX_TIME_FORMAT)
+    if exp <= gen:
+        raise CatalogError("index.expires_at must be after generated_at")
+    for section in ("plugins", "themes"):
+        for item in index_obj.get(section, []):
+            for rel in item.get("releases", []):
+                validate_digest(rel.get("digest"), f"{item.get('id')}@{rel.get('version')}")
+
+
+def _sign_and_publish(
+    index_obj: dict[str, Any],
+    index_path: pathlib.Path,
+    sig_path: pathlib.Path,
+    urmailctl: str,
+    key: str,
+    pubkey: str,
+) -> None:
+    validate_index(index_obj)
+    payload = json.dumps(index_obj, indent=2, ensure_ascii=False) + "\n"
+    if not key:
+        index_path.write_text(payload, encoding="utf-8")
+        print(f"wrote {index_path} (unsigned)")
+        return
+
+    tmp_index = index_path.with_name(index_path.name + ".tmp")
+    tmp_sig = sig_path.with_name(sig_path.name + ".tmp")
+    try:
+        tmp_index.write_text(payload, encoding="utf-8")
+        subprocess.run(
+            [urmailctl, "plugin", "catalog", "sign", "--index", str(tmp_index), "--key", key, "--out", str(tmp_sig)],
+            check=True,
+        )
+        subprocess.run(
+            [urmailctl, "plugin", "catalog", "verify", "--index", str(tmp_index), "--sig", str(tmp_sig), "--pubkey", pubkey],
+            check=True,
+        )
+        os.replace(tmp_index, index_path)
+        os.replace(tmp_sig, sig_path)
+    finally:
+        for p in (tmp_index, tmp_sig):
+            if p.exists():
+                p.unlink()
+    print(f"wrote {index_path} (sequence={index_obj['sequence']}, expires_at={index_obj['expires_at']})")
+
+
+def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", default="..", help="Parent directory containing plugins/ and themes/")
     parser.add_argument("--out-dir", default=".", help="Output directory for index.json and index.json.sig")
@@ -185,28 +473,57 @@ def main() -> None:
         help="Preserve existing releases[] history in index.json, deduplicating by version and sorting newest SemVer first",
     )
     parser.add_argument("--upsert-archive", default="", help="Path to a single .urplug or .urtheme archive to upsert")
-    parser.add_argument("--repo", default="", help="GitHub repository (owner/repo) for --upsert-archive")
-    parser.add_argument("--kind", choices=["plugin", "theme"], default="", help="Extension kind for --upsert-archive")
-    args = parser.parse_args()
+    parser.add_argument("--repo", default="", help="GitHub repository (urApps-app/urmail-(plugin|theme)-*) for --upsert-archive")
+    parser.add_argument("--kind", choices=["plugin", "theme"], default="", help="Extension kind for --upsert-archive (derived from --repo when omitted)")
+    parser.add_argument("--tag", default="", help="Release tag for --upsert-archive; must equal v<manifest.version>")
+    parser.add_argument("--refresh", action="store_true", help="Re-sign the current index with a new sequence/expiry without changing releases")
+    parser.add_argument("--ttl-days", type=int, default=DEFAULT_TTL_DAYS, help="Index validity period in days (default: 180)")
+    args = parser.parse_args(argv)
 
+    try:
+        return _run(args, parser)
+    except CatalogError as exc:
+        print(f"build-catalog: error: {exc}", file=sys.stderr)
+        return 1
+
+
+def _run(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
     out_dir = pathlib.Path(args.out_dir).resolve()
     index_path = out_dir / "index.json"
     sig_path = out_dir / "index.json.sig"
-    now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    now_dt = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
+    now = format_time(now_dt)
 
     existing_on_disk: dict[str, Any] | None = load_existing_index(index_path) if index_path.exists() else None
 
+    if args.refresh:
+        if args.upsert_archive:
+            parser.error("--refresh cannot be combined with --upsert-archive")
+        if existing_on_disk is None:
+            raise CatalogError("--refresh requires an existing index.json")
+        plugins = list(existing_on_disk.get("plugins", []))
+        themes = list(existing_on_disk.get("themes", []))
+        index_obj = build_index(existing_on_disk, plugins, themes, now_dt, args.ttl_days)
+        _sign_and_publish(index_obj, index_path, sig_path, args.urmailctl, args.key, args.pubkey)
+        return 0
+
     if args.upsert_archive:
-        if not args.repo or not args.kind:
-            parser.error("--upsert-archive requires --repo and --kind")
+        if not args.repo:
+            parser.error("--upsert-archive requires --repo")
+        validate_repo(args.repo)
+        kind = args.kind or kind_from_repo(args.repo)
+        if kind != kind_from_repo(args.repo):
+            raise CatalogError(f"--kind {kind!r} does not match repo {args.repo!r}")
+        if args.tag:
+            validate_tag(args.tag)
         archive_path = pathlib.Path(args.upsert_archive).resolve()
         existing = existing_on_disk if existing_on_disk is not None else load_existing_index(index_path)
         plugins = list(existing.get("plugins", []))
         themes = list(existing.get("themes", []))
-        if args.kind == "plugin":
-            plugins = upsert_extension(plugins, "plugin", archive_path, args.repo, now, merge_existing=True)
+        if kind == "plugin":
+            plugins = upsert_extension(plugins, "plugin", archive_path, args.repo, now, merge_existing=True, tag=args.tag or None)
         else:
-            themes = upsert_extension(themes, "theme", archive_path, args.repo, now, merge_existing=True)
+            themes = upsert_extension(themes, "theme", archive_path, args.repo, now, merge_existing=True, tag=args.tag or None)
         if (
             index_path.exists()
             and (not args.key or sig_path.exists())
@@ -214,14 +531,9 @@ def main() -> None:
             and themes == existing.get("themes", [])
         ):
             print(f"no changes to {index_path}")
-            return
-        index_obj = {
-            "schema_version": existing.get("schema_version", 1),
-            "generated_at": now,
-            "publisher": existing.get("publisher", "urmail-official"),
-            "plugins": plugins,
-            "themes": themes,
-        }
+            return 0
+        assert_no_digest_conflicts(existing, plugins, themes)
+        index_obj = build_index(existing, plugins, themes, now_dt, args.ttl_days)
     else:
         root = pathlib.Path(args.root).resolve()
         plugin_specs = [
@@ -234,11 +546,9 @@ def main() -> None:
         ]
 
         if args.merge_existing and existing_on_disk is not None:
-            existing = existing_on_disk
-            plugins = list(existing.get("plugins", []))
-            themes = list(existing.get("themes", []))
+            plugins = list(existing_on_disk.get("plugins", []))
+            themes = list(existing_on_disk.get("themes", []))
         else:
-            existing = existing_on_disk
             plugins = []
             themes = []
 
@@ -248,36 +558,22 @@ def main() -> None:
             themes = upsert_extension(themes, "theme", archive_path, gh_repo, now, merge_existing=args.merge_existing)
 
         if (
-            existing is not None
+            existing_on_disk is not None
             and index_path.exists()
             and (not args.key or sig_path.exists())
-            and plugins == existing.get("plugins", [])
-            and themes == existing.get("themes", [])
+            and plugins == existing_on_disk.get("plugins", [])
+            and themes == existing_on_disk.get("themes", [])
         ):
             print(f"no changes to {index_path}")
-            return
+            return 0
+        # The sequence continues from the on-disk index even for a from-scratch rebuild
+        # (--no-merge-existing) so that clients never observe it going backwards.
+        assert_no_digest_conflicts(existing_on_disk, plugins, themes)
+        index_obj = build_index(existing_on_disk, plugins, themes, now_dt, args.ttl_days)
 
-        index_obj = {
-            "schema_version": 1,
-            "generated_at": now,
-            "publisher": "urmail-official",
-            "plugins": plugins,
-            "themes": themes,
-        }
-
-    index_path.write_text(json.dumps(index_obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"wrote {index_path}")
-
-    if args.key:
-        subprocess.run(
-            [args.urmailctl, "plugin", "catalog", "sign", "--index", str(index_path), "--key", args.key, "--out", str(sig_path)],
-            check=True,
-        )
-        subprocess.run(
-            [args.urmailctl, "plugin", "catalog", "verify", "--index", str(index_path), "--sig", str(sig_path), "--pubkey", args.pubkey],
-            check=True,
-        )
+    _sign_and_publish(index_obj, index_path, sig_path, args.urmailctl, args.key, args.pubkey)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

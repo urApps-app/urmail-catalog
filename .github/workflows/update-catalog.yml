@@ -1,91 +1,191 @@
 name: Update urmail-catalog
 
+# SECURITY NOTES
+# * No `${{ github.event.* }}` / `${{ inputs.* }}` expression is ever interpolated into a
+#   `run:` script. Untrusted values are passed through `env:` and validated in bash first.
+# * Only repositories matching urApps-app/urmail-(plugin|theme)-<name> are accepted.
+# * The `schedule` trigger re-signs the existing index periodically so that the
+#   `expires_at` window (180 days) never lapses for clients.
+
 on:
   repository_dispatch:
     types: [extension-released]
   workflow_dispatch:
     inputs:
+      refresh:
+        description: "Only re-sign the current index (new sequence/expiry); repo/tag/asset are ignored"
+        required: false
+        type: boolean
+        default: false
       repo:
-        description: "GitHub repository (owner/repo)"
-        required: true
+        description: "GitHub repository (urApps-app/urmail-plugin-* or urmail-theme-*); required unless refresh"
+        required: false
         type: string
       tag:
-        description: "Release tag (e.g. v1.2.1)"
-        required: true
+        description: "Release tag (e.g. v1.2.1); required unless refresh"
+        required: false
+        type: string
+      asset:
+        description: "Release asset filename (e.g. urmail-ai.urplug); required unless refresh"
+        required: false
         type: string
       kind:
-        description: "Extension kind (plugin or theme)"
-        required: true
-        type: choice
-        options:
-          - plugin
-          - theme
-      asset:
-        description: "Release asset filename (e.g. urmail-ai.urplug)"
-        required: true
+        description: "Optional. Must match the repo name (plugin or theme); derived from repo when empty"
+        required: false
         type: string
+  schedule:
+    # Monthly refresh of sequence/generated_at/expires_at.
+    - cron: "17 3 1 * *"
 
 permissions:
-  contents: write
+  contents: read
+
+env:
+  # Pinned urmailctl source ref (tag created on the core repo before release).
+  URMAILCTL_REF: v1.3.0
 
 jobs:
   update-catalog:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # push index.json / index.json.sig to main
     steps:
       - name: Checkout urmail-catalog
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          # The retry loop below pushes with the job token, so credentials must persist
+          # in this repository (only this one; no third-party code runs with them).
+          persist-credentials: true
 
-      - name: Resolve dispatch parameters
+      - name: Validate dispatch parameters
         id: params
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PAYLOAD_REPO: ${{ github.event.client_payload.repo }}
+          PAYLOAD_TAG: ${{ github.event.client_payload.tag }}
+          PAYLOAD_ASSET: ${{ github.event.client_payload.asset }}
+          PAYLOAD_KIND: ${{ github.event.client_payload.kind }}
+          INPUT_REFRESH: ${{ inputs.refresh }}
+          INPUT_REPO: ${{ inputs.repo }}
+          INPUT_TAG: ${{ inputs.tag }}
+          INPUT_ASSET: ${{ inputs.asset }}
+          INPUT_KIND: ${{ inputs.kind }}
         run: |
-          if [ "${{ github.event_name }}" = "repository_dispatch" ]; then
-            echo "repo=${{ github.event.client_payload.repo }}" >> "$GITHUB_OUTPUT"
-            echo "tag=${{ github.event.client_payload.tag }}" >> "$GITHUB_OUTPUT"
-            echo "kind=${{ github.event.client_payload.kind }}" >> "$GITHUB_OUTPUT"
-            echo "asset=${{ github.event.client_payload.asset }}" >> "$GITHUB_OUTPUT"
-          else
-            echo "repo=${{ inputs.repo }}" >> "$GITHUB_OUTPUT"
-            echo "tag=${{ inputs.tag }}" >> "$GITHUB_OUTPUT"
-            echo "kind=${{ inputs.kind }}" >> "$GITHUB_OUTPUT"
-            echo "asset=${{ inputs.asset }}" >> "$GITHUB_OUTPUT"
+          set -euo pipefail
+
+          fail() { echo "::error::$1" >&2; exit 1; }
+
+          case "${EVENT_NAME}" in
+            schedule)
+              echo "mode=refresh" >> "${GITHUB_OUTPUT}"
+              exit 0
+              ;;
+            repository_dispatch)
+              REPO="${PAYLOAD_REPO}"; TAG="${PAYLOAD_TAG}"; ASSET="${PAYLOAD_ASSET}"; KIND_IN="${PAYLOAD_KIND}"
+              ;;
+            workflow_dispatch)
+              if [ "${INPUT_REFRESH}" = "true" ]; then
+                echo "mode=refresh" >> "${GITHUB_OUTPUT}"
+                exit 0
+              fi
+              REPO="${INPUT_REPO}"; TAG="${INPUT_TAG}"; ASSET="${INPUT_ASSET}"; KIND_IN="${INPUT_KIND}"
+              ;;
+            *)
+              fail "unsupported event: ${EVENT_NAME}"
+              ;;
+          esac
+
+          # Reject control characters / newlines outright (bash regex anchors would
+          # otherwise be the only line of defence).
+          for v in "${REPO}" "${TAG}" "${ASSET}" "${KIND_IN}"; do
+            if [[ "${v}" =~ [[:cntrl:]] ]]; then
+              fail "control characters are not allowed in dispatch parameters"
+            fi
+          done
+
+          # Repository allow-list: org urApps-app, name urmail-plugin-* / urmail-theme-* only.
+          re_repo='^urApps-app/urmail-(plugin|theme)-[a-z0-9]+(-[a-z0-9]+)*$'
+          [[ "${REPO}" =~ ${re_repo} ]] || fail "repository is not on the allow-list"
+          KIND="${BASH_REMATCH[1]}"
+
+          if [ -n "${KIND_IN}" ] && [ "${KIND_IN}" != "${KIND}" ]; then
+            fail "kind does not match repository name"
           fi
 
-      - name: Download release asset
-        run: |
-          URL="https://github.com/${{ steps.params.outputs.repo }}/releases/download/${{ steps.params.outputs.tag }}/${{ steps.params.outputs.asset }}"
-          echo "Downloading ${URL}"
-          curl -fsSL -L -o "/tmp/${{ steps.params.outputs.asset }}" "${URL}"
+          re_tag='^v?[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$'
+          [[ "${TAG}" =~ ${re_tag} ]] || fail "tag has an invalid format"
+          [[ "${TAG}" != *..* ]] || fail "tag must not contain '..'"
 
-      - name: Clone urmail for urmailctl
-        run: git clone --depth 1 https://github.com/urApps-app/urmail.git /tmp/urmail
+          re_asset='^[A-Za-z0-9][A-Za-z0-9._-]{0,127}\.(urplug|urtheme)$'
+          [[ "${ASSET}" =~ ${re_asset} ]] || fail "asset name has an invalid format"
+          [[ "${ASSET}" != *..* ]] || fail "asset name must not contain '..'"
+          if [ "${KIND}" = "plugin" ] && [[ "${ASSET}" != *.urplug ]]; then fail "plugin repositories publish .urplug assets"; fi
+          if [ "${KIND}" = "theme" ] && [[ "${ASSET}" != *.urtheme ]]; then fail "theme repositories publish .urtheme assets"; fi
+
+          # Every value is now restricted to [A-Za-z0-9._/-]; safe to write as outputs.
+          {
+            echo "mode=upsert"
+            echo "repo=${REPO}"
+            echo "tag=${TAG}"
+            echo "kind=${KIND}"
+            echo "asset=${ASSET}"
+          } >> "${GITHUB_OUTPUT}"
+
+      - name: Download release asset
+        if: steps.params.outputs.mode == 'upsert'
+        env:
+          REPO: ${{ steps.params.outputs.repo }}
+          TAG: ${{ steps.params.outputs.tag }}
+          ASSET: ${{ steps.params.outputs.asset }}
+        run: |
+          set -euo pipefail
+          mkdir -p "${RUNNER_TEMP}/dl"
+          URL="https://github.com/${REPO}/releases/download/${TAG}/${ASSET}"
+          echo "Downloading ${URL}"
+          curl --proto '=https' --tlsv1.2 -fsSL --max-filesize 67108864 \
+            -o "${RUNNER_TEMP}/dl/${ASSET}" "${URL}"
+
+      - name: Checkout urmail (pinned ref) for urmailctl
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          repository: urApps-app/urmail
+          ref: ${{ env.URMAILCTL_REF }}
+          path: .urmail-src
+          persist-credentials: false
 
       - name: Set up Go
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
         with:
-          go-version-file: /tmp/urmail/go.mod
+          go-version-file: .urmail-src/go.mod
 
       - name: Build urmailctl
-        run: (cd /tmp/urmail && go build -o /tmp/urmailctl ./cmd/urmailctl)
+        run: (cd .urmail-src && go build -o "${RUNNER_TEMP}/urmailctl" ./cmd/urmailctl)
+
+      - name: Run catalog script tests
+        run: python3 -m unittest discover -s tests -v
 
       # Intentionally omit a global `concurrency` group: GitHub Actions only keeps
       # 1 pending run per group and cancels earlier queued runs even with
       # `cancel-in-progress: false`, which would drop simultaneous releases.
-      - name: Upsert, sign, commit and push with retry
+      - name: Upsert or refresh, sign, commit and push with retry
         env:
           URMAIL_OFFICIAL_SIGNING_KEY: ${{ secrets.URMAIL_OFFICIAL_SIGNING_KEY }}
+          MODE: ${{ steps.params.outputs.mode }}
           REPO: ${{ steps.params.outputs.repo }}
           TAG: ${{ steps.params.outputs.tag }}
           KIND: ${{ steps.params.outputs.kind }}
           ASSET: ${{ steps.params.outputs.asset }}
         run: |
+          set -euo pipefail
+
           if [ -z "${URMAIL_OFFICIAL_SIGNING_KEY}" ]; then
             echo "URMAIL_OFFICIAL_SIGNING_KEY secret is not set" >&2
             exit 1
           fi
 
-          trap 'rm -f /tmp/signing.key' EXIT
-          printf '%s\n' "${URMAIL_OFFICIAL_SIGNING_KEY}" > /tmp/signing.key
-          chmod 600 /tmp/signing.key
+          KEY_FILE="${RUNNER_TEMP}/signing.key"
+          trap 'rm -f "${KEY_FILE}"' EXIT
+          (umask 077 && printf '%s\n' "${URMAIL_OFFICIAL_SIGNING_KEY}" > "${KEY_FILE}")
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -95,13 +195,24 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
 
-            python3 scripts/build-catalog.py \
-              --out-dir . \
-              --urmailctl /tmp/urmailctl \
-              --key /tmp/signing.key \
-              --upsert-archive "/tmp/${ASSET}" \
-              --repo "${REPO}" \
-              --kind "${KIND}"
+            if [ "${MODE}" = "refresh" ]; then
+              python3 scripts/build-catalog.py \
+                --out-dir . \
+                --urmailctl "${RUNNER_TEMP}/urmailctl" \
+                --key "${KEY_FILE}" \
+                --refresh
+              COMMIT_MSG="chore(catalog): refresh index sequence and expiry"
+            else
+              python3 scripts/build-catalog.py \
+                --out-dir . \
+                --urmailctl "${RUNNER_TEMP}/urmailctl" \
+                --key "${KEY_FILE}" \
+                --upsert-archive "${RUNNER_TEMP}/dl/${ASSET}" \
+                --repo "${REPO}" \
+                --kind "${KIND}" \
+                --tag "${TAG}"
+              COMMIT_MSG="chore(catalog): upsert ${REPO}@${TAG}"
+            fi
 
             git add index.json index.json.sig
             if git diff --cached --quiet; then
@@ -109,7 +220,7 @@ jobs:
               exit 0
             fi
 
-            git commit -m "chore(catalog): upsert ${REPO}@${TAG}"
+            git commit -m "${COMMIT_MSG}"
             if git push origin HEAD:main; then
               echo "Pushed catalog update on attempt ${attempt}"
               exit 0
