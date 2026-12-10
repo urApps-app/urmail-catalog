@@ -193,6 +193,9 @@ def build_release_entry(
         "published_at": published_at,
         "compatibility": manifest.get("compatibility", {}),
     }
+    schema = manifest.get("schema_version")
+    if type(schema) is int and schema > 0:
+        entry["manifest_schema"] = schema
     ui, render_mode = _ui_summary(manifest)
     if kind == "plugin":
         entry.update(
@@ -207,6 +210,8 @@ def build_release_entry(
                 "routes": [_route_path(r) for r in manifest.get("routes", [])],
             }
         )
+        if schema == 5 and isinstance(manifest.get("providers"), dict):
+            entry["providers"] = manifest["providers"]
     if render_mode:
         entry["render_mode"] = render_mode
     if ui:
@@ -370,7 +375,7 @@ def build_index(
         raise CatalogError("ttl-days must be positive")
     generated = now.astimezone(datetime.timezone.utc).replace(microsecond=0)
     expires = generated + datetime.timedelta(days=ttl_days)
-    return {
+    index = {
         "schema_version": (existing or {}).get("schema_version", 1),
         "sequence": current_sequence(existing) + 1,
         "generated_at": format_time(generated),
@@ -379,6 +384,27 @@ def build_index(
         "plugins": plugins,
         "themes": themes,
     }
+    active = release_digests(index)
+    retired = [
+        {"section": section, "id": ext_id, "version": version, "digest": digest}
+        for (section, ext_id, version), digest in sorted(release_digests(existing or {}).items())
+        if (section, ext_id, version) not in active
+    ]
+    if retired:
+        index["retired_release_digests"] = retired
+    return index
+
+
+def release_digests(index: dict[str, Any]) -> dict[tuple[str, str, str], str]:
+    digests = {
+        (entry["section"], entry["id"], entry["version"]): entry["digest"]
+        for entry in index.get("retired_release_digests", [])
+    }
+    for section in ("plugins", "themes"):
+        for item in index.get(section, []):
+            for release in item.get("releases", []):
+                digests[(section, item["id"], release["version"])] = release["digest"]
+    return digests
 
 
 def assert_no_digest_conflicts(
@@ -392,20 +418,12 @@ def assert_no_digest_conflicts(
     """
     if not existing:
         return
-    for section, new_items in (("plugins", plugins), ("themes", themes)):
-        old_digests = {
-            (item.get("id"), rel.get("version")): rel.get("digest")
-            for item in existing.get(section, [])
-            for rel in item.get("releases", [])
-        }
-        for item in new_items:
-            for rel in item.get("releases", []):
-                key = (item.get("id"), rel.get("version"))
-                old = old_digests.get(key)
-                if old is not None and old != rel.get("digest"):
-                    raise CatalogError(
-                        f"refusing to change digest of {key[0]}@{key[1]}: {old!r} -> {rel.get('digest')!r}"
-                    )
+    old_digests = release_digests(existing)
+    for key, digest in release_digests({"plugins": plugins, "themes": themes}).items():
+        old = old_digests.get(key)
+        if old is not None and old != digest:
+            _, ext_id, version = key
+            raise CatalogError(f"refusing to change digest of {ext_id}@{version}: {old!r} -> {digest!r}")
 
 
 def validate_index(index_obj: dict[str, Any]) -> None:
@@ -477,6 +495,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--kind", choices=["plugin", "theme"], default="", help="Extension kind for --upsert-archive (derived from --repo when omitted)")
     parser.add_argument("--tag", default="", help="Release tag for --upsert-archive; must equal v<manifest.version>")
     parser.add_argument("--refresh", action="store_true", help="Re-sign the current index with a new sequence/expiry without changing releases")
+    parser.add_argument("--restore-index", default="", help="Publish the releases from this previously signed index at the next sequence")
+    parser.add_argument("--restore-signature", default="", help="Detached signature for --restore-index")
     parser.add_argument("--ttl-days", type=int, default=DEFAULT_TTL_DAYS, help="Index validity period in days (default: 180)")
     args = parser.parse_args(argv)
 
@@ -495,6 +515,30 @@ def _run(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
     now = format_time(now_dt)
 
     existing_on_disk: dict[str, Any] | None = load_existing_index(index_path) if index_path.exists() else None
+
+    if args.restore_index:
+        if args.refresh or args.upsert_archive or not args.restore_signature or not args.key:
+            parser.error("--restore-index requires --restore-signature and --key and is a separate publishing operation")
+        if existing_on_disk is None:
+            raise CatalogError("--restore-index requires the current index to preserve its sequence")
+        try:
+            subprocess.run(
+                [args.urmailctl, "plugin", "catalog", "verify", "--index", args.restore_index,
+                 "--sig", args.restore_signature, "--pubkey", args.pubkey],
+                check=True,
+            )
+        except (OSError, subprocess.CalledProcessError) as exc:
+            raise CatalogError("could not verify the historical index signature") from exc
+        historical = load_existing_index(pathlib.Path(args.restore_index))
+        if current_sequence(historical) > current_sequence(existing_on_disk):
+            raise CatalogError("the historical index cannot have a higher sequence than the current index")
+        plugins, themes = historical.get("plugins", []), historical.get("themes", [])
+        assert_no_digest_conflicts(existing_on_disk, plugins, themes)
+        index_obj = build_index(existing_on_disk, plugins, themes, now_dt, args.ttl_days)
+        _sign_and_publish(index_obj, index_path, sig_path, args.urmailctl, args.key, args.pubkey)
+        return 0
+    if args.restore_signature:
+        parser.error("--restore-signature requires --restore-index")
 
     if args.refresh:
         if args.upsert_archive:

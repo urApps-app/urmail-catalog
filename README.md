@@ -28,10 +28,9 @@ Signed extension catalog (`index.json` + `index.json.sig`) for [urMail.cn](https
 `sequence` is lower than the highest one it has accepted for that source (rollback), whose `expires_at` has passed,
 or which contains a release without a `digest`. There is **no** bypass switch for expiry.
 
-Each plugin release additionally mirrors, straight from the archive manifest: `compatibility` (incl. `core_sdk`,
-`ui_contract`), `events`, `hooks`, `backend_hooks` (`hook`, `type`, `priority`, `security_critical`, and `fail_policy` /
-`timeout_ms` when declared), `routes`, `render_mode` and `ui` (`entry`, `stylesheets`). Themes carry `compatibility`
-and `ui`.
+New releases carry `manifest_schema` and the archive's compatibility ranges. Plugin Manifest v5 releases also
+carry the signed package's Provider declarations for upgrade permission comparison. The index retains previous
+release metadata so that compatible cores can keep resolving older packages.
 
 ### Build-time guarantees (`build-catalog.py`)
 
@@ -60,6 +59,17 @@ python3 scripts/build-catalog.py --urmailctl ../urmail/bin/urmailctl --key <key>
 # re-sign without changing releases (bumps sequence, generated_at, expires_at)
 python3 scripts/build-catalog.py --urmailctl ../urmail/bin/urmailctl --key <key> --refresh
 ```
+
+## Restore a previous release set
+
+Select the main-branch Catalog commit that contains the previously verified `index.json` and
+`index.json.sig`. In **Update urmail-catalog → Run workflow**, enter the full SHA in
+`restore_commit`. The workflow verifies the old signature and publishes the previous release set
+with a new expiry at the latest sequence plus one. It keeps the digests of releases no longer
+offered during the rollback, so a later publication of the same version must use the original package.
+
+To verify the result, check that a core which accepted the superseded Catalog sequence can sync the
+new index and resolve the intended compatible package versions.
 
 ## CI workflow & injection protection
 

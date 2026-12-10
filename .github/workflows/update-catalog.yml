@@ -17,6 +17,10 @@ on:
         required: false
         type: boolean
         default: false
+      restore_commit:
+        description: "Restore the signed release set from this main-branch commit at the next sequence"
+        required: false
+        type: string
       repo:
         description: "GitHub repository (urApps-app/urmail-plugin-* or urmail-theme-*); required unless refresh"
         required: false
@@ -42,7 +46,7 @@ permissions:
 
 env:
   # Pinned urmailctl source ref (tag created on the core repo before release).
-  URMAILCTL_REF: v1.3.0
+  URMAILCTL_REF: v2.0.0
 
 jobs:
   update-catalog:
@@ -56,6 +60,7 @@ jobs:
           # The retry loop below pushes with the job token, so credentials must persist
           # in this repository (only this one; no third-party code runs with them).
           persist-credentials: true
+          fetch-depth: 0
 
       - name: Validate dispatch parameters
         id: params
@@ -66,6 +71,7 @@ jobs:
           PAYLOAD_ASSET: ${{ github.event.client_payload.asset }}
           PAYLOAD_KIND: ${{ github.event.client_payload.kind }}
           INPUT_REFRESH: ${{ inputs.refresh }}
+          INPUT_RESTORE_COMMIT: ${{ inputs.restore_commit }}
           INPUT_REPO: ${{ inputs.repo }}
           INPUT_TAG: ${{ inputs.tag }}
           INPUT_ASSET: ${{ inputs.asset }}
@@ -84,6 +90,13 @@ jobs:
               REPO="${PAYLOAD_REPO}"; TAG="${PAYLOAD_TAG}"; ASSET="${PAYLOAD_ASSET}"; KIND_IN="${PAYLOAD_KIND}"
               ;;
             workflow_dispatch)
+              if [ -n "${INPUT_RESTORE_COMMIT}" ]; then
+                [ "${INPUT_REFRESH}" = "false" ] || fail "restore_commit and refresh are mutually exclusive"
+                [[ "${INPUT_RESTORE_COMMIT}" =~ ^[0-9a-f]{40}$ ]] || fail "restore_commit must be a full commit SHA"
+                echo "mode=restore" >> "${GITHUB_OUTPUT}"
+                echo "restore_commit=${INPUT_RESTORE_COMMIT}" >> "${GITHUB_OUTPUT}"
+                exit 0
+              fi
               if [ "${INPUT_REFRESH}" = "true" ]; then
                 echo "mode=refresh" >> "${GITHUB_OUTPUT}"
                 exit 0
@@ -171,6 +184,7 @@ jobs:
         env:
           URMAIL_OFFICIAL_SIGNING_KEY: ${{ secrets.URMAIL_OFFICIAL_SIGNING_KEY }}
           MODE: ${{ steps.params.outputs.mode }}
+          RESTORE_COMMIT: ${{ steps.params.outputs.restore_commit }}
           REPO: ${{ steps.params.outputs.repo }}
           TAG: ${{ steps.params.outputs.tag }}
           KIND: ${{ steps.params.outputs.kind }}
@@ -202,6 +216,17 @@ jobs:
                 --key "${KEY_FILE}" \
                 --refresh
               COMMIT_MSG="chore(catalog): refresh index sequence and expiry"
+            elif [ "${MODE}" = "restore" ]; then
+              git merge-base --is-ancestor "${RESTORE_COMMIT}" origin/main
+              git show "${RESTORE_COMMIT}:index.json" > "${RUNNER_TEMP}/historical-index.json"
+              git show "${RESTORE_COMMIT}:index.json.sig" > "${RUNNER_TEMP}/historical-index.json.sig"
+              python3 scripts/build-catalog.py \
+                --out-dir . \
+                --urmailctl "${RUNNER_TEMP}/urmailctl" \
+                --key "${KEY_FILE}" \
+                --restore-index "${RUNNER_TEMP}/historical-index.json" \
+                --restore-signature "${RUNNER_TEMP}/historical-index.json.sig"
+              COMMIT_MSG="chore(catalog): restore release set from ${RESTORE_COMMIT}"
             else
               python3 scripts/build-catalog.py \
                 --out-dir . \
