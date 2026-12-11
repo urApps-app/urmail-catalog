@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "sequence": 10,
-  "generated_at": "2026-12-11T01:38:26Z",
-  "expires_at": "2027-06-09T01:38:26Z",
+  "sequence": 11,
+  "generated_at": "2026-12-11T01:38:56Z",
+  "expires_at": "2027-06-09T01:38:56Z",
   "publisher": "urmail-official",
   "plugins": [
     {
@@ -16,6 +16,90 @@
         "locales_dir": "i18n"
       },
       "releases": [
+        {
+          "version": "4.0.1",
+          "digest": "sha256:8501b469f70f1e78b804efd2254d7e67ec9ee94d5f963cc62ff04ae4df685736",
+          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v4.0.1/urmail-ai.urplug",
+          "signature": "1aqrRuwXTMkvStAFcMHwRyDoTSRUuHgRKfm526+NNC9ZiEmq0MyHpJwHnaMJF5DqbgtxzXD0cvuSANtaW0UdAA==",
+          "published_at": "2026-12-11T01:38:56Z",
+          "compatibility": {
+            "host_abi": "^3.0.0",
+            "host_api": "^1.0.0",
+            "core_sdk": "^3.0.0",
+            "urmail_version": ">=2.0.0 <3.0.0",
+            "tested_up_to": "2.0.1",
+            "ui_contract": 2
+          },
+          "manifest_schema": 5,
+          "host_capabilities": [
+            "core:api@1",
+            "core:kv@1",
+            "net:http@1"
+          ],
+          "scopes": [],
+          "delegated_scopes": [
+            "mail:read"
+          ],
+          "allowed_hosts": [
+            "*"
+          ],
+          "events": [],
+          "hooks": [],
+          "backend_hooks": [],
+          "routes": [],
+          "providers": {
+            "ai_tasks": [
+              {
+                "task_type": "summary@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "translate@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "improve@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "draft@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "classify@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "risk@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              }
+            ]
+          }
+        },
         {
           "version": "4.0.0",
           "digest": "sha256:8c5376ce82c39461a77a4da793877c18c37c0cea7b5ac991393f29630b757a32",
