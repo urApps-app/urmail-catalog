@@ -227,6 +227,37 @@ class EntryShapeTests(unittest.TestCase):
         self.assertNotIn("backend_hooks", rel)
         self.assertNotIn("render_mode", rel)
 
+    def test_theme_v3_records_class(self):
+        with tempfile.TemporaryDirectory() as d:
+            dd = pathlib.Path(d)
+            v3_manifest = {
+                "schema_version": 3,
+                "id": "demo",
+                "name": "Demo Theme",
+                "version": "1.0.0",
+                "kind": "theme",
+                "class": "workspace",
+                "compatibility": {"core_sdk": "^2.0.0"},
+            }
+            a_v3 = make_archive(dd, "demo.urtheme", v3_manifest)
+            items = bc.upsert_extension([], "theme", a_v3, THEME_REPO, "2026-12-10T00:00:00Z")
+            self.assertEqual(items[0]["class"], "workspace")
+            self.assertEqual(items[0]["theme_type"], "skin")
+
+            v2_manifest = {
+                "schema_version": 2,
+                "id": "legacy",
+                "name": "Legacy Theme",
+                "version": "1.0.0",
+                "kind": "theme",
+                "theme_type": "skin",
+                "compatibility": {"core_sdk": "^2.0.0"},
+            }
+            a_v2 = make_archive(dd, "legacy.urtheme", v2_manifest)
+            legacy_items = bc.upsert_extension([], "theme", a_v2, THEME_REPO, "2026-12-10T00:00:00Z")
+            self.assertNotIn("class", legacy_items[0])
+            self.assertEqual(legacy_items[0]["theme_type"], "skin")
+
 
 class SequenceTests(unittest.TestCase):
     def test_sequence_monotonic_from_legacy(self):

@@ -320,6 +320,8 @@ def upsert_extension(
     }
     if kind == "theme":
         entry["theme_type"] = m.get("theme_type", "skin")
+        if isinstance(m.get("class"), str) and m["class"]:
+            entry["class"] = m["class"]
     entry["publisher"] = m.get("publisher", "urmail-official")
     entry["description"] = m.get("description", "")
     if isinstance(m.get("i18n"), dict) and m["i18n"]:
