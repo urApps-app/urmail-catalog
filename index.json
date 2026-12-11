@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "sequence": 9,
-  "generated_at": "2026-12-11T01:38:02Z",
-  "expires_at": "2027-06-09T01:38:02Z",
+  "sequence": 10,
+  "generated_at": "2026-12-11T01:38:26Z",
+  "expires_at": "2027-06-09T01:38:26Z",
   "publisher": "urmail-official",
   "plugins": [
     {
@@ -509,6 +509,69 @@
         "locales_dir": "i18n"
       },
       "releases": [
+        {
+          "version": "4.0.1",
+          "digest": "sha256:0c0302a24973e4f077057d1535fe4499a4e648c149ae252aa3ee3c6c81f0bc2a",
+          "download_url": "https://github.com/urApps-app/urmail-plugin-external-mail/releases/download/v4.0.1/external-mail.urplug",
+          "signature": "Y9FtRM4Uf0Kq/PAYeKE89WxX7emAu/vOVOC6i+tO/EQlLeoBEjAC4C/ZlRYplzd9DhnbRMRTpd6gaAzdh4fxDg==",
+          "published_at": "2026-12-11T01:38:26Z",
+          "compatibility": {
+            "host_abi": "^3.0.0",
+            "host_api": "^1.0.0",
+            "core_sdk": "^3.0.0",
+            "urmail_version": ">=2.0.0 <3.0.0",
+            "tested_up_to": "2.0.1",
+            "ui_contract": 2
+          },
+          "manifest_schema": 5,
+          "host_capabilities": [
+            "core:api@1",
+            "core:kv@1",
+            "net:http@1",
+            "net:imap_smtp@1"
+          ],
+          "scopes": [
+            "source.mail:read",
+            "source.mail:write",
+            "source.mail:send"
+          ],
+          "delegated_scopes": [
+            "source.mail:read",
+            "source.mail:write",
+            "source.mail:send"
+          ],
+          "allowed_hosts": [
+            "*"
+          ],
+          "events": [],
+          "hooks": [],
+          "backend_hooks": [],
+          "routes": [],
+          "providers": {
+            "nav": [
+              {
+                "id": "accounts",
+                "label_key": "plugin.external_mail.ui.manage_accounts",
+                "page": "ui/accounts.html",
+                "icon": "mail"
+              }
+            ],
+            "sources": [
+              {
+                "kind": "mail",
+                "id": "external-mail"
+              }
+            ],
+            "ui_actions": [
+              {
+                "point": "settings.tabs",
+                "id": "accounts-settings",
+                "label_key": "plugin.external_mail.ui.manage_accounts",
+                "page": "ui/accounts.html"
+              }
+            ]
+          }
+        },
         {
           "version": "4.0.0",
           "digest": "sha256:741bdd860524d09963a2b6052398e940f368a16810b4009382b9f4e1d9cf9b9d",
