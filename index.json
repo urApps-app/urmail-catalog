@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "sequence": 8,
-  "generated_at": "2026-12-10T17:38:45Z",
-  "expires_at": "2027-06-08T17:38:45Z",
+  "sequence": 9,
+  "generated_at": "2026-12-11T01:38:02Z",
+  "expires_at": "2027-06-09T01:38:02Z",
   "publisher": "urmail-official",
   "plugins": [
     {
@@ -1649,6 +1649,7 @@
       "name": "Frost",
       "kind": "theme",
       "theme_type": "skin",
+      "class": "base",
       "publisher": "urmail-official",
       "description": "Cool modern enterprise workspace theme with glacier blue accents, sharp corners, and translucent surfaces.",
       "i18n": {
@@ -1656,6 +1657,20 @@
         "locales_dir": "i18n"
       },
       "releases": [
+        {
+          "version": "4.0.1",
+          "digest": "sha256:ed025c80d76a156789b56f3f9d1943325d409ce86debecf8eecb44e2677b7191",
+          "download_url": "https://github.com/urApps-app/urmail-theme-frost/releases/download/v4.0.1/frost.urtheme",
+          "signature": "1qz4ntDB64ZVhyFfxmqBNv6HsQPtYu8CpsndrOKd5IoAuocirlNtNDPOUqmbxp2/u4ywNR2j0T3L01SmHSB/Cw==",
+          "published_at": "2026-12-11T01:38:02Z",
+          "compatibility": {
+            "core_sdk": "^3.0.0",
+            "urmail_version": ">=2.0.0 <3.0.0",
+            "tested_up_to": "2.0.1",
+            "ui_contract": 2
+          },
+          "manifest_schema": 3
+        },
         {
           "version": "4.0.0",
           "digest": "sha256:17bb84dad5beb2aaf19325d4c4f80071c38b37af6ca20df70b210960b8c86be9",
