@@ -46,7 +46,7 @@ permissions:
 
 env:
   # Pinned urmailctl source ref (tag created on the core repo before release).
-  URMAILCTL_REF: v2.0.1
+  URMAILCTL_REF: v2.4.0
 
 jobs:
   update-catalog:
