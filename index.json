@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "sequence": 21,
-  "generated_at": "2026-12-15T10:21:21Z",
-  "expires_at": "2027-06-13T10:21:21Z",
+  "sequence": 22,
+  "generated_at": "2026-12-15T11:28:49Z",
+  "expires_at": "2027-06-13T11:28:49Z",
   "publisher": "urmail-official",
   "plugins": [
     {
@@ -2449,6 +2449,111 @@
         "locales_dir": "i18n"
       },
       "releases": [
+        {
+          "version": "1.0.1",
+          "digest": "sha256:a81b1a23ff14518f6e7beb17fc2eb9a133d483cd41f2543782b53b7fcfbdb91d",
+          "download_url": "https://github.com/urApps-app/urmail-plugin-mcp/releases/download/v1.0.1/urmail-mcp.urplug",
+          "signature": "22D/IeRGUttV6jS3i8TwVelmGDVUN45WbC2v45hyYJp1w4ipgHdua4oTBdvqvOcLucQ09bn72fLZZu58PH2XAA==",
+          "published_at": "2026-12-15T11:28:49Z",
+          "compatibility": {
+            "host_abi": "^3.1.0",
+            "host_api": "^1.0.0",
+            "core_sdk": "^3.0.0",
+            "urmail_version": ">=2.9.0 <3.0.0",
+            "tested_up_to": "2.9.0",
+            "ui_contract": 2
+          },
+          "manifest_schema": 5,
+          "host_capabilities": [
+            "core:api@1",
+            "core:kv@1",
+            "core:mail@1",
+            "core:workspace@1",
+            "core:app_tools@1",
+            "core:collections@1"
+          ],
+          "scopes": [
+            "mail:read",
+            "mail:write",
+            "mail:draft",
+            "mail:send",
+            "mail:delete",
+            "workspace.calendar:read",
+            "workspace.calendar:write",
+            "workspace.calendar:delete",
+            "workspace.contacts:read",
+            "workspace.contacts:write",
+            "workspace.contacts:delete",
+            "workspace.directory:read",
+            "workspace.tasks:read",
+            "workspace.tasks:write",
+            "workspace.tasks:delete",
+            "workspace.notes:read",
+            "workspace.notes:write",
+            "workspace.notes:delete",
+            "app_tools:call",
+            "collections:read",
+            "collections:write"
+          ],
+          "delegated_scopes": [
+            "mail:read",
+            "mail:write",
+            "mail:draft",
+            "mail:send",
+            "mail:delete",
+            "workspace.calendar:read",
+            "workspace.calendar:write",
+            "workspace.calendar:delete",
+            "workspace.contacts:read",
+            "workspace.contacts:write",
+            "workspace.contacts:delete",
+            "workspace.directory:read",
+            "workspace.tasks:read",
+            "workspace.tasks:write",
+            "workspace.tasks:delete",
+            "workspace.notes:read",
+            "workspace.notes:write",
+            "workspace.notes:delete",
+            "app_tools:call",
+            "collections:read",
+            "collections:write"
+          ],
+          "allowed_hosts": [],
+          "events": [],
+          "hooks": [],
+          "backend_hooks": [],
+          "routes": [],
+          "providers": {
+            "nav": [
+              {
+                "id": "mcp",
+                "label_key": "plugin.urmail_mcp.nav.title",
+                "page": "ui/app.html",
+                "icon": "plug"
+              }
+            ],
+            "ui_actions": [
+              {
+                "point": "settings.tabs",
+                "id": "mcp-settings",
+                "label_key": "plugin.urmail_mcp.nav.title",
+                "page": "ui/app.html"
+              }
+            ],
+            "ext": {
+              "mcp.server@1": [
+                {
+                  "id": "mcp",
+                  "protocol_versions": [
+                    "2025-03-26",
+                    "2024-11-05"
+                  ],
+                  "timeout_ms": 30000
+                }
+              ]
+            }
+          }
+        },
         {
           "version": "1.0.0",
           "digest": "sha256:6a4959bae7a2215985682ba5eacf3b731ba1b6b09b1c2cf3debb030c5feacf16",
