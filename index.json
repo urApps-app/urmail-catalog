@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "sequence": 22,
-  "generated_at": "2026-12-15T11:28:49Z",
-  "expires_at": "2027-06-13T11:28:49Z",
+  "sequence": 23,
+  "generated_at": "2026-12-15T12:06:09Z",
+  "expires_at": "2027-06-13T12:06:09Z",
   "publisher": "urmail-official",
   "plugins": [
     {
@@ -10,12 +10,96 @@
       "name": "AI Mail Assistant",
       "kind": "plugin",
       "publisher": "urmail-official",
-      "description": "Privacy-first AI assistant for email reading, writing, and phishing analysis supporting OpenAI-compatible gateways, Anthropic, Azure OpenAI, and local Ollama.",
+      "description": "Privacy-first AI assistant for email reading, writing, and phishing analysis supporting OpenAI-compatible gateways, Anthropic, Azure OpenAI, Google Gemini, and local Ollama.",
       "i18n": {
         "textdomain": "plugin:urmail-ai",
         "locales_dir": "i18n"
       },
       "releases": [
+        {
+          "version": "4.1.0",
+          "digest": "sha256:fe4bded8956d6182301dd82820211381adc9c535f19e81ea751d769a31a23ce8",
+          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v4.1.0/urmail-ai.urplug",
+          "signature": "Q1f0F9ZRNDdvq2iqyFeoh0V3+OlcjBIv3asTZMlZOvFfYPwZfNCuhUI1khVTq82WDF9n/99Y0y6TfDqUJ++eAw==",
+          "published_at": "2026-12-15T12:06:09Z",
+          "compatibility": {
+            "host_abi": "^3.0.0",
+            "host_api": "^1.0.0",
+            "core_sdk": "^3.0.0",
+            "urmail_version": ">=2.0.0 <3.0.0",
+            "tested_up_to": "2.9.1",
+            "ui_contract": 2
+          },
+          "manifest_schema": 5,
+          "host_capabilities": [
+            "core:api@1",
+            "core:kv@1",
+            "net:http@1"
+          ],
+          "scopes": [],
+          "delegated_scopes": [
+            "mail:read"
+          ],
+          "allowed_hosts": [
+            "*"
+          ],
+          "events": [],
+          "hooks": [],
+          "backend_hooks": [],
+          "routes": [],
+          "providers": {
+            "ai_tasks": [
+              {
+                "task_type": "summary@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "translate@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "improve@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "draft@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "classify@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "risk@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              }
+            ]
+          }
+        },
         {
           "version": "4.0.3",
           "digest": "sha256:8f11eeef982643410acb3e08da7e12e19eb51b21e083165e010370637a79dff3",
