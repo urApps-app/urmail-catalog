@@ -5,6 +5,8 @@ Supply-chain guarantees enforced here (see README.md):
 
 * every release entry MUST carry a ``sha256:<64 hex>`` digest (computed from the archive);
 * an existing (id, version) can never be re-published with a different digest;
+* an archive's manifest.id and publisher must match the source repository that
+  owns that catalog entry (no cross-repository id hijacking);
 * every written index carries a strictly increasing integer ``sequence`` plus
   ``generated_at`` / ``expires_at`` (all covered by the Ed25519 signature) so that
   clients can reject rolled-back or stale indexes;
@@ -36,6 +38,19 @@ DIGEST_RE = re.compile(r"^sha256:[0-9a-f]{64}$")
 
 DEFAULT_TTL_DAYS = 180
 INDEX_TIME_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
+OFFICIAL_PUBLISHER = "urmail-official"
+
+# The single catalog id each known extension repository may publish. Most ids
+# equal the repo suffix after `urmail-(plugin|theme)-`; legacy ids that do not
+# are registered explicitly so a different repository can never claim them.
+REGISTERED_EXTENSION_IDS: dict[str, str] = {
+    "urApps-app/urmail-plugin-ai": "urmail-ai",
+    "urApps-app/urmail-plugin-external-mail": "external-mail",
+    "urApps-app/urmail-plugin-telegram-bot": "telegram-bot",
+    "urApps-app/urmail-plugin-mcp": "urmail-mcp",
+    "urApps-app/urmail-theme-frost": "frost",
+}
+_EXTENSION_ID_OWNERS = {ext_id: repo for repo, ext_id in REGISTERED_EXTENSION_IDS.items()}
 
 
 class CatalogError(Exception):
@@ -70,6 +85,27 @@ def validate_asset(asset: str) -> str:
 
 def kind_from_repo(repo: str) -> str:
     return validate_repo(repo).split("/", 1)[1].split("-", 2)[1]
+
+
+def expected_extension_id(repo: str) -> str:
+    """Return the only catalog id ``repo`` is allowed to publish.
+
+    Registered repositories use their explicit id; any other allow-listed repo
+    may use its suffix as its id only when that id is not owned by another repo.
+    """
+    validate_repo(repo)
+    registered = REGISTERED_EXTENSION_IDS.get(repo)
+    if registered is not None:
+        return registered
+    slug = repo.split("/", 1)[1]
+    if slug.startswith("urmail-plugin-"):
+        slug = slug[len("urmail-plugin-"):]
+    else:
+        slug = slug[len("urmail-theme-"):]
+    owner = _EXTENSION_ID_OWNERS.get(slug)
+    if owner is not None and owner != repo:
+        raise CatalogError(f"repo {repo!r} would claim extension id {slug!r} owned by {owner!r}")
+    return slug
 
 
 def validate_digest(digest: Any, where: str) -> str:
@@ -286,14 +322,25 @@ def upsert_extension(
     expected_ext = ".urplug" if kind == "plugin" else ".urtheme"
     if not archive_path.name.endswith(expected_ext):
         raise CatalogError(f"{archive_path.name}: kind {kind!r} requires a {expected_ext} archive")
+    expected_id = expected_extension_id(gh_repo)
 
     m, digest, sig = inspect_archive(archive_path)
     ext_id = m.get("id")
     if not isinstance(ext_id, str) or not ext_id:
         raise CatalogError(f"{archive_path.name}: manifest.id is required")
+    if ext_id != expected_id:
+        raise CatalogError(
+            f"{archive_path.name}: manifest.id {ext_id!r} is not bound to repository {gh_repo!r} "
+            f"(expected {expected_id!r})"
+        )
     version = m.get("version")
     if not isinstance(version, str) or not version:
         raise CatalogError(f"{archive_path.name}: manifest.version is required")
+    publisher = m.get("publisher", OFFICIAL_PUBLISHER)
+    if publisher != OFFICIAL_PUBLISHER:
+        raise CatalogError(
+            f"{archive_path.name}: manifest.publisher {publisher!r} is not {OFFICIAL_PUBLISHER!r}"
+        )
     if m.get("kind") and m["kind"] != kind:
         raise CatalogError(f"{archive_path.name}: manifest kind {m['kind']!r} != {kind!r}")
     if tag is not None:
@@ -310,6 +357,16 @@ def upsert_extension(
             existing_entry = item
             break
 
+    if existing_entry is not None:
+        recorded_repo = existing_entry.get("source_repo")
+        if recorded_repo is not None and recorded_repo != gh_repo:
+            raise CatalogError(
+                f"refusing to update {ext_id!r}: catalog entry is owned by repository "
+                f"{recorded_repo!r}, not {gh_repo!r}"
+            )
+        # Legacy entries predate source_repo. The manifest.id binding above is
+        # the ownership check for them; record the bound repo on this update.
+
     existing_releases = existing_entry.get("releases", []) if (existing_entry and merge_existing) else []
     merged_releases = merge_releases(existing_releases, [new_release], ext_id)
 
@@ -317,12 +374,18 @@ def upsert_extension(
         "id": ext_id,
         "name": m.get("name", ext_id),
         "kind": kind,
+        "source_repo": gh_repo,
     }
     if kind == "theme":
         entry["theme_type"] = m.get("theme_type", "skin")
         if isinstance(m.get("class"), str) and m["class"]:
             entry["class"] = m["class"]
-    entry["publisher"] = m.get("publisher", "urmail-official")
+    # Never let an archive change the publisher recorded for an existing entry;
+    # new entries are official-publisher-only (validated above).
+    if existing_entry is not None and existing_entry.get("publisher"):
+        entry["publisher"] = existing_entry["publisher"]
+    else:
+        entry["publisher"] = OFFICIAL_PUBLISHER
     entry["description"] = m.get("description", "")
     if isinstance(m.get("i18n"), dict) and m["i18n"]:
         entry["i18n"] = m["i18n"]

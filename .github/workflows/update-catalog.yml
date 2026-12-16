@@ -45,11 +45,16 @@ permissions:
   contents: read
 
 env:
-  # Pinned urmailctl source ref (tag created on the core repo before release).
-  URMAILCTL_REF: v2.9.0
+  # Immutable urmailctl source commit (v2.9.0). Never use a mutable tag or
+  # branch here; update the full SHA deliberately after review.
+  URMAILCTL_REF: 2c19e5434ccea47988e8a770a7cb9b20a43e67d3
 
 jobs:
   update-catalog:
+    # Signing/pushing is allowed only from the protected main branch. This
+    # keeps workflow_dispatch and other manual refs from running branch code
+    # with URMAIL_OFFICIAL_SIGNING_KEY and the contents:write token.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: write # push index.json / index.json.sig to main
@@ -200,6 +205,9 @@ jobs:
           KEY_FILE="${RUNNER_TEMP}/signing.key"
           trap 'rm -f "${KEY_FILE}"' EXIT
           (umask 077 && printf '%s\n' "${URMAIL_OFFICIAL_SIGNING_KEY}" > "${KEY_FILE}")
+          # urmailctl/build-catalog.py only receive the key file path; do not
+          # leave the raw secret in the environment of child processes.
+          unset URMAIL_OFFICIAL_SIGNING_KEY
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

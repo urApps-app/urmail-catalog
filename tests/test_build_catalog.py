@@ -7,6 +7,7 @@ import importlib.util
 import io
 import json
 import pathlib
+import re
 import tarfile
 import tempfile
 import unittest
@@ -254,9 +255,116 @@ class EntryShapeTests(unittest.TestCase):
                 "compatibility": {"core_sdk": "^2.0.0"},
             }
             a_v2 = make_archive(dd, "legacy.urtheme", v2_manifest)
-            legacy_items = bc.upsert_extension([], "theme", a_v2, THEME_REPO, "2026-12-10T00:00:00Z")
+            legacy_items = bc.upsert_extension(
+                [], "theme", a_v2, "urApps-app/urmail-theme-legacy", "2026-12-10T00:00:00Z"
+            )
             self.assertNotIn("class", legacy_items[0])
             self.assertEqual(legacy_items[0]["theme_type"], "skin")
+
+
+class IdentityBindingTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.dir = pathlib.Path(self.tmp.name)
+        self.addCleanup(self.tmp.cleanup)
+
+    def test_expected_extension_id_is_bound_to_repo(self):
+        self.assertEqual(bc.expected_extension_id(PLUGIN_REPO), "demo")
+        self.assertEqual(bc.expected_extension_id(THEME_REPO), "demo")
+        self.assertEqual(bc.expected_extension_id("urApps-app/urmail-plugin-ai"), "urmail-ai")
+        self.assertEqual(bc.expected_extension_id("urApps-app/urmail-plugin-external-mail"), "external-mail")
+        self.assertEqual(bc.expected_extension_id("urApps-app/urmail-plugin-telegram-bot"), "telegram-bot")
+        self.assertEqual(bc.expected_extension_id("urApps-app/urmail-plugin-mcp"), "urmail-mcp")
+        self.assertEqual(bc.expected_extension_id("urApps-app/urmail-theme-frost"), "frost")
+
+    def test_repo_cannot_claim_another_repos_registered_id(self):
+        # The legacy id urmail-ai belongs to urmail-plugin-ai; a repo whose
+        # suffix collides with it must not become a second valid publisher.
+        with self.assertRaises(bc.CatalogError):
+            bc.expected_extension_id("urApps-app/urmail-plugin-urmail-ai")
+        with self.assertRaises(bc.CatalogError):
+            bc.expected_extension_id("urApps-app/urmail-plugin-urmail-mcp")
+
+    def test_manifest_id_must_match_source_repo(self):
+        a = make_archive(self.dir, "demo.urplug", plugin_manifest(id="victim"))
+        for repo in (PLUGIN_REPO, "urApps-app/urmail-plugin-attacker"):
+            with self.assertRaises(bc.CatalogError, msg=repo) as cm:
+                bc.upsert_extension([], "plugin", a, repo, "t")
+            self.assertIn("not bound", str(cm.exception))
+        self.assertEqual(list(self.dir.glob("index.json*")), [])
+
+    def test_legacy_id_only_publishes_from_its_registered_repo(self):
+        ai = make_archive(self.dir, "urmail-ai.urplug", plugin_manifest(id="urmail-ai"))
+        with self.assertRaises(bc.CatalogError):
+            bc.upsert_extension(
+                [], "plugin", ai, "urApps-app/urmail-plugin-external-mail", "t"
+            )
+        items = bc.upsert_extension([], "plugin", ai, "urApps-app/urmail-plugin-ai", "t")
+        self.assertEqual(items[0]["id"], "urmail-ai")
+        self.assertEqual(items[0]["source_repo"], "urApps-app/urmail-plugin-ai")
+
+    def test_cross_repo_hijack_of_existing_entry_is_rejected(self):
+        victim = make_archive(self.dir, "demo.urplug", plugin_manifest("1.0.0"))
+        items = bc.upsert_extension([], "plugin", victim, PLUGIN_REPO, "t0")
+        attack = make_archive(self.dir, "demo.urplug", plugin_manifest("9.9.9"), extra=b"evil")
+        with self.assertRaises(bc.CatalogError):
+            bc.upsert_extension(items, "plugin", attack, "urApps-app/urmail-plugin-attacker", "t1")
+        self.assertEqual([r["version"] for r in items[0]["releases"]], ["1.0.0"])
+        self.assertEqual(items[0]["source_repo"], PLUGIN_REPO)
+
+    def test_recorded_source_repo_mismatch_is_rejected(self):
+        a = make_archive(self.dir, "demo.urplug", plugin_manifest("1.0.0"))
+        items = bc.upsert_extension([], "plugin", a, PLUGIN_REPO, "t0")
+        tampered = [dict(items[0], source_repo="urApps-app/urmail-plugin-other")]
+        a2 = make_archive(self.dir, "demo.urplug", plugin_manifest("1.1.0"), extra=b"x")
+        with self.assertRaises(bc.CatalogError) as cm:
+            bc.upsert_extension(tampered, "plugin", a2, PLUGIN_REPO, "t1")
+        self.assertIn("owned by repository", str(cm.exception))
+
+    def test_legacy_entry_without_source_repo_is_migrated(self):
+        legacy = [
+            {
+                "id": "demo",
+                "name": "Demo",
+                "kind": "plugin",
+                "publisher": "urmail-official",
+                "description": "",
+                "releases": [],
+            }
+        ]
+        a = make_archive(self.dir, "demo.urplug", plugin_manifest("1.0.0"))
+        items = bc.upsert_extension(legacy, "plugin", a, PLUGIN_REPO, "t0")
+        self.assertEqual(items[0]["source_repo"], PLUGIN_REPO)
+        self.assertEqual(items[0]["publisher"], "urmail-official")
+
+    def test_publisher_is_validated_for_new_entries(self):
+        bad = make_archive(self.dir, "demo.urplug", plugin_manifest(publisher="some-other-publisher"))
+        with self.assertRaises(bc.CatalogError):
+            bc.upsert_extension([], "plugin", bad, PLUGIN_REPO, "t0")
+        ok = make_archive(self.dir, "demo.urplug", plugin_manifest("1.0.0"), extra=b"ok")
+        items = bc.upsert_extension([], "plugin", ok, PLUGIN_REPO, "t0")
+        self.assertEqual(items[0]["publisher"], "urmail-official")
+
+    def test_existing_publisher_is_preserved(self):
+        a = make_archive(self.dir, "demo.urplug", plugin_manifest("1.0.0"))
+        items = bc.upsert_extension([], "plugin", a, PLUGIN_REPO, "t0")
+        items[0]["publisher"] = "legacy-official-publisher"
+        a2 = make_archive(self.dir, "demo.urplug", plugin_manifest("1.1.0"), extra=b"x")
+        items2 = bc.upsert_extension(items, "plugin", a2, PLUGIN_REPO, "t1")
+        self.assertEqual(items2[0]["publisher"], "legacy-official-publisher")
+        self.assertEqual(items2[0]["source_repo"], PLUGIN_REPO)
+
+
+class WorkflowHardeningTests(unittest.TestCase):
+    def test_update_workflow_pins_urmailctl_and_guards_main(self):
+        root = pathlib.Path(__file__).resolve().parent.parent
+        wf = (root / ".github/workflows/update-catalog.yml").read_text(encoding="utf-8")
+        m = re.search(r"(?m)^\s*URMAILCTL_REF:\s*(\S+)\s*$", wf)
+        self.assertIsNotNone(m)
+        self.assertEqual(m.group(1), "2c19e5434ccea47988e8a770a7cb9b20a43e67d3")  # v2.9.0
+        self.assertNotRegex(m.group(1), r"^v")
+        self.assertIn("if: github.ref == 'refs/heads/main'", wf)
+        self.assertRegex(wf, r"(?m)^\s*unset URMAIL_OFFICIAL_SIGNING_KEY\s*$")
 
 
 class SequenceTests(unittest.TestCase):
