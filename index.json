@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "sequence": 32,
-  "generated_at": "2026-12-16T13:04:03Z",
-  "expires_at": "2027-06-14T13:04:03Z",
+  "sequence": 33,
+  "generated_at": "2026-12-16T13:05:51Z",
+  "expires_at": "2027-06-14T13:05:51Z",
   "publisher": "urmail-official",
   "plugins": [
     {
@@ -3581,6 +3581,7 @@
       "id": "urmail-mcp",
       "name": "MCP Server",
       "kind": "plugin",
+      "source_repo": "urApps-app/urmail-plugin-mcp",
       "publisher": "urmail-official",
       "description": "Official urMail Model Context Protocol (MCP 2025-03-26) server exposing member mail, calendar, contacts, directory, tasks, notes, and plugin tools with tiered browser confirmations.",
       "i18n": {
@@ -3588,6 +3589,111 @@
         "locales_dir": "i18n"
       },
       "releases": [
+        {
+          "version": "1.1.1",
+          "digest": "sha256:994466d350052cfcc1c53c7ab232ed025cd9ea0e848a57cfee4f5e0f61788e11",
+          "download_url": "https://github.com/urApps-app/urmail-plugin-mcp/releases/download/v1.1.1/urmail-mcp.urplug",
+          "signature": "jcyfWEuGxPwE8Ca2BEVVIrp9HDY/O3UYoUA+g6zJJYOF5HT9eaz/KScJnq3tyfn5L9lb1nYjzoOVgsGCUuT3DQ==",
+          "published_at": "2026-12-16T13:05:51Z",
+          "compatibility": {
+            "host_abi": "^3.1.0",
+            "host_api": "^1.0.0",
+            "core_sdk": "^3.0.0",
+            "urmail_version": ">=2.9.0 <3.0.0",
+            "tested_up_to": "2.9.0",
+            "ui_contract": 2
+          },
+          "manifest_schema": 5,
+          "host_capabilities": [
+            "core:api@1",
+            "core:kv@1",
+            "core:mail@1",
+            "core:workspace@1",
+            "core:app_tools@1",
+            "core:collections@1"
+          ],
+          "scopes": [
+            "mail:read",
+            "mail:write",
+            "mail:draft",
+            "mail:send",
+            "mail:delete",
+            "workspace.calendar:read",
+            "workspace.calendar:write",
+            "workspace.calendar:delete",
+            "workspace.contacts:read",
+            "workspace.contacts:write",
+            "workspace.contacts:delete",
+            "workspace.directory:read",
+            "workspace.tasks:read",
+            "workspace.tasks:write",
+            "workspace.tasks:delete",
+            "workspace.notes:read",
+            "workspace.notes:write",
+            "workspace.notes:delete",
+            "app_tools:call",
+            "collections:read",
+            "collections:write"
+          ],
+          "delegated_scopes": [
+            "mail:read",
+            "mail:write",
+            "mail:draft",
+            "mail:send",
+            "mail:delete",
+            "workspace.calendar:read",
+            "workspace.calendar:write",
+            "workspace.calendar:delete",
+            "workspace.contacts:read",
+            "workspace.contacts:write",
+            "workspace.contacts:delete",
+            "workspace.directory:read",
+            "workspace.tasks:read",
+            "workspace.tasks:write",
+            "workspace.tasks:delete",
+            "workspace.notes:read",
+            "workspace.notes:write",
+            "workspace.notes:delete",
+            "app_tools:call",
+            "collections:read",
+            "collections:write"
+          ],
+          "allowed_hosts": [],
+          "events": [],
+          "hooks": [],
+          "backend_hooks": [],
+          "routes": [],
+          "providers": {
+            "nav": [
+              {
+                "id": "mcp",
+                "label_key": "plugin.urmail_mcp.nav.title",
+                "page": "ui/app.html",
+                "icon": "plug"
+              }
+            ],
+            "ui_actions": [
+              {
+                "point": "settings.tabs",
+                "id": "mcp-settings",
+                "label_key": "plugin.urmail_mcp.nav.title",
+                "page": "ui/app.html"
+              }
+            ],
+            "ext": {
+              "mcp.server@1": [
+                {
+                  "id": "mcp",
+                  "protocol_versions": [
+                    "2025-03-26",
+                    "2024-11-05"
+                  ],
+                  "timeout_ms": 30000
+                }
+              ]
+            }
+          }
+        },
         {
           "version": "1.1.0",
           "digest": "sha256:c65dd6191ceed90314a4b53133c05390c11362b8feeba4ed73c9318d4d27e900",
