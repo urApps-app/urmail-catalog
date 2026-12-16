@@ -145,6 +145,33 @@ def parse_semver(version: str) -> tuple[int, int, int, int, tuple[tuple[int, Any
     return (major, minor, patch, 0, tuple(pre_tokens))
 
 
+MAX_MANIFEST_BYTES = 1024 * 1024  # manifest.json must stay under 1 MiB
+MAX_SIGNATURE_BYTES = 64 * 1024  # signature must stay under 64 KiB
+
+
+def _read_bounded(tf: tarfile.TarFile, name: str, limit: int) -> bytes:
+    """Read a single archive member, refusing any entry beyond ``limit`` bytes.
+
+    ``TarInfo.size`` is attacker-controlled, so the hard guarantee comes from
+    reading at most ``limit + 1`` bytes through the decompressor: a gzip bomb
+    can never expand past that window on the runner.
+    """
+    member = tf.getmember(name)
+    if member.size > limit:
+        raise CatalogError(
+            f"{name} is {member.size} bytes; the limit is {limit} bytes"
+        )
+    fobj = tf.extractfile(member)
+    if fobj is None:
+        raise CatalogError(f"archive lacks {name}")
+    data = fobj.read(limit + 1)
+    if len(data) > limit:
+        raise CatalogError(
+            f"{name} exceeds the {limit}-byte limit (declared size {member.size})"
+        )
+    return data
+
+
 def inspect_archive(path: pathlib.Path) -> tuple[dict[str, Any], str, str]:
     try:
         raw = path.read_bytes()
@@ -153,12 +180,10 @@ def inspect_archive(path: pathlib.Path) -> tuple[dict[str, Any], str, str]:
     digest = "sha256:" + hashlib.sha256(raw).hexdigest()
     try:
         with tarfile.open(path, "r:gz") as tf:
-            manifest_f = tf.extractfile("manifest.json")
-            sig_f = tf.extractfile("signature")
-            if manifest_f is None or sig_f is None:
-                raise CatalogError(f"{path.name}: archive lacks manifest.json or signature")
-            manifest = json.loads(manifest_f.read().decode("utf-8"))
-            sig = sig_f.read().decode("utf-8").strip()
+            manifest_raw = _read_bounded(tf, "manifest.json", MAX_MANIFEST_BYTES)
+            sig_raw = _read_bounded(tf, "signature", MAX_SIGNATURE_BYTES)
+            manifest = json.loads(manifest_raw.decode("utf-8"))
+            sig = sig_raw.decode("utf-8").strip()
     except (tarfile.TarError, KeyError, ValueError) as exc:
         raise CatalogError(f"{path.name}: cannot read archive: {exc}") from exc
     if not isinstance(manifest, dict):

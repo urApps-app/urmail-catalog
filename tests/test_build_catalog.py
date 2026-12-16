@@ -134,6 +134,46 @@ class ValidationTests(unittest.TestCase):
             self.assertEqual(rc, 1)
 
 
+class ArchiveReadLimitTests(unittest.TestCase):
+    """Regression test for the gzip-decompression-bomb finding (F-8043aba94c):
+    manifest.json and signature reads from release archives must be bounded.
+    """
+
+    def test_oversized_manifest_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            m = plugin_manifest()
+            m["pad"] = "A" * (bc.MAX_MANIFEST_BYTES + 64)
+            a = make_archive(pathlib.Path(d), "demo.urplug", m)
+            with self.assertRaises(bc.CatalogError) as cm:
+                bc.inspect_archive(a)
+            self.assertIn("limit", str(cm.exception))
+
+    def test_oversized_signature_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            a = make_archive(
+                pathlib.Path(d),
+                "demo.urplug",
+                plugin_manifest(),
+                signature="S" * (bc.MAX_SIGNATURE_BYTES + 64),
+            )
+            with self.assertRaises(bc.CatalogError) as cm:
+                bc.inspect_archive(a)
+            self.assertIn("limit", str(cm.exception))
+
+    def test_bounds_just_under_limit_accepted(self):
+        with tempfile.TemporaryDirectory() as d:
+            m = plugin_manifest()
+            m["pad"] = "A" * (bc.MAX_MANIFEST_BYTES - 4096)
+            a = make_archive(
+                pathlib.Path(d),
+                "demo.urplug",
+                m,
+                signature="S" * (bc.MAX_SIGNATURE_BYTES - 1024),
+            )
+            manifest, _, sig = bc.inspect_archive(a)
+            self.assertEqual(manifest["id"], "demo")
+            self.assertTrue(sig)
+
 class DigestTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
