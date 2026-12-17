@@ -84,7 +84,7 @@ monthly `schedule` that runs `--refresh` so the 180-day `expires_at` window neve
   - control characters/newlines are rejected outright.
 - The kind is derived from the repository name (an optional `kind` must agree with it). Extension workflows send only
   `repo`, `tag` and `asset` in the dispatch payload.
-- `urmailctl` is built from the core repository at the pinned ref `URMAILCTL_REF` (currently `v1.3.0`), not from `main`.
+- `urmailctl` is built from the core repository at the immutable commit in `URMAILCTL_REF` (core `v2.12.0`).
   The core repo must carry that tag before the first run.
 - All third-party actions are pinned to full commit SHAs. The workflow token is `contents: read` except for the single job
   that pushes the index.
@@ -106,7 +106,7 @@ The core is deployed **before** this repository publishes its first hardened ind
 
 1. Deploy the core with the hardened catalog client. The live `index.json` still has no `sequence`/`expires_at`; the core
    accepts it (recorded as `sequence=0`, warning in the log) so nothing breaks.
-2. Create the core tag referenced by `URMAILCTL_REF` (`v1.3.0`) and merge this repository's changes.
+2. Verify that the reviewed core commit in `URMAILCTL_REF` is available upstream, then merge the catalog workflow changes.
 3. Publish the first hardened index: cut any extension release, or run `update-catalog` manually with `refresh = true`.
    It carries `sequence >= 1`. Every core that syncs it enters strict mode: unsequenced/older/expired indexes are rejected
    (error in the log and in the source's `last_error`; the previously cached index stays untouched).
