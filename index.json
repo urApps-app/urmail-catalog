@@ -1,1344 +1,10 @@
 {
   "schema_version": 1,
-  "sequence": 50,
-  "generated_at": "2026-12-18T09:26:55Z",
-  "expires_at": "2027-06-16T09:26:55Z",
+  "sequence": 51,
+  "generated_at": "2026-12-18T12:09:12Z",
+  "expires_at": "2027-06-16T12:09:12Z",
   "publisher": "urmail-official",
   "plugins": [
-    {
-      "id": "urmail-ai",
-      "name": "AI Mail Assistant",
-      "kind": "plugin",
-      "source_repo": "urApps-app/urmail-plugin-ai",
-      "publisher": "urmail-official",
-      "description": "Privacy-first AI assistant for email reading, writing, and phishing analysis supporting OpenAI-compatible gateways, Anthropic, Azure OpenAI, Google Gemini, and local Ollama.",
-      "i18n": {
-        "textdomain": "plugin:urmail-ai",
-        "locales_dir": "i18n"
-      },
-      "releases": [
-        {
-          "version": "4.3.0",
-          "digest": "sha256:73173010ff8940a696f98a74413ce4a0209052428784b3aed63de1f5a7764140",
-          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v4.3.0/urmail-ai.urplug",
-          "signature": "IFCOhhVLCGS+iloAmtBaqft6fRZ8nVxu0FkKdiNVziNLXkFFrdOwxIO5lvona7INO0ZWtckHbTtOQMYL7ujVDA==",
-          "published_at": "2026-12-18T08:00:51Z",
-          "compatibility": {
-            "host_abi": "^3.0.0",
-            "host_api": "^1.0.0",
-            "core_sdk": "^3.0.0",
-            "urmail_version": ">=2.0.0 <3.0.0",
-            "tested_up_to": "2.14.0",
-            "ui_contract": 2
-          },
-          "manifest_schema": 5,
-          "host_capabilities": [
-            "core:api@1",
-            "core:kv@1",
-            "net:http@1"
-          ],
-          "scopes": [],
-          "delegated_scopes": [
-            "mail:read"
-          ],
-          "allowed_hosts": [
-            "*"
-          ],
-          "events": [],
-          "hooks": [],
-          "backend_hooks": [],
-          "routes": [],
-          "providers": {
-            "ai_tasks": [
-              {
-                "task_type": "summary@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "translate@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "improve@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "draft@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "classify@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "risk@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              }
-            ]
-          }
-        },
-        {
-          "version": "4.2.4",
-          "digest": "sha256:f89e0d9b9632ade81fc67f70679cef3d4803b0829595d6d18fcce6c6a235081a",
-          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v4.2.4/urmail-ai.urplug",
-          "signature": "95k2h2LKkWh4/c5edpVloIKXdNAyLYsOwxmspiBS7/J5M8Fu+TY2oaRlMIXBwjr/p55ruXKOLMIsfnpU1WeHBw==",
-          "published_at": "2026-12-18T05:38:56Z",
-          "compatibility": {
-            "host_abi": "^3.0.0",
-            "host_api": "^1.0.0",
-            "core_sdk": "^3.0.0",
-            "urmail_version": ">=2.0.0 <3.0.0",
-            "tested_up_to": "2.13.0",
-            "ui_contract": 2
-          },
-          "manifest_schema": 5,
-          "host_capabilities": [
-            "core:api@1",
-            "core:kv@1",
-            "net:http@1"
-          ],
-          "scopes": [],
-          "delegated_scopes": [
-            "mail:read"
-          ],
-          "allowed_hosts": [
-            "*"
-          ],
-          "events": [],
-          "hooks": [],
-          "backend_hooks": [],
-          "routes": [],
-          "providers": {
-            "ai_tasks": [
-              {
-                "task_type": "summary@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "translate@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "improve@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "draft@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "classify@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "risk@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              }
-            ]
-          }
-        },
-        {
-          "version": "4.2.3",
-          "digest": "sha256:628c14ca110bdff0273abb3a4c51e72c5c9912713ccf2ebc3a2d5fdc8ca937da",
-          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v4.2.3/urmail-ai.urplug",
-          "signature": "M1heIig/0E3TG4zFhHJIgL2AnrRlHvWn2LomQlVPEQAQzCaUpKLIJHRGs4Ksvo1oy2H0PFYrBSvfhHGpgGvVAg==",
-          "published_at": "2026-12-17T17:19:43Z",
-          "compatibility": {
-            "host_abi": "^3.0.0",
-            "host_api": "^1.0.0",
-            "core_sdk": "^3.0.0",
-            "urmail_version": ">=2.0.0 <3.0.0",
-            "tested_up_to": "2.12.0",
-            "ui_contract": 2
-          },
-          "manifest_schema": 5,
-          "host_capabilities": [
-            "core:api@1",
-            "core:kv@1",
-            "net:http@1"
-          ],
-          "scopes": [],
-          "delegated_scopes": [
-            "mail:read"
-          ],
-          "allowed_hosts": [
-            "*"
-          ],
-          "events": [],
-          "hooks": [],
-          "backend_hooks": [],
-          "routes": [],
-          "providers": {
-            "ai_tasks": [
-              {
-                "task_type": "summary@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "translate@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "improve@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "draft@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "classify@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "risk@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              }
-            ]
-          }
-        },
-        {
-          "version": "4.2.2",
-          "digest": "sha256:6b05b8c52c8f0f9d4c7cdeaee5c381b1d91056cf6d94b252d608525d714ff3ad",
-          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v4.2.2/urmail-ai.urplug",
-          "signature": "iLYsH9Ln6K4G4DxQwidDxzXbDfUF+7BAqiUFZhh269jN09eRm537jkBuKYuc8O8LGINXIBB/D/46rGIAp9vTBA==",
-          "published_at": "2026-12-16T13:48:18Z",
-          "compatibility": {
-            "host_abi": "^3.0.0",
-            "host_api": "^1.0.0",
-            "core_sdk": "^3.0.0",
-            "urmail_version": ">=2.0.0 <3.0.0",
-            "tested_up_to": "2.9.1",
-            "ui_contract": 2
-          },
-          "manifest_schema": 5,
-          "host_capabilities": [
-            "core:api@1",
-            "core:kv@1",
-            "net:http@1"
-          ],
-          "scopes": [],
-          "delegated_scopes": [
-            "mail:read"
-          ],
-          "allowed_hosts": [
-            "*"
-          ],
-          "events": [],
-          "hooks": [],
-          "backend_hooks": [],
-          "routes": [],
-          "providers": {
-            "ai_tasks": [
-              {
-                "task_type": "summary@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "translate@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "improve@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "draft@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "classify@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "risk@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              }
-            ]
-          }
-        },
-        {
-          "version": "4.2.1",
-          "digest": "sha256:e17c0c9539326b33bd947ab6d2a28bcd9ae9dfc5d2b87de9ed756738ea22f0ab",
-          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v4.2.1/urmail-ai.urplug",
-          "signature": "nt4bFxfr7WOP/TEoM8bwQFCbG/GSDjAwXtiQyD5WLzRbdFUIzWSOhpC097Mqk+cfZy/TcT9p5x7NlVVWjBTPDw==",
-          "published_at": "2026-12-16T13:03:52Z",
-          "compatibility": {
-            "host_abi": "^3.0.0",
-            "host_api": "^1.0.0",
-            "core_sdk": "^3.0.0",
-            "urmail_version": ">=2.0.0 <3.0.0",
-            "tested_up_to": "2.9.1",
-            "ui_contract": 2
-          },
-          "manifest_schema": 5,
-          "host_capabilities": [
-            "core:api@1",
-            "core:kv@1",
-            "net:http@1"
-          ],
-          "scopes": [],
-          "delegated_scopes": [
-            "mail:read"
-          ],
-          "allowed_hosts": [
-            "*"
-          ],
-          "events": [],
-          "hooks": [],
-          "backend_hooks": [],
-          "routes": [],
-          "providers": {
-            "ai_tasks": [
-              {
-                "task_type": "summary@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "translate@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "improve@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "draft@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "classify@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "risk@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              }
-            ]
-          }
-        },
-        {
-          "version": "4.2.0",
-          "digest": "sha256:64f0a2d9dc81d83896f595eeeb12d88847876b8befc1c25b3b7baa86a110637f",
-          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v4.2.0/urmail-ai.urplug",
-          "signature": "ZG8hfgUniolmU0/vu9rXvtzRETuVDg3wszxb7Ihdv+dbHxsPt2bI4o5fRkxvlJHHANw4CbaAAXubRMJ+F9VIAQ==",
-          "published_at": "2026-12-16T11:36:54Z",
-          "compatibility": {
-            "host_abi": "^3.0.0",
-            "host_api": "^1.0.0",
-            "core_sdk": "^3.0.0",
-            "urmail_version": ">=2.0.0 <3.0.0",
-            "tested_up_to": "2.9.1",
-            "ui_contract": 2
-          },
-          "manifest_schema": 5,
-          "host_capabilities": [
-            "core:api@1",
-            "core:kv@1",
-            "net:http@1"
-          ],
-          "scopes": [],
-          "delegated_scopes": [
-            "mail:read"
-          ],
-          "allowed_hosts": [
-            "*"
-          ],
-          "events": [],
-          "hooks": [],
-          "backend_hooks": [],
-          "routes": [],
-          "providers": {
-            "ai_tasks": [
-              {
-                "task_type": "summary@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "translate@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "improve@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "draft@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "classify@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "risk@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              }
-            ]
-          }
-        },
-        {
-          "version": "4.1.0",
-          "digest": "sha256:fe4bded8956d6182301dd82820211381adc9c535f19e81ea751d769a31a23ce8",
-          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v4.1.0/urmail-ai.urplug",
-          "signature": "Q1f0F9ZRNDdvq2iqyFeoh0V3+OlcjBIv3asTZMlZOvFfYPwZfNCuhUI1khVTq82WDF9n/99Y0y6TfDqUJ++eAw==",
-          "published_at": "2026-12-15T12:06:09Z",
-          "compatibility": {
-            "host_abi": "^3.0.0",
-            "host_api": "^1.0.0",
-            "core_sdk": "^3.0.0",
-            "urmail_version": ">=2.0.0 <3.0.0",
-            "tested_up_to": "2.9.1",
-            "ui_contract": 2
-          },
-          "manifest_schema": 5,
-          "host_capabilities": [
-            "core:api@1",
-            "core:kv@1",
-            "net:http@1"
-          ],
-          "scopes": [],
-          "delegated_scopes": [
-            "mail:read"
-          ],
-          "allowed_hosts": [
-            "*"
-          ],
-          "events": [],
-          "hooks": [],
-          "backend_hooks": [],
-          "routes": [],
-          "providers": {
-            "ai_tasks": [
-              {
-                "task_type": "summary@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "translate@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "improve@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "draft@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "classify@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "risk@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              }
-            ]
-          }
-        },
-        {
-          "version": "4.0.3",
-          "digest": "sha256:8f11eeef982643410acb3e08da7e12e19eb51b21e083165e010370637a79dff3",
-          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v4.0.3/urmail-ai.urplug",
-          "signature": "Q0BfylvYigK9z+MzPimc/ArEL9tmmhxL7liNkMHto1eNbe91A4GIuO9MGW/qa9NXuWkvwgIB+QcMiSmEB/27BQ==",
-          "published_at": "2026-12-11T05:11:34Z",
-          "compatibility": {
-            "host_abi": "^3.0.0",
-            "host_api": "^1.0.0",
-            "core_sdk": "^3.0.0",
-            "urmail_version": ">=2.0.0 <3.0.0",
-            "tested_up_to": "2.4.0",
-            "ui_contract": 2
-          },
-          "manifest_schema": 5,
-          "host_capabilities": [
-            "core:api@1",
-            "core:kv@1",
-            "net:http@1"
-          ],
-          "scopes": [],
-          "delegated_scopes": [
-            "mail:read"
-          ],
-          "allowed_hosts": [
-            "*"
-          ],
-          "events": [],
-          "hooks": [],
-          "backend_hooks": [],
-          "routes": [],
-          "providers": {
-            "ai_tasks": [
-              {
-                "task_type": "summary@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "translate@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "improve@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "draft@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "classify@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "risk@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              }
-            ]
-          }
-        },
-        {
-          "version": "4.0.2",
-          "digest": "sha256:5e9a3ef6642244ddaedef86dbe07c8227c4dab7c558acbe2b1cbfedf1c5d9f1f",
-          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v4.0.2/urmail-ai.urplug",
-          "signature": "5r6NBVO++CWyTZCySa7iezUt5eVzFHZHiZbfe1gk4J99z8zdrTf6o2uiEoCmntgwPP+fcqivsaD6ZtvuY3/oBw==",
-          "published_at": "2026-12-11T05:04:27Z",
-          "compatibility": {
-            "host_abi": "^3.0.0",
-            "host_api": "^1.0.0",
-            "core_sdk": "^3.0.0",
-            "urmail_version": ">=2.0.0 <3.0.0",
-            "tested_up_to": "2.4.0",
-            "ui_contract": 2
-          },
-          "manifest_schema": 5,
-          "host_capabilities": [
-            "core:api@1",
-            "core:kv@1",
-            "net:http@1"
-          ],
-          "scopes": [],
-          "delegated_scopes": [
-            "mail:read"
-          ],
-          "allowed_hosts": [
-            "*"
-          ],
-          "events": [],
-          "hooks": [],
-          "backend_hooks": [],
-          "routes": [],
-          "providers": {
-            "ai_tasks": [
-              {
-                "task_type": "summary@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "translate@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "improve@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "draft@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "classify@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "risk@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              }
-            ]
-          }
-        },
-        {
-          "version": "4.0.1",
-          "digest": "sha256:8501b469f70f1e78b804efd2254d7e67ec9ee94d5f963cc62ff04ae4df685736",
-          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v4.0.1/urmail-ai.urplug",
-          "signature": "1aqrRuwXTMkvStAFcMHwRyDoTSRUuHgRKfm526+NNC9ZiEmq0MyHpJwHnaMJF5DqbgtxzXD0cvuSANtaW0UdAA==",
-          "published_at": "2026-12-11T01:38:56Z",
-          "compatibility": {
-            "host_abi": "^3.0.0",
-            "host_api": "^1.0.0",
-            "core_sdk": "^3.0.0",
-            "urmail_version": ">=2.0.0 <3.0.0",
-            "tested_up_to": "2.0.1",
-            "ui_contract": 2
-          },
-          "manifest_schema": 5,
-          "host_capabilities": [
-            "core:api@1",
-            "core:kv@1",
-            "net:http@1"
-          ],
-          "scopes": [],
-          "delegated_scopes": [
-            "mail:read"
-          ],
-          "allowed_hosts": [
-            "*"
-          ],
-          "events": [],
-          "hooks": [],
-          "backend_hooks": [],
-          "routes": [],
-          "providers": {
-            "ai_tasks": [
-              {
-                "task_type": "summary@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "translate@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "improve@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "draft@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "classify@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "risk@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              }
-            ]
-          }
-        },
-        {
-          "version": "4.0.0",
-          "digest": "sha256:8c5376ce82c39461a77a4da793877c18c37c0cea7b5ac991393f29630b757a32",
-          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v4.0.0/urmail-ai.urplug",
-          "signature": "eyoQuSBXA8wJWTw8+xlnuGunyhkMhlZ7Lt+wTRprU2X5Kfvzuh+AUpixN+hiLhzTaRuToyDtX3c5Sej7RtoYBg==",
-          "published_at": "2026-12-10T17:38:04Z",
-          "compatibility": {
-            "host_abi": "^3.0.0",
-            "host_api": "^1.0.0",
-            "core_sdk": "^3.0.0",
-            "urmail_version": ">=2.0.0 <3.0.0",
-            "tested_up_to": "2.0.0",
-            "ui_contract": 2
-          },
-          "manifest_schema": 5,
-          "host_capabilities": [
-            "core:api@1",
-            "core:kv@1",
-            "net:http@1"
-          ],
-          "scopes": [],
-          "delegated_scopes": [
-            "mail:read"
-          ],
-          "allowed_hosts": [
-            "*"
-          ],
-          "events": [],
-          "hooks": [],
-          "backend_hooks": [],
-          "routes": [],
-          "providers": {
-            "ai_tasks": [
-              {
-                "task_type": "summary@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "translate@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "improve@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "draft@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "classify@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              },
-              {
-                "task_type": "risk@1",
-                "supported_localities": [
-                  "local",
-                  "cloud"
-                ],
-                "cost_unit": "token"
-              }
-            ]
-          }
-        },
-        {
-          "version": "3.1.0",
-          "digest": "sha256:de62a0763596d4954cb82d95240ee9857d4aa2c720da8a21f0912079961386c7",
-          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v3.1.0/urmail-ai.urplug",
-          "signature": "j//N4hSJasDclICCYQzK27BOvXg09CdRRG+x4dVZsebO5EOVH34f+yy4/7Y1xOK5j6NAmSbMGQXoLl6mVtD6AA==",
-          "published_at": "2026-12-10T13:48:01Z",
-          "compatibility": {
-            "host_abi": "^2.0.0",
-            "host_api": "^1.0.0",
-            "core_sdk": "^2.0.0",
-            "urmail_version": ">=1.0.0 <2.0.0",
-            "tested_up_to": "1.2.0",
-            "ui_contract": 1
-          },
-          "host_capabilities": [
-            "core:api@1",
-            "core:kv@1",
-            "net:http@1"
-          ],
-          "scopes": [],
-          "delegated_scopes": [],
-          "allowed_hosts": [
-            "*"
-          ],
-          "events": [],
-          "hooks": [],
-          "backend_hooks": [
-            {
-              "hook": "mail.message.render_meta",
-              "type": "filter",
-              "priority": 20,
-              "security_critical": false,
-              "fail_policy": "fail-open",
-              "timeout_ms": 500
-            }
-          ],
-          "routes": [],
-          "render_mode": "esm",
-          "ui": {
-            "entry": "dist/index.mjs"
-          }
-        },
-        {
-          "version": "3.0.4",
-          "digest": "sha256:080b17ad4e5eed0ec7742f0459599d0a7cd69d9c3b8f16f7597790a04537869b",
-          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v3.0.4/urmail-ai.urplug",
-          "signature": "Lcp0cj7Tmj7k+YgI0uToBYbl511wMhEaRwdPFfzHS/oEslr8MVdh+U+L2Wq/EF4QtdcmfN6K9TiGZaipUqgMBw==",
-          "published_at": "2026-12-10T04:15:57Z",
-          "compatibility": {
-            "host_abi": "^2.0.0",
-            "host_api": "^1.0.0",
-            "core_sdk": "^2.0.0",
-            "urmail_version": ">=1.0.0 <2.0.0",
-            "tested_up_to": "1.2.0"
-          },
-          "host_capabilities": [
-            "core:api@1",
-            "core:kv@1",
-            "net:http@1"
-          ],
-          "scopes": [],
-          "delegated_scopes": [],
-          "allowed_hosts": [
-            "*"
-          ],
-          "hooks": [],
-          "routes": []
-        },
-        {
-          "version": "3.0.3",
-          "digest": "sha256:e03380994003788b79c2c8ca3c81f89d4526c4e4f562a6472f50ce408234dd26",
-          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v3.0.3/urmail-ai.urplug",
-          "signature": "wz3mNZIfrqx9xm6PBMWMYDsCCbqurlquhZ4Y3j0hN2ZoAt2kHa/dFDCQKNDjdoJG4zOky02olbVtzzIIlHUYAg==",
-          "published_at": "2026-12-10T02:29:52Z",
-          "compatibility": {
-            "host_abi": "^2.0.0",
-            "host_api": "^1.0.0",
-            "core_sdk": "^2.0.0",
-            "urmail_version": ">=1.0.0 <2.0.0",
-            "tested_up_to": "1.2.0"
-          },
-          "host_capabilities": [
-            "core:api@1",
-            "core:kv@1",
-            "net:http@1"
-          ],
-          "scopes": [],
-          "delegated_scopes": [
-            "mail:read"
-          ],
-          "allowed_hosts": [
-            "*"
-          ],
-          "hooks": [],
-          "routes": []
-        },
-        {
-          "version": "3.0.2",
-          "digest": "sha256:e15a45557d64fad7d2c3a61990216d9d56e23a4c79dd9444a249f86f0d2c49a2",
-          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v3.0.2/urmail-ai.urplug",
-          "signature": "vuY6pSGu7Njr2Zhyz030w0wAj1QWEawcebKjJw/Acl6V168ZS6sjb6goYPFngjuScFTk5YCSbdVj7ux8WOWwDg==",
-          "published_at": "2026-12-10T02:06:05Z",
-          "compatibility": {
-            "host_abi": "^2.0.0",
-            "host_api": "^1.0.0",
-            "core_sdk": "^2.0.0",
-            "urmail_version": ">=1.0.0 <2.0.0",
-            "tested_up_to": "1.2.0"
-          },
-          "host_capabilities": [
-            "core:api@1",
-            "core:kv@1",
-            "net:http@1"
-          ],
-          "scopes": [],
-          "delegated_scopes": [
-            "mail:read"
-          ],
-          "allowed_hosts": [
-            "*"
-          ],
-          "hooks": [],
-          "routes": []
-        },
-        {
-          "version": "3.0.1",
-          "digest": "sha256:da25c7a625327c13484da530dd5dfad9ee2aa12e484a7b41ef67eb9b03fe882c",
-          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v3.0.1/urmail-ai.urplug",
-          "signature": "RT1cFRJ0yWdFgEkVlANCRIdliA7RPjKQSAfSs0UJzPvivE8nOnL7llx7p9EaWS5yISpwYnFBBhPuu18Xm5FpBA==",
-          "published_at": "2026-12-10T01:40:27Z",
-          "compatibility": {
-            "host_abi": "^2.0.0",
-            "host_api": "^1.0.0",
-            "core_sdk": "^2.0.0",
-            "urmail_version": ">=1.0.0 <2.0.0",
-            "tested_up_to": "1.2.0"
-          },
-          "host_capabilities": [
-            "core:api@1",
-            "core:kv@1",
-            "net:http@1"
-          ],
-          "scopes": [],
-          "delegated_scopes": [
-            "mail:read"
-          ],
-          "allowed_hosts": [
-            "*"
-          ],
-          "hooks": [],
-          "routes": []
-        },
-        {
-          "version": "3.0.0",
-          "digest": "sha256:2971850dfce3947ba9123065548cfa6962dfc97c3204bac4ba9be42a27aabd8b",
-          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v3.0.0/urmail-ai.urplug",
-          "signature": "l4abSJ+C/daNzw+cbwAtRjILHu/0/sYplkOyWYvstzSRq9OmioW6jMFVLv+50ooSC9ASm6eKAT/P5Poaz5NmDg==",
-          "published_at": "2026-12-09T15:07:25Z",
-          "compatibility": {
-            "host_abi": "^2.0.0",
-            "host_api": "^1.0.0",
-            "core_sdk": "^2.0.0",
-            "urmail_version": ">=1.0.0 <2.0.0",
-            "tested_up_to": "1.2.0"
-          },
-          "host_capabilities": [
-            "core:api@1",
-            "core:kv@1",
-            "net:http@1"
-          ],
-          "scopes": [],
-          "delegated_scopes": [
-            "mail:read"
-          ],
-          "allowed_hosts": [
-            "*"
-          ],
-          "hooks": [],
-          "routes": []
-        },
-        {
-          "version": "2.2.1",
-          "digest": "sha256:6ced05f6af8f37dd3cb6511d212283e3092d2340a1b1b7593995662475691b56",
-          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v2.2.1/urmail-ai.urplug",
-          "signature": "Te/Sw/GP8nekhdbDXiOfWl8yMciyBBsIG/XJh0opBejBtAwse9GhRvjbhUCorSGpujpxbgWZB9caAEiSphWgDw==",
-          "published_at": "2026-12-09T13:57:30Z",
-          "compatibility": {
-            "host_abi": "^2.0.0",
-            "host_api": "^1.0.0",
-            "urmail_version": ">=1.0.0 <2.0.0",
-            "tested_up_to": "1.0.0"
-          },
-          "host_capabilities": [
-            "core:api@1",
-            "core:kv@1",
-            "net:http@1"
-          ],
-          "scopes": [],
-          "delegated_scopes": [
-            "mail:read"
-          ],
-          "allowed_hosts": [
-            "*"
-          ],
-          "hooks": [],
-          "routes": []
-        },
-        {
-          "version": "2.2.0",
-          "digest": "sha256:660d99809b6e030a95f8406e71654a62f23e42f235ff8d56e20d715846924085",
-          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v2.2.0/urmail-ai.urplug",
-          "signature": "p2nZbMaVUI2pXH30ENptKC1+yJB/d+4qrO/FBjtroUk/gulOhuSmZWmi0Nwh20U2kgvgqemr/R/KAXXq+ZDeAw==",
-          "published_at": "2026-12-09T13:32:41Z",
-          "compatibility": {
-            "host_abi": "^2.0.0",
-            "host_api": "^1.0.0",
-            "urmail_version": ">=1.0.0 <2.0.0",
-            "tested_up_to": "1.0.0"
-          },
-          "host_capabilities": [
-            "core:api@1",
-            "core:kv@1",
-            "net:http@1"
-          ],
-          "scopes": [],
-          "delegated_scopes": [
-            "mail:read"
-          ],
-          "allowed_hosts": [
-            "*"
-          ],
-          "hooks": [],
-          "routes": []
-        },
-        {
-          "version": "2.1.1",
-          "digest": "sha256:5ff21df23c2ad8b2288ff50997c0f5bd9f963524f8fc261304173365aa8025a1",
-          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v2.1.1/urmail-ai.urplug",
-          "signature": "em9U8lzjE0UUaI0IE4QqyY2fMU5K2pPyoy8vcMX6x/L5rl6SWuGuVSmrYJDsVwatDcn+97OjAGuFeg4pytq2Ag==",
-          "published_at": "2026-12-09T05:06:08Z",
-          "compatibility": {
-            "host_abi": "^2.0.0",
-            "host_api": "^1.0.0",
-            "urmail_version": ">=1.0.0 <2.0.0",
-            "tested_up_to": "1.0.0"
-          },
-          "host_capabilities": [
-            "core:api@1",
-            "core:kv@1",
-            "net:http@1"
-          ],
-          "scopes": [],
-          "delegated_scopes": [
-            "mail:read"
-          ],
-          "allowed_hosts": [
-            "*"
-          ],
-          "hooks": [],
-          "routes": []
-        },
-        {
-          "version": "2.1.0",
-          "digest": "sha256:7cf0fc5e5e7a4c0be4400b036e68bcae4de20ccd06708dc6036b3d0a267b2a14",
-          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v2.1.0/urmail-ai.urplug",
-          "signature": "IkkVIq0l8B3+vgyV8YGAR8JNQt6hQis7tZgNEVil6+LTLoQGtcmEeKZz8EOaNP1X3uLuQj6KnePxVuM/A/inCg==",
-          "published_at": "2026-12-08T16:00:39Z",
-          "compatibility": {
-            "host_abi": "^2.0.0",
-            "host_api": "^1.0.0",
-            "urmail_version": ">=1.0.0 <2.0.0",
-            "tested_up_to": "1.0.0"
-          },
-          "host_capabilities": [
-            "core:api@1",
-            "core:kv@1",
-            "net:http@1"
-          ],
-          "scopes": [],
-          "delegated_scopes": [
-            "mail:read"
-          ],
-          "allowed_hosts": [
-            "*"
-          ],
-          "hooks": [],
-          "routes": []
-        },
-        {
-          "version": "2.0.0",
-          "digest": "sha256:3304d6f92d9812d751bae8e7f375a54db5c19b7c0bedc52cd4f22811c219f7a6",
-          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v2.0.0/urmail-ai.urplug",
-          "signature": "5iTA33s2ZAEW2lUPb7YSMagg7ZmWqIOsU7GAjyjKLkl0aEHd5hbyfCv05PDVIdytUyZ3vwPULP3JMvgzBtHjAQ==",
-          "published_at": "2026-12-08T15:21:51Z",
-          "compatibility": {
-            "host_abi": "^2.0.0",
-            "host_api": "^1.0.0",
-            "urmail_version": ">=1.0.0 <2.0.0",
-            "tested_up_to": "1.0.0"
-          },
-          "host_capabilities": [
-            "core:api@1",
-            "core:kv@1",
-            "net:http@1"
-          ],
-          "scopes": [],
-          "delegated_scopes": [
-            "mail:read"
-          ],
-          "allowed_hosts": [
-            "*"
-          ],
-          "hooks": [],
-          "routes": []
-        },
-        {
-          "version": "1.2.2",
-          "digest": "sha256:a0eb565544c2e955b86b52654710f562661c51cb5318ef31fa4587732904271c",
-          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v1.2.2/urmail-ai.urplug",
-          "signature": "RJZrmnoIBc3PuZ0J4zePvJqU8oIpVoIc0nrSdXIvDX1TzwODnudVwVJY+kqaShDta07DfZMYygeyepmZ6Gm1Bw==",
-          "published_at": "2026-12-08T14:04:25Z",
-          "compatibility": {
-            "host_abi": "^2.0.0",
-            "host_api": "^1.0.0",
-            "urmail_version": ">=1.0.0 <2.0.0",
-            "tested_up_to": "1.0.0"
-          },
-          "host_capabilities": [
-            "core:api@1",
-            "core:kv@1",
-            "net:http@1"
-          ],
-          "scopes": [],
-          "delegated_scopes": [
-            "mail:read"
-          ],
-          "allowed_hosts": [
-            "*"
-          ],
-          "hooks": [],
-          "routes": []
-        },
-        {
-          "version": "1.2.1",
-          "digest": "sha256:314e14ba2b9548982a72dc9d3c8b98c8cc2020eddb6a71c8f14aa4873273a362",
-          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v1.2.1/urmail-ai.urplug",
-          "signature": "GGPKbcPIh2tUPzQ20mAZvpAf6fpx2rr0NKblVyQHoXq8tnnqnhNYAc7IHcqF7XRf0pWXroM8IsyCgExQeqlJDA==",
-          "published_at": "2026-12-08T08:33:38Z",
-          "compatibility": {
-            "host_abi": "^2.0.0",
-            "host_api": "^1.0.0",
-            "urmail_version": ">=1.0.0 <2.0.0",
-            "tested_up_to": "1.0.0"
-          },
-          "host_capabilities": [
-            "core:api@1",
-            "core:kv@1",
-            "net:http@1"
-          ],
-          "scopes": [],
-          "delegated_scopes": [
-            "mail:read"
-          ],
-          "allowed_hosts": [
-            "*"
-          ],
-          "hooks": [],
-          "routes": []
-        },
-        {
-          "version": "1.1.3",
-          "digest": "sha256:8cdcac15c4ec8a8f272e0590118b968f1b728f0e5677869ec2e654043e6d1c6d",
-          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v1.1.3/urmail-ai.urplug",
-          "signature": "HMKImNfREEc76xinkY2FjNS8vra6OquaV02bIeA2PqIDfIDm690ayaQbHZMkzj8T8PPvqU0e9t8KwPyVCodEDQ==",
-          "published_at": "2026-12-07T19:00:44Z",
-          "compatibility": {
-            "host_abi": "^2.0.0",
-            "host_api": "^1.0.0",
-            "urmail_version": ">=1.0.0 <2.0.0",
-            "tested_up_to": "1.0.0"
-          },
-          "host_capabilities": [
-            "core:api@1",
-            "core:kv@1",
-            "net:http@1"
-          ],
-          "scopes": [],
-          "delegated_scopes": [
-            "mail:read"
-          ],
-          "allowed_hosts": [
-            "*"
-          ],
-          "hooks": [],
-          "routes": []
-        }
-      ]
-    },
     {
       "id": "external-mail",
       "name": "External Mail Sync",
@@ -3196,7 +1862,8 @@
           "render_mode": "esm",
           "ui": {
             "entry": "dist/index.mjs"
-          }
+          },
+          "manifest_schema": 4
         },
         {
           "version": "3.0.8",
@@ -3223,7 +1890,14 @@
             "*"
           ],
           "hooks": [],
-          "routes": []
+          "routes": [],
+          "manifest_schema": 4,
+          "events": [],
+          "backend_hooks": [],
+          "render_mode": "esm",
+          "ui": {
+            "entry": "dist/index.mjs"
+          }
         },
         {
           "version": "3.0.7",
@@ -3250,7 +1924,14 @@
             "*"
           ],
           "hooks": [],
-          "routes": []
+          "routes": [],
+          "manifest_schema": 4,
+          "events": [],
+          "backend_hooks": [],
+          "render_mode": "esm",
+          "ui": {
+            "entry": "dist/index.mjs"
+          }
         },
         {
           "version": "3.0.6",
@@ -3277,7 +1958,14 @@
             "*"
           ],
           "hooks": [],
-          "routes": []
+          "routes": [],
+          "manifest_schema": 4,
+          "events": [],
+          "backend_hooks": [],
+          "render_mode": "esm",
+          "ui": {
+            "entry": "dist/index.mjs"
+          }
         },
         {
           "version": "3.0.5",
@@ -3304,7 +1992,14 @@
             "*"
           ],
           "hooks": [],
-          "routes": []
+          "routes": [],
+          "manifest_schema": 4,
+          "events": [],
+          "backend_hooks": [],
+          "render_mode": "esm",
+          "ui": {
+            "entry": "dist/index.mjs"
+          }
         },
         {
           "version": "3.0.4",
@@ -3607,64 +2302,6 @@
           "download_url": "https://github.com/urApps-app/urmail-plugin-external-mail/releases/download/v1.3.2/external-mail.urplug",
           "signature": "yFtaXXC8W5DWPfWipeodsZ+l9/DbeUC83fb7qUk6aMdBNuEIYzZgQn/2UBGsiZuUAALKz+JV4nJTZwcgvtarBw==",
           "published_at": "2026-12-08T13:57:38Z",
-          "compatibility": {
-            "host_abi": "^2.0.0",
-            "host_api": "^1.0.0",
-            "urmail_version": ">=1.0.0 <2.0.0",
-            "tested_up_to": "1.0.0"
-          },
-          "host_capabilities": [
-            "core:api@1",
-            "core:kv@1",
-            "net:http@1",
-            "net:imap_smtp@1"
-          ],
-          "scopes": [],
-          "delegated_scopes": [
-            "mail:read",
-            "mail:write"
-          ],
-          "allowed_hosts": [
-            "*"
-          ],
-          "hooks": [],
-          "routes": []
-        },
-        {
-          "version": "1.3.1",
-          "digest": "sha256:db1f8732a8b3ec48a4fb1374481878bf696a2228107160ccefc7d29a027d2f21",
-          "download_url": "https://github.com/urApps-app/urmail-plugin-external-mail/releases/download/v1.3.1/external-mail.urplug",
-          "signature": "PFZF+kMhybnQDHfxcO5NaO9ZMYxd7FtWjJam6A3G+f57TzTEREyoIljfNW8aSRi3b//ssmIh/8zrS8DLg/4dAQ==",
-          "published_at": "2026-12-08T08:33:38Z",
-          "compatibility": {
-            "host_abi": "^2.0.0",
-            "host_api": "^1.0.0",
-            "urmail_version": ">=1.0.0 <2.0.0",
-            "tested_up_to": "1.0.0"
-          },
-          "host_capabilities": [
-            "core:api@1",
-            "core:kv@1",
-            "net:http@1",
-            "net:imap_smtp@1"
-          ],
-          "scopes": [],
-          "delegated_scopes": [
-            "mail:read",
-            "mail:write"
-          ],
-          "allowed_hosts": [
-            "*"
-          ],
-          "hooks": [],
-          "routes": []
-        },
-        {
-          "version": "1.2.3",
-          "digest": "sha256:b7018ffebbb35d97897deb68dd6ea4b89d6cc41306b537cad7a47b1ab79a7a71",
-          "download_url": "https://github.com/urApps-app/urmail-plugin-external-mail/releases/download/v1.2.3/external-mail.urplug",
-          "signature": "hvGlFtwFvM2LPT4vM+kgWNH0GQYly9SZN2sBBNAzmloePD1Ps2wj4pbB9AkS/JrkQJtGcR8EBFhxkwHupXwZBw==",
-          "published_at": "2026-12-07T19:00:44Z",
           "compatibility": {
             "host_abi": "^2.0.0",
             "host_api": "^1.0.0",
@@ -4896,7 +3533,8 @@
           "render_mode": "esm",
           "ui": {
             "entry": "dist/index.mjs"
-          }
+          },
+          "manifest_schema": 4
         },
         {
           "version": "3.0.3",
@@ -5232,13 +3870,1146 @@
             "/tg-app",
             "/tg-app/api"
           ]
+        }
+      ]
+    },
+    {
+      "id": "urmail-ai",
+      "name": "AI Mail Assistant",
+      "kind": "plugin",
+      "source_repo": "urApps-app/urmail-plugin-ai",
+      "publisher": "urmail-official",
+      "description": "Privacy-first AI assistant for email reading, writing, and phishing analysis supporting OpenAI-compatible gateways, Anthropic, Azure OpenAI, Google Gemini, and local Ollama.",
+      "i18n": {
+        "textdomain": "plugin:urmail-ai",
+        "locales_dir": "i18n"
+      },
+      "releases": [
+        {
+          "version": "4.3.0",
+          "digest": "sha256:73173010ff8940a696f98a74413ce4a0209052428784b3aed63de1f5a7764140",
+          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v4.3.0/urmail-ai.urplug",
+          "signature": "IFCOhhVLCGS+iloAmtBaqft6fRZ8nVxu0FkKdiNVziNLXkFFrdOwxIO5lvona7INO0ZWtckHbTtOQMYL7ujVDA==",
+          "published_at": "2026-12-18T08:00:51Z",
+          "compatibility": {
+            "host_abi": "^3.0.0",
+            "host_api": "^1.0.0",
+            "core_sdk": "^3.0.0",
+            "urmail_version": ">=2.0.0 <3.0.0",
+            "tested_up_to": "2.14.0",
+            "ui_contract": 2
+          },
+          "manifest_schema": 5,
+          "host_capabilities": [
+            "core:api@1",
+            "core:kv@1",
+            "net:http@1"
+          ],
+          "scopes": [],
+          "delegated_scopes": [
+            "mail:read"
+          ],
+          "allowed_hosts": [
+            "*"
+          ],
+          "events": [],
+          "hooks": [],
+          "backend_hooks": [],
+          "routes": [],
+          "providers": {
+            "ai_tasks": [
+              {
+                "task_type": "summary@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "translate@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "improve@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "draft@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "classify@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "risk@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              }
+            ]
+          }
         },
         {
-          "version": "2.3.1",
-          "digest": "sha256:5a678db3733af73320506ed5b6d6f602ada46bec5eff8461c7cc8921037596fc",
-          "download_url": "https://github.com/urApps-app/urmail-plugin-telegram-bot/releases/download/v2.3.1/telegram-bot.urplug",
-          "signature": "VwTTCB/SVl4pHdEemlNduH4l41S5gEb3oHvdmA9hWxMiYNhQFasz3tZ4pXBlJVXLkjiId8taf7dX7p9PZtTtAg==",
-          "published_at": "2026-12-08T08:33:38Z",
+          "version": "4.2.4",
+          "digest": "sha256:f89e0d9b9632ade81fc67f70679cef3d4803b0829595d6d18fcce6c6a235081a",
+          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v4.2.4/urmail-ai.urplug",
+          "signature": "95k2h2LKkWh4/c5edpVloIKXdNAyLYsOwxmspiBS7/J5M8Fu+TY2oaRlMIXBwjr/p55ruXKOLMIsfnpU1WeHBw==",
+          "published_at": "2026-12-18T05:38:56Z",
+          "compatibility": {
+            "host_abi": "^3.0.0",
+            "host_api": "^1.0.0",
+            "core_sdk": "^3.0.0",
+            "urmail_version": ">=2.0.0 <3.0.0",
+            "tested_up_to": "2.13.0",
+            "ui_contract": 2
+          },
+          "manifest_schema": 5,
+          "host_capabilities": [
+            "core:api@1",
+            "core:kv@1",
+            "net:http@1"
+          ],
+          "scopes": [],
+          "delegated_scopes": [
+            "mail:read"
+          ],
+          "allowed_hosts": [
+            "*"
+          ],
+          "events": [],
+          "hooks": [],
+          "backend_hooks": [],
+          "routes": [],
+          "providers": {
+            "ai_tasks": [
+              {
+                "task_type": "summary@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "translate@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "improve@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "draft@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "classify@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "risk@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              }
+            ]
+          }
+        },
+        {
+          "version": "4.2.3",
+          "digest": "sha256:628c14ca110bdff0273abb3a4c51e72c5c9912713ccf2ebc3a2d5fdc8ca937da",
+          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v4.2.3/urmail-ai.urplug",
+          "signature": "M1heIig/0E3TG4zFhHJIgL2AnrRlHvWn2LomQlVPEQAQzCaUpKLIJHRGs4Ksvo1oy2H0PFYrBSvfhHGpgGvVAg==",
+          "published_at": "2026-12-17T17:19:43Z",
+          "compatibility": {
+            "host_abi": "^3.0.0",
+            "host_api": "^1.0.0",
+            "core_sdk": "^3.0.0",
+            "urmail_version": ">=2.0.0 <3.0.0",
+            "tested_up_to": "2.12.0",
+            "ui_contract": 2
+          },
+          "manifest_schema": 5,
+          "host_capabilities": [
+            "core:api@1",
+            "core:kv@1",
+            "net:http@1"
+          ],
+          "scopes": [],
+          "delegated_scopes": [
+            "mail:read"
+          ],
+          "allowed_hosts": [
+            "*"
+          ],
+          "events": [],
+          "hooks": [],
+          "backend_hooks": [],
+          "routes": [],
+          "providers": {
+            "ai_tasks": [
+              {
+                "task_type": "summary@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "translate@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "improve@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "draft@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "classify@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "risk@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              }
+            ]
+          }
+        },
+        {
+          "version": "4.2.2",
+          "digest": "sha256:6b05b8c52c8f0f9d4c7cdeaee5c381b1d91056cf6d94b252d608525d714ff3ad",
+          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v4.2.2/urmail-ai.urplug",
+          "signature": "iLYsH9Ln6K4G4DxQwidDxzXbDfUF+7BAqiUFZhh269jN09eRm537jkBuKYuc8O8LGINXIBB/D/46rGIAp9vTBA==",
+          "published_at": "2026-12-16T13:48:18Z",
+          "compatibility": {
+            "host_abi": "^3.0.0",
+            "host_api": "^1.0.0",
+            "core_sdk": "^3.0.0",
+            "urmail_version": ">=2.0.0 <3.0.0",
+            "tested_up_to": "2.9.1",
+            "ui_contract": 2
+          },
+          "manifest_schema": 5,
+          "host_capabilities": [
+            "core:api@1",
+            "core:kv@1",
+            "net:http@1"
+          ],
+          "scopes": [],
+          "delegated_scopes": [
+            "mail:read"
+          ],
+          "allowed_hosts": [
+            "*"
+          ],
+          "events": [],
+          "hooks": [],
+          "backend_hooks": [],
+          "routes": [],
+          "providers": {
+            "ai_tasks": [
+              {
+                "task_type": "summary@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "translate@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "improve@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "draft@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "classify@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "risk@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              }
+            ]
+          }
+        },
+        {
+          "version": "4.2.1",
+          "digest": "sha256:e17c0c9539326b33bd947ab6d2a28bcd9ae9dfc5d2b87de9ed756738ea22f0ab",
+          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v4.2.1/urmail-ai.urplug",
+          "signature": "nt4bFxfr7WOP/TEoM8bwQFCbG/GSDjAwXtiQyD5WLzRbdFUIzWSOhpC097Mqk+cfZy/TcT9p5x7NlVVWjBTPDw==",
+          "published_at": "2026-12-16T13:03:52Z",
+          "compatibility": {
+            "host_abi": "^3.0.0",
+            "host_api": "^1.0.0",
+            "core_sdk": "^3.0.0",
+            "urmail_version": ">=2.0.0 <3.0.0",
+            "tested_up_to": "2.9.1",
+            "ui_contract": 2
+          },
+          "manifest_schema": 5,
+          "host_capabilities": [
+            "core:api@1",
+            "core:kv@1",
+            "net:http@1"
+          ],
+          "scopes": [],
+          "delegated_scopes": [
+            "mail:read"
+          ],
+          "allowed_hosts": [
+            "*"
+          ],
+          "events": [],
+          "hooks": [],
+          "backend_hooks": [],
+          "routes": [],
+          "providers": {
+            "ai_tasks": [
+              {
+                "task_type": "summary@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "translate@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "improve@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "draft@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "classify@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "risk@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              }
+            ]
+          }
+        },
+        {
+          "version": "4.2.0",
+          "digest": "sha256:64f0a2d9dc81d83896f595eeeb12d88847876b8befc1c25b3b7baa86a110637f",
+          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v4.2.0/urmail-ai.urplug",
+          "signature": "ZG8hfgUniolmU0/vu9rXvtzRETuVDg3wszxb7Ihdv+dbHxsPt2bI4o5fRkxvlJHHANw4CbaAAXubRMJ+F9VIAQ==",
+          "published_at": "2026-12-16T11:36:54Z",
+          "compatibility": {
+            "host_abi": "^3.0.0",
+            "host_api": "^1.0.0",
+            "core_sdk": "^3.0.0",
+            "urmail_version": ">=2.0.0 <3.0.0",
+            "tested_up_to": "2.9.1",
+            "ui_contract": 2
+          },
+          "manifest_schema": 5,
+          "host_capabilities": [
+            "core:api@1",
+            "core:kv@1",
+            "net:http@1"
+          ],
+          "scopes": [],
+          "delegated_scopes": [
+            "mail:read"
+          ],
+          "allowed_hosts": [
+            "*"
+          ],
+          "events": [],
+          "hooks": [],
+          "backend_hooks": [],
+          "routes": [],
+          "providers": {
+            "ai_tasks": [
+              {
+                "task_type": "summary@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "translate@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "improve@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "draft@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "classify@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "risk@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              }
+            ]
+          }
+        },
+        {
+          "version": "4.1.0",
+          "digest": "sha256:fe4bded8956d6182301dd82820211381adc9c535f19e81ea751d769a31a23ce8",
+          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v4.1.0/urmail-ai.urplug",
+          "signature": "Q1f0F9ZRNDdvq2iqyFeoh0V3+OlcjBIv3asTZMlZOvFfYPwZfNCuhUI1khVTq82WDF9n/99Y0y6TfDqUJ++eAw==",
+          "published_at": "2026-12-15T12:06:09Z",
+          "compatibility": {
+            "host_abi": "^3.0.0",
+            "host_api": "^1.0.0",
+            "core_sdk": "^3.0.0",
+            "urmail_version": ">=2.0.0 <3.0.0",
+            "tested_up_to": "2.9.1",
+            "ui_contract": 2
+          },
+          "manifest_schema": 5,
+          "host_capabilities": [
+            "core:api@1",
+            "core:kv@1",
+            "net:http@1"
+          ],
+          "scopes": [],
+          "delegated_scopes": [
+            "mail:read"
+          ],
+          "allowed_hosts": [
+            "*"
+          ],
+          "events": [],
+          "hooks": [],
+          "backend_hooks": [],
+          "routes": [],
+          "providers": {
+            "ai_tasks": [
+              {
+                "task_type": "summary@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "translate@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "improve@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "draft@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "classify@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "risk@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              }
+            ]
+          }
+        },
+        {
+          "version": "4.0.3",
+          "digest": "sha256:8f11eeef982643410acb3e08da7e12e19eb51b21e083165e010370637a79dff3",
+          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v4.0.3/urmail-ai.urplug",
+          "signature": "Q0BfylvYigK9z+MzPimc/ArEL9tmmhxL7liNkMHto1eNbe91A4GIuO9MGW/qa9NXuWkvwgIB+QcMiSmEB/27BQ==",
+          "published_at": "2026-12-11T05:11:34Z",
+          "compatibility": {
+            "host_abi": "^3.0.0",
+            "host_api": "^1.0.0",
+            "core_sdk": "^3.0.0",
+            "urmail_version": ">=2.0.0 <3.0.0",
+            "tested_up_to": "2.4.0",
+            "ui_contract": 2
+          },
+          "manifest_schema": 5,
+          "host_capabilities": [
+            "core:api@1",
+            "core:kv@1",
+            "net:http@1"
+          ],
+          "scopes": [],
+          "delegated_scopes": [
+            "mail:read"
+          ],
+          "allowed_hosts": [
+            "*"
+          ],
+          "events": [],
+          "hooks": [],
+          "backend_hooks": [],
+          "routes": [],
+          "providers": {
+            "ai_tasks": [
+              {
+                "task_type": "summary@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "translate@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "improve@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "draft@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "classify@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "risk@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              }
+            ]
+          }
+        },
+        {
+          "version": "4.0.2",
+          "digest": "sha256:5e9a3ef6642244ddaedef86dbe07c8227c4dab7c558acbe2b1cbfedf1c5d9f1f",
+          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v4.0.2/urmail-ai.urplug",
+          "signature": "5r6NBVO++CWyTZCySa7iezUt5eVzFHZHiZbfe1gk4J99z8zdrTf6o2uiEoCmntgwPP+fcqivsaD6ZtvuY3/oBw==",
+          "published_at": "2026-12-11T05:04:27Z",
+          "compatibility": {
+            "host_abi": "^3.0.0",
+            "host_api": "^1.0.0",
+            "core_sdk": "^3.0.0",
+            "urmail_version": ">=2.0.0 <3.0.0",
+            "tested_up_to": "2.4.0",
+            "ui_contract": 2
+          },
+          "manifest_schema": 5,
+          "host_capabilities": [
+            "core:api@1",
+            "core:kv@1",
+            "net:http@1"
+          ],
+          "scopes": [],
+          "delegated_scopes": [
+            "mail:read"
+          ],
+          "allowed_hosts": [
+            "*"
+          ],
+          "events": [],
+          "hooks": [],
+          "backend_hooks": [],
+          "routes": [],
+          "providers": {
+            "ai_tasks": [
+              {
+                "task_type": "summary@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "translate@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "improve@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "draft@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "classify@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "risk@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              }
+            ]
+          }
+        },
+        {
+          "version": "4.0.1",
+          "digest": "sha256:8501b469f70f1e78b804efd2254d7e67ec9ee94d5f963cc62ff04ae4df685736",
+          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v4.0.1/urmail-ai.urplug",
+          "signature": "1aqrRuwXTMkvStAFcMHwRyDoTSRUuHgRKfm526+NNC9ZiEmq0MyHpJwHnaMJF5DqbgtxzXD0cvuSANtaW0UdAA==",
+          "published_at": "2026-12-11T01:38:56Z",
+          "compatibility": {
+            "host_abi": "^3.0.0",
+            "host_api": "^1.0.0",
+            "core_sdk": "^3.0.0",
+            "urmail_version": ">=2.0.0 <3.0.0",
+            "tested_up_to": "2.0.1",
+            "ui_contract": 2
+          },
+          "manifest_schema": 5,
+          "host_capabilities": [
+            "core:api@1",
+            "core:kv@1",
+            "net:http@1"
+          ],
+          "scopes": [],
+          "delegated_scopes": [
+            "mail:read"
+          ],
+          "allowed_hosts": [
+            "*"
+          ],
+          "events": [],
+          "hooks": [],
+          "backend_hooks": [],
+          "routes": [],
+          "providers": {
+            "ai_tasks": [
+              {
+                "task_type": "summary@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "translate@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "improve@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "draft@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "classify@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "risk@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              }
+            ]
+          }
+        },
+        {
+          "version": "4.0.0",
+          "digest": "sha256:8c5376ce82c39461a77a4da793877c18c37c0cea7b5ac991393f29630b757a32",
+          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v4.0.0/urmail-ai.urplug",
+          "signature": "eyoQuSBXA8wJWTw8+xlnuGunyhkMhlZ7Lt+wTRprU2X5Kfvzuh+AUpixN+hiLhzTaRuToyDtX3c5Sej7RtoYBg==",
+          "published_at": "2026-12-10T17:38:04Z",
+          "compatibility": {
+            "host_abi": "^3.0.0",
+            "host_api": "^1.0.0",
+            "core_sdk": "^3.0.0",
+            "urmail_version": ">=2.0.0 <3.0.0",
+            "tested_up_to": "2.0.0",
+            "ui_contract": 2
+          },
+          "manifest_schema": 5,
+          "host_capabilities": [
+            "core:api@1",
+            "core:kv@1",
+            "net:http@1"
+          ],
+          "scopes": [],
+          "delegated_scopes": [
+            "mail:read"
+          ],
+          "allowed_hosts": [
+            "*"
+          ],
+          "events": [],
+          "hooks": [],
+          "backend_hooks": [],
+          "routes": [],
+          "providers": {
+            "ai_tasks": [
+              {
+                "task_type": "summary@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "translate@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "improve@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "draft@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "classify@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "risk@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              }
+            ]
+          }
+        },
+        {
+          "version": "3.1.0",
+          "digest": "sha256:de62a0763596d4954cb82d95240ee9857d4aa2c720da8a21f0912079961386c7",
+          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v3.1.0/urmail-ai.urplug",
+          "signature": "j//N4hSJasDclICCYQzK27BOvXg09CdRRG+x4dVZsebO5EOVH34f+yy4/7Y1xOK5j6NAmSbMGQXoLl6mVtD6AA==",
+          "published_at": "2026-12-10T13:48:01Z",
+          "compatibility": {
+            "host_abi": "^2.0.0",
+            "host_api": "^1.0.0",
+            "core_sdk": "^2.0.0",
+            "urmail_version": ">=1.0.0 <2.0.0",
+            "tested_up_to": "1.2.0",
+            "ui_contract": 1
+          },
+          "host_capabilities": [
+            "core:api@1",
+            "core:kv@1",
+            "net:http@1"
+          ],
+          "scopes": [],
+          "delegated_scopes": [],
+          "allowed_hosts": [
+            "*"
+          ],
+          "events": [],
+          "hooks": [],
+          "backend_hooks": [
+            {
+              "hook": "mail.message.render_meta",
+              "type": "filter",
+              "priority": 20,
+              "security_critical": false,
+              "fail_policy": "fail-open",
+              "timeout_ms": 500
+            }
+          ],
+          "routes": [],
+          "render_mode": "esm",
+          "ui": {
+            "entry": "dist/index.mjs"
+          },
+          "manifest_schema": 4
+        },
+        {
+          "version": "3.0.4",
+          "digest": "sha256:080b17ad4e5eed0ec7742f0459599d0a7cd69d9c3b8f16f7597790a04537869b",
+          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v3.0.4/urmail-ai.urplug",
+          "signature": "Lcp0cj7Tmj7k+YgI0uToBYbl511wMhEaRwdPFfzHS/oEslr8MVdh+U+L2Wq/EF4QtdcmfN6K9TiGZaipUqgMBw==",
+          "published_at": "2026-12-10T04:15:57Z",
+          "compatibility": {
+            "host_abi": "^2.0.0",
+            "host_api": "^1.0.0",
+            "core_sdk": "^2.0.0",
+            "urmail_version": ">=1.0.0 <2.0.0",
+            "tested_up_to": "1.2.0"
+          },
+          "host_capabilities": [
+            "core:api@1",
+            "core:kv@1",
+            "net:http@1"
+          ],
+          "scopes": [],
+          "delegated_scopes": [],
+          "allowed_hosts": [
+            "*"
+          ],
+          "hooks": [],
+          "routes": [],
+          "manifest_schema": 4,
+          "events": [],
+          "backend_hooks": [
+            {
+              "hook": "mail.message.render_meta",
+              "type": "filter",
+              "priority": 20,
+              "security_critical": false
+            }
+          ],
+          "render_mode": "esm",
+          "ui": {
+            "entry": "dist/index.mjs"
+          }
+        },
+        {
+          "version": "3.0.3",
+          "digest": "sha256:e03380994003788b79c2c8ca3c81f89d4526c4e4f562a6472f50ce408234dd26",
+          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v3.0.3/urmail-ai.urplug",
+          "signature": "wz3mNZIfrqx9xm6PBMWMYDsCCbqurlquhZ4Y3j0hN2ZoAt2kHa/dFDCQKNDjdoJG4zOky02olbVtzzIIlHUYAg==",
+          "published_at": "2026-12-10T02:29:52Z",
+          "compatibility": {
+            "host_abi": "^2.0.0",
+            "host_api": "^1.0.0",
+            "core_sdk": "^2.0.0",
+            "urmail_version": ">=1.0.0 <2.0.0",
+            "tested_up_to": "1.2.0"
+          },
+          "host_capabilities": [
+            "core:api@1",
+            "core:kv@1",
+            "net:http@1"
+          ],
+          "scopes": [],
+          "delegated_scopes": [
+            "mail:read"
+          ],
+          "allowed_hosts": [
+            "*"
+          ],
+          "hooks": [],
+          "routes": []
+        },
+        {
+          "version": "3.0.2",
+          "digest": "sha256:e15a45557d64fad7d2c3a61990216d9d56e23a4c79dd9444a249f86f0d2c49a2",
+          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v3.0.2/urmail-ai.urplug",
+          "signature": "vuY6pSGu7Njr2Zhyz030w0wAj1QWEawcebKjJw/Acl6V168ZS6sjb6goYPFngjuScFTk5YCSbdVj7ux8WOWwDg==",
+          "published_at": "2026-12-10T02:06:05Z",
+          "compatibility": {
+            "host_abi": "^2.0.0",
+            "host_api": "^1.0.0",
+            "core_sdk": "^2.0.0",
+            "urmail_version": ">=1.0.0 <2.0.0",
+            "tested_up_to": "1.2.0"
+          },
+          "host_capabilities": [
+            "core:api@1",
+            "core:kv@1",
+            "net:http@1"
+          ],
+          "scopes": [],
+          "delegated_scopes": [
+            "mail:read"
+          ],
+          "allowed_hosts": [
+            "*"
+          ],
+          "hooks": [],
+          "routes": []
+        },
+        {
+          "version": "3.0.1",
+          "digest": "sha256:da25c7a625327c13484da530dd5dfad9ee2aa12e484a7b41ef67eb9b03fe882c",
+          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v3.0.1/urmail-ai.urplug",
+          "signature": "RT1cFRJ0yWdFgEkVlANCRIdliA7RPjKQSAfSs0UJzPvivE8nOnL7llx7p9EaWS5yISpwYnFBBhPuu18Xm5FpBA==",
+          "published_at": "2026-12-10T01:40:27Z",
+          "compatibility": {
+            "host_abi": "^2.0.0",
+            "host_api": "^1.0.0",
+            "core_sdk": "^2.0.0",
+            "urmail_version": ">=1.0.0 <2.0.0",
+            "tested_up_to": "1.2.0"
+          },
+          "host_capabilities": [
+            "core:api@1",
+            "core:kv@1",
+            "net:http@1"
+          ],
+          "scopes": [],
+          "delegated_scopes": [
+            "mail:read"
+          ],
+          "allowed_hosts": [
+            "*"
+          ],
+          "hooks": [],
+          "routes": []
+        },
+        {
+          "version": "3.0.0",
+          "digest": "sha256:2971850dfce3947ba9123065548cfa6962dfc97c3204bac4ba9be42a27aabd8b",
+          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v3.0.0/urmail-ai.urplug",
+          "signature": "l4abSJ+C/daNzw+cbwAtRjILHu/0/sYplkOyWYvstzSRq9OmioW6jMFVLv+50ooSC9ASm6eKAT/P5Poaz5NmDg==",
+          "published_at": "2026-12-09T15:07:25Z",
+          "compatibility": {
+            "host_abi": "^2.0.0",
+            "host_api": "^1.0.0",
+            "core_sdk": "^2.0.0",
+            "urmail_version": ">=1.0.0 <2.0.0",
+            "tested_up_to": "1.2.0"
+          },
+          "host_capabilities": [
+            "core:api@1",
+            "core:kv@1",
+            "net:http@1"
+          ],
+          "scopes": [],
+          "delegated_scopes": [
+            "mail:read"
+          ],
+          "allowed_hosts": [
+            "*"
+          ],
+          "hooks": [],
+          "routes": []
+        },
+        {
+          "version": "2.2.1",
+          "digest": "sha256:6ced05f6af8f37dd3cb6511d212283e3092d2340a1b1b7593995662475691b56",
+          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v2.2.1/urmail-ai.urplug",
+          "signature": "Te/Sw/GP8nekhdbDXiOfWl8yMciyBBsIG/XJh0opBejBtAwse9GhRvjbhUCorSGpujpxbgWZB9caAEiSphWgDw==",
+          "published_at": "2026-12-09T13:57:30Z",
           "compatibility": {
             "host_abi": "^2.0.0",
             "host_api": "^1.0.0",
@@ -5250,32 +5021,22 @@
             "core:kv@1",
             "net:http@1"
           ],
-          "scopes": [
-            "ops:read",
-            "alerts:read"
-          ],
+          "scopes": [],
           "delegated_scopes": [
-            "mail:read",
-            "mail:send",
-            "ai:summarize",
-            "auth:challenge:respond"
+            "mail:read"
           ],
           "allowed_hosts": [
-            "api.telegram.org"
+            "*"
           ],
           "hooks": [],
-          "routes": [
-            "/hooks/telegram/webhook",
-            "/tg-app",
-            "/tg-app/api"
-          ]
+          "routes": []
         },
         {
-          "version": "2.2.3",
-          "digest": "sha256:f264e9990d4a3c8b8323b071b6dbabbcaca3b572e211bfd488e325e4b5e17f97",
-          "download_url": "https://github.com/urApps-app/urmail-plugin-telegram-bot/releases/download/v2.2.3/telegram-bot.urplug",
-          "signature": "iJnb6Gvrlpf/SadyMUVkEOLSnOFr3G/BBj3KnJH5tTZZtJ84vBwJlAY1bBQYh3LepmO0RLwLshjNMU6LAaGdBA==",
-          "published_at": "2026-12-07T19:00:44Z",
+          "version": "2.2.0",
+          "digest": "sha256:660d99809b6e030a95f8406e71654a62f23e42f235ff8d56e20d715846924085",
+          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v2.2.0/urmail-ai.urplug",
+          "signature": "p2nZbMaVUI2pXH30ENptKC1+yJB/d+4qrO/FBjtroUk/gulOhuSmZWmi0Nwh20U2kgvgqemr/R/KAXXq+ZDeAw==",
+          "published_at": "2026-12-09T13:32:41Z",
           "compatibility": {
             "host_abi": "^2.0.0",
             "host_api": "^1.0.0",
@@ -5287,25 +5048,123 @@
             "core:kv@1",
             "net:http@1"
           ],
-          "scopes": [
-            "ops:read",
-            "alerts:read"
-          ],
+          "scopes": [],
           "delegated_scopes": [
-            "mail:read",
-            "mail:send",
-            "ai:summarize",
-            "auth:challenge:respond"
+            "mail:read"
           ],
           "allowed_hosts": [
-            "api.telegram.org"
+            "*"
           ],
           "hooks": [],
-          "routes": [
-            "/hooks/telegram/webhook",
-            "/tg-app",
-            "/tg-app/api"
-          ]
+          "routes": []
+        },
+        {
+          "version": "2.1.1",
+          "digest": "sha256:5ff21df23c2ad8b2288ff50997c0f5bd9f963524f8fc261304173365aa8025a1",
+          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v2.1.1/urmail-ai.urplug",
+          "signature": "em9U8lzjE0UUaI0IE4QqyY2fMU5K2pPyoy8vcMX6x/L5rl6SWuGuVSmrYJDsVwatDcn+97OjAGuFeg4pytq2Ag==",
+          "published_at": "2026-12-09T05:06:08Z",
+          "compatibility": {
+            "host_abi": "^2.0.0",
+            "host_api": "^1.0.0",
+            "urmail_version": ">=1.0.0 <2.0.0",
+            "tested_up_to": "1.0.0"
+          },
+          "host_capabilities": [
+            "core:api@1",
+            "core:kv@1",
+            "net:http@1"
+          ],
+          "scopes": [],
+          "delegated_scopes": [
+            "mail:read"
+          ],
+          "allowed_hosts": [
+            "*"
+          ],
+          "hooks": [],
+          "routes": []
+        },
+        {
+          "version": "2.1.0",
+          "digest": "sha256:7cf0fc5e5e7a4c0be4400b036e68bcae4de20ccd06708dc6036b3d0a267b2a14",
+          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v2.1.0/urmail-ai.urplug",
+          "signature": "IkkVIq0l8B3+vgyV8YGAR8JNQt6hQis7tZgNEVil6+LTLoQGtcmEeKZz8EOaNP1X3uLuQj6KnePxVuM/A/inCg==",
+          "published_at": "2026-12-08T16:00:39Z",
+          "compatibility": {
+            "host_abi": "^2.0.0",
+            "host_api": "^1.0.0",
+            "urmail_version": ">=1.0.0 <2.0.0",
+            "tested_up_to": "1.0.0"
+          },
+          "host_capabilities": [
+            "core:api@1",
+            "core:kv@1",
+            "net:http@1"
+          ],
+          "scopes": [],
+          "delegated_scopes": [
+            "mail:read"
+          ],
+          "allowed_hosts": [
+            "*"
+          ],
+          "hooks": [],
+          "routes": []
+        },
+        {
+          "version": "2.0.0",
+          "digest": "sha256:3304d6f92d9812d751bae8e7f375a54db5c19b7c0bedc52cd4f22811c219f7a6",
+          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v2.0.0/urmail-ai.urplug",
+          "signature": "5iTA33s2ZAEW2lUPb7YSMagg7ZmWqIOsU7GAjyjKLkl0aEHd5hbyfCv05PDVIdytUyZ3vwPULP3JMvgzBtHjAQ==",
+          "published_at": "2026-12-08T15:21:51Z",
+          "compatibility": {
+            "host_abi": "^2.0.0",
+            "host_api": "^1.0.0",
+            "urmail_version": ">=1.0.0 <2.0.0",
+            "tested_up_to": "1.0.0"
+          },
+          "host_capabilities": [
+            "core:api@1",
+            "core:kv@1",
+            "net:http@1"
+          ],
+          "scopes": [],
+          "delegated_scopes": [
+            "mail:read"
+          ],
+          "allowed_hosts": [
+            "*"
+          ],
+          "hooks": [],
+          "routes": []
+        },
+        {
+          "version": "1.2.2",
+          "digest": "sha256:a0eb565544c2e955b86b52654710f562661c51cb5318ef31fa4587732904271c",
+          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v1.2.2/urmail-ai.urplug",
+          "signature": "RJZrmnoIBc3PuZ0J4zePvJqU8oIpVoIc0nrSdXIvDX1TzwODnudVwVJY+kqaShDta07DfZMYygeyepmZ6Gm1Bw==",
+          "published_at": "2026-12-08T14:04:25Z",
+          "compatibility": {
+            "host_abi": "^2.0.0",
+            "host_api": "^1.0.0",
+            "urmail_version": ">=1.0.0 <2.0.0",
+            "tested_up_to": "1.0.0"
+          },
+          "host_capabilities": [
+            "core:api@1",
+            "core:kv@1",
+            "net:http@1"
+          ],
+          "scopes": [],
+          "delegated_scopes": [
+            "mail:read"
+          ],
+          "allowed_hosts": [
+            "*"
+          ],
+          "hooks": [],
+          "routes": []
         }
       ]
     },
@@ -6126,6 +5985,44 @@
           }
         }
       ]
+    }
+  ],
+  "retired_release_digests": [
+    {
+      "section": "plugins",
+      "id": "external-mail",
+      "version": "1.2.3",
+      "digest": "sha256:b7018ffebbb35d97897deb68dd6ea4b89d6cc41306b537cad7a47b1ab79a7a71"
+    },
+    {
+      "section": "plugins",
+      "id": "external-mail",
+      "version": "1.3.1",
+      "digest": "sha256:db1f8732a8b3ec48a4fb1374481878bf696a2228107160ccefc7d29a027d2f21"
+    },
+    {
+      "section": "plugins",
+      "id": "telegram-bot",
+      "version": "2.2.3",
+      "digest": "sha256:f264e9990d4a3c8b8323b071b6dbabbcaca3b572e211bfd488e325e4b5e17f97"
+    },
+    {
+      "section": "plugins",
+      "id": "telegram-bot",
+      "version": "2.3.1",
+      "digest": "sha256:5a678db3733af73320506ed5b6d6f602ada46bec5eff8461c7cc8921037596fc"
+    },
+    {
+      "section": "plugins",
+      "id": "urmail-ai",
+      "version": "1.1.3",
+      "digest": "sha256:8cdcac15c4ec8a8f272e0590118b968f1b728f0e5677869ec2e654043e6d1c6d"
+    },
+    {
+      "section": "plugins",
+      "id": "urmail-ai",
+      "version": "1.2.1",
+      "digest": "sha256:314e14ba2b9548982a72dc9d3c8b98c8cc2020eddb6a71c8f14aa4873273a362"
     }
   ]
 }
