@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
-  "sequence": 51,
-  "generated_at": "2026-12-18T12:09:12Z",
-  "expires_at": "2027-06-16T12:09:12Z",
+  "sequence": 52,
+  "generated_at": "2026-12-18T12:12:49Z",
+  "expires_at": "2027-06-16T12:12:49Z",
   "publisher": "urmail-official",
   "plugins": [
     {
@@ -2860,21 +2860,140 @@
       "i18n": {
         "textdomain": "plugin:telegram-bot",
         "locales_dir": "i18n",
-        "en": {
-          "name": "Telegram Bot",
-          "description": "Official urMail Telegram Bot plugin: real-time new email notifications, on-demand AI summaries, quick actions, reply/compose, Push 2FA approvals, admin alerts, and platform ops status.",
-          "readme": "Connect a Telegram Bot from @BotFather to receive real-time email notifications, workspace alerts with deep links, Push 2FA login approvals, and quick mail triage via the built-in Telegram Mini App. Configure the Bot Token below, click Test Connection to register the webhook, and let members bind their mailboxes in Workspace Settings → Connected Apps."
-        },
         "zh-CN": {
           "name": "Telegram Bot",
           "description": "官方 urMail Telegram 机器人插件：实时新邮件通知、按需 AI 摘要、快捷操作、回复/撰写邮件、推送 2FA 审批、管理员告警及平台运维状态。",
           "readme": "接入 @BotFather 创建的 Telegram 机器人，在 Telegram 内接收实时新邮件通知、带工作台直达链接的协作与同步告警、Push 2FA 登录审批，并通过内置 Mini App 快速处理邮件。在下方填写 Bot Token 并点击「测试连接」同步 Webhook 后，成员即可在「工作台设置 → 已连接应用」中绑定邮箱。"
+        },
+        "en": {
+          "name": "Telegram Bot",
+          "description": "Official urMail Telegram Bot plugin: real-time new email notifications, on-demand AI summaries, quick actions, reply/compose, Push 2FA approvals, admin alerts, and platform ops status.",
+          "readme": "Connect a Telegram Bot from @BotFather to receive real-time email notifications, workspace alerts with deep links, Push 2FA login approvals, and quick mail triage via the built-in Telegram Mini App. Configure the Bot Token below, click Test Connection to register the webhook, and let members bind their mailboxes in Workspace Settings → Connected Apps."
         }
       },
       "category": "communication",
       "icon": "assets/icon.svg",
-      "source_version": "4.6.1",
+      "source_version": "4.6.2",
       "releases": [
+        {
+          "version": "4.6.2",
+          "digest": "sha256:662a115aa4eca19136812297d0cc5771e965b43eaf38fdc0945cd91d40fa2912",
+          "download_url": "https://github.com/urApps-app/urmail-plugin-telegram-bot/releases/download/v4.6.2/telegram-bot.urplug",
+          "signature": "BSIoDqck6DLqDo8l7E7nfBDDVcgH9msDLjARpriQTQTvsGjSFNb9Oa2xhDjojeyyQtxZbErbrycvHFQamLchDA==",
+          "published_at": "2026-12-18T12:11:33Z",
+          "compatibility": {
+            "host_abi": "^3.0.0",
+            "host_api": "^1.0.0",
+            "core_sdk": "^3.0.0",
+            "urmail_version": ">=2.14.1 <3.0.0",
+            "tested_up_to": "2.15.0",
+            "ui_contract": 2
+          },
+          "manifest_schema": 5,
+          "host_capabilities": [
+            "core:api@1",
+            "core:kv@1",
+            "net:http@1"
+          ],
+          "scopes": [
+            "ops:read"
+          ],
+          "delegated_scopes": [
+            "mail:read",
+            "mail:send",
+            "mail:write",
+            "auth:challenge:respond"
+          ],
+          "allowed_hosts": [
+            "api.telegram.org"
+          ],
+          "events": [],
+          "hooks": [],
+          "backend_hooks": [],
+          "routes": [
+            "/webhook",
+            "/app",
+            "/app/api"
+          ],
+          "providers": {
+            "notification_channels": [
+              {
+                "id": "telegram",
+                "label_key": "plugin.telegram-bot.user_section.notifications",
+                "binding_schema": {
+                  "type": "object"
+                }
+              }
+            ],
+            "event_subscriptions": [
+              {
+                "event": "auth.login_failed_anomaly.v1"
+              },
+              {
+                "event": "auth.login_challenge.v1"
+              },
+              {
+                "event": "domain.dns_error.v1"
+              },
+              {
+                "event": "quota.warning.v1"
+              },
+              {
+                "event": "bounce_rate.high.v1"
+              },
+              {
+                "event": "backup.failed.v1"
+              }
+            ]
+          },
+          "release_notes": {
+            "zh-CN": {
+              "summary": "运维页移除已退役主题的专用提示，保留其他告警及状态。发布时校验两份签名目录。",
+              "upgrade_steps": "无需额外操作"
+            },
+            "en": {
+              "summary": "Remove obsolete external-theme actions from operations and verify both signed catalogs on release. Existing bindings are preserved.",
+              "upgrade_steps": "None"
+            }
+          },
+          "requires_manual_action": false,
+          "registered_at": "2026-12-18T12:12:49Z",
+          "permission_snapshot": {
+            "scopes": [
+              "ops:read"
+            ],
+            "delegated_scopes": [
+              "mail:read",
+              "mail:send",
+              "mail:write",
+              "auth:challenge:respond"
+            ],
+            "host_capabilities": [
+              "core:api@1",
+              "core:kv@1",
+              "net:http@1"
+            ],
+            "allowed_hosts": [
+              "api.telegram.org"
+            ],
+            "routes": [
+              "http /webhook",
+              "sandbox /app",
+              "sandbox /app bridge /app/api",
+              "http /app/api"
+            ],
+            "provider_access": [
+              "event.subscribe@1:auth.login_failed_anomaly.v1",
+              "event.subscribe@1:auth.login_challenge.v1",
+              "event.subscribe@1:domain.dns_error.v1",
+              "event.subscribe@1:quota.warning.v1",
+              "event.subscribe@1:bounce_rate.high.v1",
+              "event.subscribe@1:backup.failed.v1",
+              "notification.channel@1:telegram"
+            ]
+          },
+          "status": "available"
+        },
         {
           "version": "4.6.1",
           "digest": "sha256:c95305054147c28a710519629bb7cd2c79ae92b66c7a755b3fffe3481e8dfeb8",
