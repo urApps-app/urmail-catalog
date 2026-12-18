@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
-  "sequence": 56,
-  "generated_at": "2026-12-18T12:59:59Z",
-  "expires_at": "2027-06-16T12:59:59Z",
+  "sequence": 57,
+  "generated_at": "2026-12-18T14:01:39Z",
+  "expires_at": "2027-06-16T14:01:39Z",
   "publisher": "urmail-official",
   "plugins": [
     {
@@ -3141,8 +3141,127 @@
       },
       "category": "communication",
       "icon": "assets/icon.svg",
-      "source_version": "4.6.3",
+      "source_version": "4.6.4",
       "releases": [
+        {
+          "version": "4.6.4",
+          "digest": "sha256:093684f14705ab70f867773e852fe048b3ca42a7ddcb76343c574cf1f1182461",
+          "download_url": "https://github.com/urApps-app/urmail-plugin-telegram-bot/releases/download/v4.6.4/telegram-bot.urplug",
+          "signature": "0V5WFGzntMuR2I5LpoqbQB0uq24gsy/3wQ7ARBiIbL9YbP8MRU5JoJCbKGYUEbuJY1uEIlK4FWZcU7Gf9wZIAw==",
+          "published_at": "2026-12-18T14:00:10Z",
+          "compatibility": {
+            "host_abi": "^3.0.0",
+            "host_api": "^1.0.0",
+            "core_sdk": "^3.0.0",
+            "urmail_version": ">=2.14.1 <3.0.0",
+            "tested_up_to": "2.15.0",
+            "ui_contract": 2
+          },
+          "manifest_schema": 5,
+          "host_capabilities": [
+            "core:api@1",
+            "core:kv@1",
+            "net:http@1"
+          ],
+          "scopes": [
+            "ops:read"
+          ],
+          "delegated_scopes": [
+            "mail:read",
+            "mail:send",
+            "mail:write",
+            "auth:challenge:respond"
+          ],
+          "allowed_hosts": [
+            "api.telegram.org"
+          ],
+          "events": [],
+          "hooks": [],
+          "backend_hooks": [],
+          "routes": [
+            "/webhook",
+            "/app",
+            "/app/api"
+          ],
+          "providers": {
+            "notification_channels": [
+              {
+                "id": "telegram",
+                "label_key": "plugin.telegram-bot.user_section.notifications",
+                "binding_schema": {
+                  "type": "object"
+                }
+              }
+            ],
+            "event_subscriptions": [
+              {
+                "event": "auth.login_failed_anomaly.v1"
+              },
+              {
+                "event": "auth.login_challenge.v1"
+              },
+              {
+                "event": "domain.dns_error.v1"
+              },
+              {
+                "event": "quota.warning.v1"
+              },
+              {
+                "event": "bounce_rate.high.v1"
+              },
+              {
+                "event": "backup.failed.v1"
+              }
+            ]
+          },
+          "release_notes": {
+            "zh-CN": {
+              "summary": "明确缺少邮件整理权限（mail:write）的按钮与引导文案，指向「工作台设置 → 已连接应用 → Telegram Bot → 管理权限」。",
+              "upgrade_steps": "无需额外操作"
+            },
+            "en": {
+              "summary": "Clarify missing Manage Mail (mail:write) prompts and guide users directly to Workspace Settings → Connected Apps → Telegram Bot → Manage Permissions.",
+              "upgrade_steps": "None"
+            }
+          },
+          "requires_manual_action": false,
+          "registered_at": "2026-12-18T14:01:39Z",
+          "permission_snapshot": {
+            "scopes": [
+              "ops:read"
+            ],
+            "delegated_scopes": [
+              "mail:read",
+              "mail:send",
+              "mail:write",
+              "auth:challenge:respond"
+            ],
+            "host_capabilities": [
+              "core:api@1",
+              "core:kv@1",
+              "net:http@1"
+            ],
+            "allowed_hosts": [
+              "api.telegram.org"
+            ],
+            "routes": [
+              "http /webhook",
+              "sandbox /app",
+              "sandbox /app bridge /app/api",
+              "http /app/api"
+            ],
+            "provider_access": [
+              "event.subscribe@1:auth.login_failed_anomaly.v1",
+              "event.subscribe@1:auth.login_challenge.v1",
+              "event.subscribe@1:domain.dns_error.v1",
+              "event.subscribe@1:quota.warning.v1",
+              "event.subscribe@1:bounce_rate.high.v1",
+              "event.subscribe@1:backup.failed.v1",
+              "notification.channel@1:telegram"
+            ]
+          },
+          "status": "available"
+        },
         {
           "version": "4.6.3",
           "digest": "sha256:2182739f98f2f89f04f10c6b40ec2b5d6b03c48e53e3f2ffc0e66f79ac330fbb",
