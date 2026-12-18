@@ -1,0 +1,118 @@
+{
+  "version": "4.6.5",
+  "digest": "sha256:d655c01754d7c29fad65678e80fc9787d7341314af5c9cda662ad5d62e11d79f",
+  "download_url": "https://github.com/urApps-app/urmail-plugin-telegram-bot/releases/download/v4.6.5/telegram-bot.urplug",
+  "signature": "g9OahSK8MTwSGPqbrUq2VCjBzfzL7Boo045WeyUUE1bL69PxMnhsgZcOsk1ouuYZjBMMpUjXlr1W32d14RdVAA==",
+  "published_at": "2026-12-18T15:28:15Z",
+  "compatibility": {
+    "host_abi": "^3.0.0",
+    "host_api": "^1.0.0",
+    "core_sdk": "^3.0.0",
+    "urmail_version": ">=2.14.1 <3.0.0",
+    "tested_up_to": "2.15.4",
+    "ui_contract": 2
+  },
+  "manifest_schema": 5,
+  "host_capabilities": [
+    "core:api@1",
+    "core:kv@1",
+    "net:http@1"
+  ],
+  "scopes": [
+    "ops:read"
+  ],
+  "delegated_scopes": [
+    "mail:read",
+    "mail:send",
+    "mail:write",
+    "auth:challenge:respond"
+  ],
+  "allowed_hosts": [
+    "api.telegram.org"
+  ],
+  "events": [],
+  "hooks": [],
+  "backend_hooks": [],
+  "routes": [
+    "/webhook",
+    "/app",
+    "/app/api"
+  ],
+  "providers": {
+    "notification_channels": [
+      {
+        "id": "telegram",
+        "label_key": "plugin.telegram-bot.user_section.notifications",
+        "binding_schema": {
+          "type": "object"
+        }
+      }
+    ],
+    "event_subscriptions": [
+      {
+        "event": "auth.login_failed_anomaly.v1"
+      },
+      {
+        "event": "auth.login_challenge.v1"
+      },
+      {
+        "event": "domain.dns_error.v1"
+      },
+      {
+        "event": "quota.warning.v1"
+      },
+      {
+        "event": "bounce_rate.high.v1"
+      },
+      {
+        "event": "backup.failed.v1"
+      }
+    ]
+  },
+  "release_notes": {
+    "zh-CN": {
+      "summary": "运维页用中英文标题区分活跃告警与近 24 小时已恢复的告警，分别显示最近观测时间和恢复时间。聊天中的 /ops 摘要单独列出恢复数量。",
+      "upgrade_steps": "无需额外操作"
+    },
+    "en": {
+      "summary": "The operations panel separates active alerts from alerts resolved in the last 24 hours, with localized titles and distinct observation and resolution times. The /ops summary reports recoveries separately.",
+      "upgrade_steps": "None"
+    }
+  },
+  "requires_manual_action": false,
+  "registered_at": "2026-12-18T15:29:38Z",
+  "permission_snapshot": {
+    "scopes": [
+      "ops:read"
+    ],
+    "delegated_scopes": [
+      "mail:read",
+      "mail:send",
+      "mail:write",
+      "auth:challenge:respond"
+    ],
+    "host_capabilities": [
+      "core:api@1",
+      "core:kv@1",
+      "net:http@1"
+    ],
+    "allowed_hosts": [
+      "api.telegram.org"
+    ],
+    "routes": [
+      "http /webhook",
+      "sandbox /app",
+      "sandbox /app bridge /app/api",
+      "http /app/api"
+    ],
+    "provider_access": [
+      "event.subscribe@1:auth.login_failed_anomaly.v1",
+      "event.subscribe@1:auth.login_challenge.v1",
+      "event.subscribe@1:domain.dns_error.v1",
+      "event.subscribe@1:quota.warning.v1",
+      "event.subscribe@1:bounce_rate.high.v1",
+      "event.subscribe@1:backup.failed.v1",
+      "notification.channel@1:telegram"
+    ]
+  }
+}

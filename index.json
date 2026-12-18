@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "sequence": 57,
-  "generated_at": "2026-12-18T14:01:39Z",
-  "expires_at": "2027-06-16T14:01:39Z",
+  "sequence": 58,
+  "generated_at": "2026-12-18T15:29:38Z",
+  "expires_at": "2027-06-16T15:29:38Z",
   "publisher": "urmail-official",
   "plugins": [
     {
@@ -2562,6 +2562,78 @@
         "locales_dir": "i18n"
       },
       "releases": [
+        {
+          "version": "4.6.5",
+          "digest": "sha256:d655c01754d7c29fad65678e80fc9787d7341314af5c9cda662ad5d62e11d79f",
+          "download_url": "https://github.com/urApps-app/urmail-plugin-telegram-bot/releases/download/v4.6.5/telegram-bot.urplug",
+          "signature": "g9OahSK8MTwSGPqbrUq2VCjBzfzL7Boo045WeyUUE1bL69PxMnhsgZcOsk1ouuYZjBMMpUjXlr1W32d14RdVAA==",
+          "published_at": "2026-12-18T15:29:38Z",
+          "compatibility": {
+            "host_abi": "^3.0.0",
+            "host_api": "^1.0.0",
+            "core_sdk": "^3.0.0",
+            "urmail_version": ">=2.14.1 <3.0.0",
+            "tested_up_to": "2.15.4",
+            "ui_contract": 2
+          },
+          "manifest_schema": 5,
+          "host_capabilities": [
+            "core:api@1",
+            "core:kv@1",
+            "net:http@1"
+          ],
+          "scopes": [
+            "ops:read"
+          ],
+          "delegated_scopes": [
+            "mail:read",
+            "mail:send",
+            "mail:write",
+            "auth:challenge:respond"
+          ],
+          "allowed_hosts": [
+            "api.telegram.org"
+          ],
+          "events": [],
+          "hooks": [],
+          "backend_hooks": [],
+          "routes": [
+            "/webhook",
+            "/app",
+            "/app/api"
+          ],
+          "providers": {
+            "notification_channels": [
+              {
+                "id": "telegram",
+                "label_key": "plugin.telegram-bot.user_section.notifications",
+                "binding_schema": {
+                  "type": "object"
+                }
+              }
+            ],
+            "event_subscriptions": [
+              {
+                "event": "auth.login_failed_anomaly.v1"
+              },
+              {
+                "event": "auth.login_challenge.v1"
+              },
+              {
+                "event": "domain.dns_error.v1"
+              },
+              {
+                "event": "quota.warning.v1"
+              },
+              {
+                "event": "bounce_rate.high.v1"
+              },
+              {
+                "event": "backup.failed.v1"
+              }
+            ]
+          }
+        },
         {
           "version": "4.6.4",
           "digest": "sha256:093684f14705ab70f867773e852fe048b3ca42a7ddcb76343c574cf1f1182461",
