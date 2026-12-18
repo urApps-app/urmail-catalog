@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "sequence": 53,
-  "generated_at": "2026-12-18T12:13:17Z",
-  "expires_at": "2027-06-16T12:13:17Z",
+  "sequence": 54,
+  "generated_at": "2026-12-18T12:13:27Z",
+  "expires_at": "2027-06-16T12:13:27Z",
   "publisher": "urmail-official",
   "plugins": [
     {
@@ -17,6 +17,229 @@
         "locales_dir": "i18n"
       },
       "releases": [
+        {
+          "version": "4.3.3",
+          "digest": "sha256:62fbd92aa2b333e69565bad68e3014f9872fa145237745da2ee8f2f3950209ee",
+          "download_url": "https://github.com/urApps-app/urmail-plugin-external-mail/releases/download/v4.3.3/external-mail.urplug",
+          "signature": "9XNV4BC9E5pSn3edD4TcT2ui/jHU7z/XFF/etBm6HrTk/4jVLLNZZ1uFGpa7CaP3WQL/e6TVuTYYjv8JH+g6Ag==",
+          "published_at": "2026-12-18T12:13:27Z",
+          "compatibility": {
+            "host_abi": "^3.1.0",
+            "host_api": "^1.0.0",
+            "core_sdk": "^3.0.0",
+            "urmail_version": ">=2.12.0 <3.0.0",
+            "tested_up_to": "2.15.0",
+            "ui_contract": 2
+          },
+          "manifest_schema": 5,
+          "host_capabilities": [
+            "core:api@1",
+            "core:kv@1",
+            "net:http@1",
+            "net:imap_smtp@1"
+          ],
+          "scopes": [
+            "source.mail:read",
+            "source.mail:write",
+            "source.mail:send",
+            "mcp.tool:expose"
+          ],
+          "delegated_scopes": [
+            "source.mail:read",
+            "source.mail:write",
+            "source.mail:send",
+            "mcp.tool:expose"
+          ],
+          "allowed_hosts": [
+            "*"
+          ],
+          "events": [],
+          "hooks": [],
+          "backend_hooks": [],
+          "routes": [],
+          "providers": {
+            "nav": [
+              {
+                "id": "accounts",
+                "label_key": "plugin.external_mail.ui.manage_accounts",
+                "page": "ui/accounts.html",
+                "icon": "mail"
+              }
+            ],
+            "sources": [
+              {
+                "kind": "mail",
+                "id": "external-mail"
+              }
+            ],
+            "ui_actions": [
+              {
+                "point": "settings.tabs",
+                "id": "accounts-settings",
+                "label_key": "plugin.external_mail.ui.manage_accounts",
+                "page": "ui/accounts.html"
+              }
+            ],
+            "ext": {
+              "mcp.tool@1": [
+                {
+                  "id": "list_accounts",
+                  "description": "List linked external mail accounts (Gmail, Outlook/M365, IMAP/SMTP) for the current mailbox.",
+                  "input_schema": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {}
+                  },
+                  "risk": "read"
+                },
+                {
+                  "id": "list_messages",
+                  "description": "List or search messages in a linked external mail account folder.",
+                  "input_schema": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "account_id"
+                    ],
+                    "properties": {
+                      "account_id": {
+                        "type": "string",
+                        "description": "Opaque linked external account ID from list_accounts."
+                      },
+                      "folder": {
+                        "type": "string",
+                        "description": "Folder or label ID (defaults to INBOX)."
+                      },
+                      "query": {
+                        "type": "string",
+                        "description": "Optional search query."
+                      },
+                      "cursor": {
+                        "type": "string",
+                        "description": "Pagination cursor from a previous list_messages call."
+                      },
+                      "limit": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 100,
+                        "description": "Maximum number of messages to return (default 20)."
+                      }
+                    }
+                  },
+                  "risk": "read"
+                },
+                {
+                  "id": "read_message",
+                  "description": "Read the full headers, body, and attachment metadata of a message in a linked external mail account.",
+                  "input_schema": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "account_id",
+                      "message_id"
+                    ],
+                    "properties": {
+                      "account_id": {
+                        "type": "string",
+                        "description": "Opaque linked external account ID."
+                      },
+                      "message_id": {
+                        "type": "string",
+                        "description": "Provider-native message ID from list_messages."
+                      }
+                    }
+                  },
+                  "risk": "read"
+                },
+                {
+                  "id": "send_message",
+                  "description": "Send an email from a linked external mail account.",
+                  "input_schema": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "account_id",
+                      "to",
+                      "subject"
+                    ],
+                    "properties": {
+                      "account_id": {
+                        "type": "string",
+                        "description": "Opaque linked external account ID."
+                      },
+                      "to": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "minItems": 1,
+                        "description": "Recipient email addresses."
+                      },
+                      "cc": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Optional CC recipient email addresses."
+                      },
+                      "bcc": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Optional BCC recipient email addresses."
+                      },
+                      "subject": {
+                        "type": "string",
+                        "description": "Email subject line."
+                      },
+                      "text_body": {
+                        "type": "string",
+                        "description": "Plain-text message body."
+                      },
+                      "html_body": {
+                        "type": "string",
+                        "description": "Optional HTML message body."
+                      },
+                      "in_reply_to": {
+                        "type": "string",
+                        "description": "Optional Message-ID being replied to."
+                      }
+                    }
+                  },
+                  "risk": "write"
+                },
+                {
+                  "id": "delete_message",
+                  "description": "Delete or move to trash one or more messages in a linked external mail account.",
+                  "input_schema": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "account_id",
+                      "message_ids"
+                    ],
+                    "properties": {
+                      "account_id": {
+                        "type": "string",
+                        "description": "Opaque linked external account ID."
+                      },
+                      "message_ids": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "minItems": 1,
+                        "description": "Provider-native message IDs to delete."
+                      }
+                    }
+                  },
+                  "risk": "destructive"
+                }
+              ]
+            }
+          }
+        },
         {
           "version": "4.3.2",
           "digest": "sha256:d073dff8b3e6a54410ef349b8672ff937d666465d8d9e2b6c501e170f32cef1e",
