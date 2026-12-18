@@ -372,7 +372,7 @@ class WorkflowHardeningTests(unittest.TestCase):
         wf = (root / ".github/workflows/update-catalog.yml").read_text(encoding="utf-8")
         m = re.search(r"(?m)^\s*URMAILCTL_REF:\s*(\S+)\s*$", wf)
         self.assertIsNotNone(m)
-        self.assertEqual(m.group(1), "dca800353d96f6d0269975386d14ccb2823846b2")  # v2.15.0
+        self.assertEqual(m.group(1), "7fa466e554c35a1ac1b3a1d8c1d50deff49049d9")  # v2.15.0
         self.assertNotRegex(m.group(1), r"^v")
         self.assertIn("if: github.ref == 'refs/heads/main'", wf)
         publish = (root / "scripts/publish.sh").read_text()
