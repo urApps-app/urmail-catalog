@@ -84,7 +84,7 @@ monthly `schedule` that runs `--refresh` so the 180-day `expires_at` window neve
   - control characters/newlines are rejected outright.
 - The kind is derived from the repository name (an optional `kind` must agree with it). Extension workflows send only
   `repo`, `tag` and `asset` in the dispatch payload.
-- `urmailctl` is built from the core repository at the immutable commit in `URMAILCTL_REF` (core `v2.12.0`).
+- `urmailctl` is built from the core repository at the immutable commit in `URMAILCTL_REF` (core `v2.13.0`).
   The core repo must carry that tag before the first run.
 - All third-party actions are pinned to full commit SHAs. The workflow token is `contents: read` except for the single job
   that pushes the index.
