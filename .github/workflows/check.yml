@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           repository: urApps-app/urmail
-          ref: 7fa466e554c35a1ac1b3a1d8c1d50deff49049d9
+          ref: d75429201ce4577fe543ee648a9fed4ea7f71bfd
           path: .urmail-src
           persist-credentials: false
       - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
