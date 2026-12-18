@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
-  "sequence": 54,
-  "generated_at": "2026-12-18T12:13:27Z",
-  "expires_at": "2027-06-16T12:13:27Z",
+  "sequence": 55,
+  "generated_at": "2026-12-18T12:13:31Z",
+  "expires_at": "2027-06-16T12:13:31Z",
   "publisher": "urmail-official",
   "plugins": [
     {
@@ -7406,21 +7406,199 @@
       "i18n": {
         "textdomain": "plugin:urmail-mcp",
         "locales_dir": "i18n",
-        "en": {
-          "name": "MCP Server",
-          "description": "Official urMail Model Context Protocol (MCP 2025-03-26) server exposing member mail, calendar, contacts, directory, tasks, notes, and plugin tools with tiered browser confirmations.",
-          "readme": "Safely connect external AI clients (Claude Desktop, Cursor, VS Code, Windsurf, or urmail-mcp-bridge) to your mailbox and workspace via Streamable HTTP with OAuth 2.1 or PAT. Supports per-domain capability toggles, admin security floors intersected with member preferences, browser double-confirmations for high-risk actions, and metadata-only call history."
-        },
         "zh-CN": {
           "name": "MCP 服务",
           "description": "官方 urMail Model Context Protocol（MCP 2025-03-26）服务端，通过分级浏览器二次确认安全开放成员的邮件、日历、通讯录、组织目录、任务、笔记与其他插件工具。",
           "readme": "将外部 AI 客户端（Claude Desktop、Cursor、VS Code、Windsurf 或 urmail-mcp-bridge）通过 Streamable HTTP 与 OAuth 2.1 / PAT 安全接入您的邮箱与团队工作台。支持按能力域细粒度开关、组织安全下限与个人策略交集、高危操作浏览器二次确认以及仅记录元数据的调用审计。"
+        },
+        "en": {
+          "name": "MCP Server",
+          "description": "Official urMail Model Context Protocol (MCP 2025-03-26) server exposing member mail, calendar, contacts, directory, tasks, notes, and plugin tools with tiered browser confirmations.",
+          "readme": "Safely connect external AI clients (Claude Desktop, Cursor, VS Code, Windsurf, or urmail-mcp-bridge) to your mailbox and workspace via Streamable HTTP with OAuth 2.1 or PAT. Supports per-domain capability toggles, admin security floors intersected with member preferences, browser double-confirmations for high-risk actions, and metadata-only call history."
         }
       },
       "category": "integration",
       "icon": "assets/icon.svg",
-      "source_version": "1.3.0",
+      "source_version": "1.3.1",
       "releases": [
+        {
+          "version": "1.3.1",
+          "digest": "sha256:6c67a4195cf1da10e340297308a5f3b62660bea6e386fcc4a5470d69aca0e84f",
+          "download_url": "https://github.com/urApps-app/urmail-plugin-mcp/releases/download/v1.3.1/urmail-mcp.urplug",
+          "signature": "EBaJgXrVZFhL4a2SB1BAIIndpaFklVuCMxLDGUN0KMSRKeaajN5Rg3udpGO60G2qu36e6rZqlnY8c16nIG9TBQ==",
+          "published_at": "2026-12-18T12:12:13Z",
+          "compatibility": {
+            "host_abi": "^3.1.0",
+            "host_api": "^1.0.0",
+            "core_sdk": "^3.0.0",
+            "urmail_version": ">=2.13.0 <3.0.0",
+            "tested_up_to": "2.15.0",
+            "ui_contract": 2
+          },
+          "manifest_schema": 5,
+          "host_capabilities": [
+            "core:api@1",
+            "core:kv@1",
+            "core:mail@1",
+            "core:workspace@1",
+            "core:app_tools@1",
+            "core:collections@1"
+          ],
+          "scopes": [
+            "mail:read",
+            "mail:write",
+            "mail:draft",
+            "mail:send",
+            "mail:delete",
+            "workspace.calendar:read",
+            "workspace.calendar:write",
+            "workspace.calendar:delete",
+            "workspace.contacts:read",
+            "workspace.contacts:write",
+            "workspace.contacts:delete",
+            "workspace.directory:read",
+            "workspace.tasks:read",
+            "workspace.tasks:write",
+            "workspace.tasks:delete",
+            "workspace.notes:read",
+            "workspace.notes:write",
+            "workspace.notes:delete",
+            "app_tools:call",
+            "collections:read",
+            "collections:write"
+          ],
+          "delegated_scopes": [
+            "mail:read",
+            "mail:write",
+            "mail:draft",
+            "mail:send",
+            "mail:delete",
+            "workspace.calendar:read",
+            "workspace.calendar:write",
+            "workspace.calendar:delete",
+            "workspace.contacts:read",
+            "workspace.contacts:write",
+            "workspace.contacts:delete",
+            "workspace.directory:read",
+            "workspace.tasks:read",
+            "workspace.tasks:write",
+            "workspace.tasks:delete",
+            "workspace.notes:read",
+            "workspace.notes:write",
+            "workspace.notes:delete",
+            "app_tools:call",
+            "collections:read",
+            "collections:write"
+          ],
+          "allowed_hosts": [],
+          "events": [],
+          "hooks": [],
+          "backend_hooks": [],
+          "routes": [],
+          "providers": {
+            "nav": [
+              {
+                "id": "mcp",
+                "label_key": "plugin.urmail_mcp.nav.title",
+                "page": "ui/app.html",
+                "icon": "plug"
+              }
+            ],
+            "ui_actions": [
+              {
+                "point": "settings.tabs",
+                "id": "mcp-settings",
+                "label_key": "plugin.urmail_mcp.nav.title",
+                "page": "ui/app.html"
+              }
+            ],
+            "ext": {
+              "mcp.server@1": [
+                {
+                  "id": "mcp",
+                  "protocol_versions": [
+                    "2025-03-26",
+                    "2024-11-05"
+                  ],
+                  "timeout_ms": 30000
+                }
+              ]
+            }
+          },
+          "release_notes": {
+            "zh-CN": {
+              "summary": "MCP 应用和桥接程序版本同步，发布时校验两份签名目录。现有桥接配置仍可使用。",
+              "upgrade_steps": "无需额外操作"
+            },
+            "en": {
+              "summary": "Align the MCP app and bridge versions and verify both signed catalogs on release. Existing bridge configuration remains valid.",
+              "upgrade_steps": "None"
+            }
+          },
+          "requires_manual_action": false,
+          "registered_at": "2026-12-18T12:13:31Z",
+          "permission_snapshot": {
+            "scopes": [
+              "mail:read",
+              "mail:write",
+              "mail:draft",
+              "mail:send",
+              "mail:delete",
+              "workspace.calendar:read",
+              "workspace.calendar:write",
+              "workspace.calendar:delete",
+              "workspace.contacts:read",
+              "workspace.contacts:write",
+              "workspace.contacts:delete",
+              "workspace.directory:read",
+              "workspace.tasks:read",
+              "workspace.tasks:write",
+              "workspace.tasks:delete",
+              "workspace.notes:read",
+              "workspace.notes:write",
+              "workspace.notes:delete",
+              "app_tools:call",
+              "collections:read",
+              "collections:write"
+            ],
+            "delegated_scopes": [
+              "mail:read",
+              "mail:write",
+              "mail:draft",
+              "mail:send",
+              "mail:delete",
+              "workspace.calendar:read",
+              "workspace.calendar:write",
+              "workspace.calendar:delete",
+              "workspace.contacts:read",
+              "workspace.contacts:write",
+              "workspace.contacts:delete",
+              "workspace.directory:read",
+              "workspace.tasks:read",
+              "workspace.tasks:write",
+              "workspace.tasks:delete",
+              "workspace.notes:read",
+              "workspace.notes:write",
+              "workspace.notes:delete",
+              "app_tools:call",
+              "collections:read",
+              "collections:write"
+            ],
+            "host_capabilities": [
+              "core:api@1",
+              "core:kv@1",
+              "core:mail@1",
+              "core:workspace@1",
+              "core:app_tools@1",
+              "core:collections@1"
+            ],
+            "provider_access": [
+              "ui.action@1:settings.tabs:mcp-settings",
+              "ext:mcp.server@1:mcp:2024-11-05,2025-03-26:30000"
+            ]
+          },
+          "status": "available"
+        },
         {
           "version": "1.3.0",
           "digest": "sha256:12079f19c8d3e0c6427c15c16c82e8367a53ed9d3d9369bc1bb038edf3d445f7",
