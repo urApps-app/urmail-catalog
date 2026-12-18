@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
-  "sequence": 52,
-  "generated_at": "2026-12-18T12:12:49Z",
-  "expires_at": "2027-06-16T12:12:49Z",
+  "sequence": 53,
+  "generated_at": "2026-12-18T12:13:17Z",
+  "expires_at": "2027-06-16T12:13:17Z",
   "publisher": "urmail-official",
   "plugins": [
     {
@@ -5253,21 +5253,145 @@
       "i18n": {
         "textdomain": "plugin:urmail-ai",
         "locales_dir": "i18n",
-        "en": {
-          "name": "AI Mail Assistant",
-          "description": "Privacy-first AI assistant for email reading, writing, and phishing analysis supporting OpenAI-compatible gateways, Anthropic, Azure OpenAI, Google Gemini, and local Ollama.",
-          "readme": "AI Mail Assistant provides the six core email AI tasks (summary, translation, classification, phishing risk analysis, drafting, and text polishing) for the urMail workspace. Configure a platform-wide provider (OpenAI / Compatible including reasoning models, Anthropic, Azure OpenAI with configurable API version, Google Gemini, or local Ollama) and optionally allow members to store encrypted personal BYOK keys."
-        },
         "zh-CN": {
           "name": "AI 邮件助手",
           "description": "隐私优先的 AI 邮件助手，支持阅读摘要、辅助撰写与钓鱼风险分析，兼容 OpenAI 协议网关、Anthropic、Azure OpenAI、Google Gemini 与本地 Ollama。",
           "readme": "AI 邮件助手为 urMail 工作台提供六项核心邮件 AI 能力（摘要、翻译、分类、钓鱼风险分析、起草与文本润色）。管理员可配置平台级服务商（OpenAI 及兼容协议含推理模型、Anthropic、支持自定义 API 版本的 Azure OpenAI、Google Gemini 或本地 Ollama），并按需允许成员保存加密的个人 BYOK 密钥。"
+        },
+        "en": {
+          "name": "AI Mail Assistant",
+          "description": "Privacy-first AI assistant for email reading, writing, and phishing analysis supporting OpenAI-compatible gateways, Anthropic, Azure OpenAI, Google Gemini, and local Ollama.",
+          "readme": "AI Mail Assistant provides the six core email AI tasks (summary, translation, classification, phishing risk analysis, drafting, and text polishing) for the urMail workspace. Configure a platform-wide provider (OpenAI / Compatible including reasoning models, Anthropic, Azure OpenAI with configurable API version, Google Gemini, or local Ollama) and optionally allow members to store encrypted personal BYOK keys."
         }
       },
       "category": "ai",
       "icon": "assets/icon.svg",
-      "source_version": "4.3.0",
+      "source_version": "4.3.1",
       "releases": [
+        {
+          "version": "4.3.1",
+          "digest": "sha256:66f9a6babd20ac6bc4ada68f039d909a906080bceed3b28683a46ed9cda3d049",
+          "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v4.3.1/urmail-ai.urplug",
+          "signature": "i3Et9rBQRienD7iFYgNp83aR8DGkcZHmCWgwLTV2czW4Q0aeyJI/9cB+T4PL2BjP+vbfB+3dp42DKkqyXZgCBg==",
+          "published_at": "2026-12-18T12:11:41Z",
+          "compatibility": {
+            "host_abi": "^3.0.0",
+            "host_api": "^1.0.0",
+            "core_sdk": "^3.0.0",
+            "urmail_version": ">=2.0.0 <3.0.0",
+            "tested_up_to": "2.15.0",
+            "ui_contract": 2
+          },
+          "manifest_schema": 5,
+          "host_capabilities": [
+            "core:api@1",
+            "core:kv@1",
+            "net:http@1"
+          ],
+          "scopes": [],
+          "delegated_scopes": [
+            "mail:read"
+          ],
+          "allowed_hosts": [
+            "*"
+          ],
+          "events": [],
+          "hooks": [],
+          "backend_hooks": [],
+          "routes": [],
+          "providers": {
+            "ai_tasks": [
+              {
+                "task_type": "summary@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "translate@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "improve@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "draft@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "classify@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              },
+              {
+                "task_type": "risk@1",
+                "supported_localities": [
+                  "local",
+                  "cloud"
+                ],
+                "cost_unit": "token"
+              }
+            ]
+          },
+          "release_notes": {
+            "zh-CN": {
+              "summary": "AI 助手提供双语升级说明并校验两份签名目录。已有模型配置、授权与费用限制不变。",
+              "upgrade_steps": "无需额外操作"
+            },
+            "en": {
+              "summary": "Publish bilingual upgrade notes and verify both signed catalogs. Model settings, consent and budget limits are unchanged.",
+              "upgrade_steps": "None"
+            }
+          },
+          "requires_manual_action": false,
+          "registered_at": "2026-12-18T12:13:17Z",
+          "permission_snapshot": {
+            "delegated_scopes": [
+              "mail:read"
+            ],
+            "host_capabilities": [
+              "core:api@1",
+              "core:kv@1",
+              "net:http@1"
+            ],
+            "allowed_hosts": [
+              "*"
+            ],
+            "provider_access": [
+              "ai.task@1:summary@1:local",
+              "ai.task@1:summary@1:cloud",
+              "ai.task@1:translate@1:local",
+              "ai.task@1:translate@1:cloud",
+              "ai.task@1:improve@1:local",
+              "ai.task@1:improve@1:cloud",
+              "ai.task@1:draft@1:local",
+              "ai.task@1:draft@1:cloud",
+              "ai.task@1:classify@1:local",
+              "ai.task@1:classify@1:cloud",
+              "ai.task@1:risk@1:local",
+              "ai.task@1:risk@1:cloud"
+            ]
+          },
+          "status": "available"
+        },
         {
           "version": "4.3.0",
           "digest": "sha256:73173010ff8940a696f98a74413ce4a0209052428784b3aed63de1f5a7764140",
