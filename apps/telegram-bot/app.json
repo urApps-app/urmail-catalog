@@ -1,0 +1,25 @@
+{
+  "id": "telegram-bot",
+  "name": "Telegram Bot",
+  "kind": "plugin",
+  "source_repo": "urApps-app/urmail-plugin-telegram-bot",
+  "publisher": "urmail-official",
+  "description": "Official urMail Telegram Bot plugin: real-time new email notifications, on-demand AI summaries, quick actions, reply/compose, Push 2FA approvals, admin alerts, and platform ops status.",
+  "i18n": {
+    "textdomain": "plugin:telegram-bot",
+    "locales_dir": "i18n",
+    "en": {
+      "name": "Telegram Bot",
+      "description": "Official urMail Telegram Bot plugin: real-time new email notifications, on-demand AI summaries, quick actions, reply/compose, Push 2FA approvals, admin alerts, and platform ops status.",
+      "readme": "Connect a Telegram Bot from @BotFather to receive real-time email notifications, workspace alerts with deep links, Push 2FA login approvals, and quick mail triage via the built-in Telegram Mini App. Configure the Bot Token below, click Test Connection to register the webhook, and let members bind their mailboxes in Workspace Settings → Connected Apps."
+    },
+    "zh-CN": {
+      "name": "Telegram Bot",
+      "description": "官方 urMail Telegram 机器人插件：实时新邮件通知、按需 AI 摘要、快捷操作、回复/撰写邮件、推送 2FA 审批、管理员告警及平台运维状态。",
+      "readme": "接入 @BotFather 创建的 Telegram 机器人，在 Telegram 内接收实时新邮件通知、带工作台直达链接的协作与同步告警、Push 2FA 登录审批，并通过内置 Mini App 快速处理邮件。在下方填写 Bot Token 并点击「测试连接」同步 Webhook 后，成员即可在「工作台设置 → 已连接应用」中绑定邮箱。"
+    }
+  },
+  "category": "communication",
+  "icon": "assets/icon.svg",
+  "source_version": "4.6.1"
+}

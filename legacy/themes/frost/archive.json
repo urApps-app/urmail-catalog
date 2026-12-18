@@ -1,0 +1,172 @@
+{
+  "id": "frost",
+  "name": "Frost",
+  "kind": "theme",
+  "theme_type": "skin",
+  "class": "base",
+  "publisher": "urmail-official",
+  "description": "Cool modern enterprise workspace theme with glacier blue accents, sharp corners, and translucent surfaces.",
+  "i18n": {
+    "textdomain": "theme:frost",
+    "locales_dir": "i18n"
+  },
+  "releases": [
+    {
+      "version": "4.0.1",
+      "digest": "sha256:ed025c80d76a156789b56f3f9d1943325d409ce86debecf8eecb44e2677b7191",
+      "download_url": "https://github.com/urApps-app/urmail-theme-frost/releases/download/v4.0.1/frost.urtheme",
+      "signature": "1qz4ntDB64ZVhyFfxmqBNv6HsQPtYu8CpsndrOKd5IoAuocirlNtNDPOUqmbxp2/u4ywNR2j0T3L01SmHSB/Cw==",
+      "published_at": "2026-12-11T01:38:02Z",
+      "compatibility": {
+        "core_sdk": "^3.0.0",
+        "urmail_version": ">=2.0.0 <3.0.0",
+        "tested_up_to": "2.0.1",
+        "ui_contract": 2
+      },
+      "manifest_schema": 3
+    },
+    {
+      "version": "4.0.0",
+      "digest": "sha256:17bb84dad5beb2aaf19325d4c4f80071c38b37af6ca20df70b210960b8c86be9",
+      "download_url": "https://github.com/urApps-app/urmail-theme-frost/releases/download/v4.0.0/frost.urtheme",
+      "signature": "8wSPiTVpmf8Itavki7oaeT7HsxoaG0uXs6EGzMHODap15+FaSlyhj9dtGH7kMEXgqeaVv9+3AfeHMuNLtsrkAg==",
+      "published_at": "2026-12-10T17:38:14Z",
+      "compatibility": {
+        "core_sdk": "^3.0.0",
+        "urmail_version": "*",
+        "ui_contract": 2
+      },
+      "manifest_schema": 3
+    },
+    {
+      "version": "3.1.0",
+      "digest": "sha256:e95308390325ec3c25846c5b08ec0b29d20a3f0852e802dff1d0892830d8f37b",
+      "download_url": "https://github.com/urApps-app/urmail-theme-frost/releases/download/v3.1.0/frost.urtheme",
+      "signature": "7MaCWL+7PeG7mmU5QBZEp2IT2Fw8BH1z756ejhL4CR13367ppiQWHuSHjILW0b7LNRVucbjKOXoLovrXQsFwBw==",
+      "published_at": "2026-12-10T13:48:37Z",
+      "compatibility": {
+        "core_sdk": "^2.0.0",
+        "urmail_version": "*",
+        "ui_contract": 1
+      },
+      "ui": {
+        "entry": "dist/theme.mjs"
+      }
+    },
+    {
+      "version": "3.0.4",
+      "digest": "sha256:b145b6b368a6cda8f994285f09338bf07bd321219adabb0d84710fe7b083b5e4",
+      "download_url": "https://github.com/urApps-app/urmail-theme-frost/releases/download/v3.0.4/frost.urtheme",
+      "signature": "AK1Bj9GE49AbcoehL38Apgsa+Fbm4MPy8JdFhwzs6R6vGR86d/DMDuGg9O+KEvFwZcSvLclVMmozI6NgCYNWBQ==",
+      "published_at": "2026-12-10T04:15:41Z",
+      "compatibility": {
+        "core_sdk": "^2.0.0",
+        "urmail_version": "*"
+      }
+    },
+    {
+      "version": "3.0.3",
+      "digest": "sha256:a4c59df12cb9373508bc587e0d8f58573f096644f8bc1479f83a432c7f6d9749",
+      "download_url": "https://github.com/urApps-app/urmail-theme-frost/releases/download/v3.0.3/frost.urtheme",
+      "signature": "Hi0UPmyIeOg9pkxiN3CnBAHLxNx3vZbt8dtqyNhN63v24qCuv1KbTlz/XWZPuhno08rqVx2AuSYgz4adsV2eDg==",
+      "published_at": "2026-12-10T02:29:46Z",
+      "compatibility": {
+        "core_sdk": "^2.0.0",
+        "urmail_version": "*"
+      }
+    },
+    {
+      "version": "3.0.2",
+      "digest": "sha256:8be3c6eecff2bada0b4e34237956efd128a5c9d6a79a51ba27de622f2e4795f1",
+      "download_url": "https://github.com/urApps-app/urmail-theme-frost/releases/download/v3.0.2/frost.urtheme",
+      "signature": "HB9IhQN2FQBXSKiChSpXxEIWQ/IPD8Z8kmuwDfPQH6dvjACZ36MvJAYuYK+flZcsRUeXIDdcQ3OztOLgutIuCQ==",
+      "published_at": "2026-12-10T02:07:34Z",
+      "compatibility": {
+        "core_sdk": "^2.0.0",
+        "urmail_version": "*"
+      }
+    },
+    {
+      "version": "3.0.1",
+      "digest": "sha256:7c3758b31c0f5d7f091245da7a25a3ff0a0a8c8e48e56ede5cac4ac9b2c86f19",
+      "download_url": "https://github.com/urApps-app/urmail-theme-frost/releases/download/v3.0.1/frost.urtheme",
+      "signature": "KznvoKehRQDUmtzKtCgabFxXC7cOoFFeQ4qu5kRRBMVnEgzmIDegSXijFglEGVqDm0WPs0FKbaJsMn9F3W42AQ==",
+      "published_at": "2026-12-09T15:40:59Z",
+      "compatibility": {
+        "core_sdk": "^2.0.0",
+        "urmail_version": "*"
+      }
+    },
+    {
+      "version": "3.0.0",
+      "digest": "sha256:e046bb2d9f272ad69a3232b26511dc8b180e029c0b1b109f0ae4c27d81a572dd",
+      "download_url": "https://github.com/urApps-app/urmail-theme-frost/releases/download/v3.0.0/frost.urtheme",
+      "signature": "Wy9BZBezRusT4QzOU+VWMretTN2j5SGIL10abXKgpsEolesYQvEq9KZxQHibNWhSAWAFiRi1etiroyeRRhaJBA==",
+      "published_at": "2026-12-09T15:04:16Z",
+      "compatibility": {
+        "core_sdk": "^2.0.0",
+        "urmail_version": "*"
+      }
+    },
+    {
+      "version": "2.2.0",
+      "digest": "sha256:af157693e73f88251d400b897f6602a0cd4e02a12a0d03dd8af44bb32e28e5ed",
+      "download_url": "https://github.com/urApps-app/urmail-theme-frost/releases/download/v2.2.0/frost.urtheme",
+      "signature": "uU3aEjbI+Lp6XGGVkdhZ/4UyR8KPH5dxkq8pbRtQVOLXdk4pcMmojN6nmiAoptmMovQ421gFkF77ZACm+k0cAg==",
+      "published_at": "2026-12-09T13:32:45Z",
+      "compatibility": {
+        "webmail_api": "^1.2.0",
+        "theme_sdk": "^1.0.0",
+        "urmail_version": "*"
+      }
+    },
+    {
+      "version": "2.1.0",
+      "digest": "sha256:476bbbf46f5a14c32e155ce549cccbf8b54cea68b7ea8d06fc5958b4a99ba682",
+      "download_url": "https://github.com/urApps-app/urmail-theme-frost/releases/download/v2.1.0/frost.urtheme",
+      "signature": "nusMK6gV4IYmhEyqBANUXzyqfCSWDsHkFGHTJwjLl3Uy9MRI7ElcGEBlrBIETNNMgE94vhC0NXoNzsdA99rYDg==",
+      "published_at": "2026-12-08T15:57:19Z",
+      "compatibility": {
+        "webmail_api": "^1.1.0",
+        "theme_sdk": "^1.0.0",
+        "urmail_version": "*"
+      }
+    },
+    {
+      "version": "2.0.0",
+      "digest": "sha256:097cee9b0fde35ef800f6efab4248c63fa9a8c72551556db85a1983b29bf3c87",
+      "download_url": "https://github.com/urApps-app/urmail-theme-frost/releases/download/v2.0.0/frost.urtheme",
+      "signature": "LfkfuvjJQaBbRwi1LqDQhN6Ure4EmY/UXtNdmLffOWDYZlhOFZPYHyc0FlluZ8PjlafIjxp/mNUhJgraSGWvBg==",
+      "published_at": "2026-12-08T15:16:50Z",
+      "compatibility": {
+        "webmail_api": "^1.1.0",
+        "theme_sdk": "^1.0.0",
+        "urmail_version": "*"
+      }
+    },
+    {
+      "version": "1.3.0",
+      "digest": "sha256:e7cfc2e99d63ab9e91205fb775183eae09f550242f226b059fd224140b7a36f2",
+      "download_url": "https://github.com/urApps-app/urmail-theme-frost/releases/download/v1.3.0/frost.urtheme",
+      "signature": "5LeBwEQOFPAuzW92coifY6Qg2UFDGJ5mK6bGVGke0AFFC+1Ciw/2KvKqYjQ56NP66hX9W2qbaaX17WqPklfXDg==",
+      "published_at": "2026-12-08T08:33:38Z",
+      "compatibility": {
+        "webmail_api": "^1.1.0",
+        "theme_sdk": "^1.0.0",
+        "urmail_version": "*"
+      }
+    },
+    {
+      "version": "1.1.1",
+      "digest": "sha256:ee37abe26c79dd94d0af155ceef3e47193ff10f04c36ad527708a0c963016bc4",
+      "download_url": "https://github.com/urApps-app/urmail-theme-frost/releases/download/v1.1.1/frost.urtheme",
+      "signature": "IyfzIbesv/ZvEXLEx1xP02gMGNgh7ZcHpdXdwBJOapmmabmnO/mvSoji8pXzAONwxqZmH8N/qRRyNr3vSJaSDQ==",
+      "published_at": "2026-12-07T19:00:44Z",
+      "compatibility": {
+        "webmail_api": "^1.1.0",
+        "theme_sdk": "^1.0.0",
+        "urmail_version": "*"
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "external-mail",
+  "name": "External Mail Sync",
+  "kind": "plugin",
+  "source_repo": "urApps-app/urmail-plugin-external-mail",
+  "publisher": "urmail-official",
+  "description": "Connect and synchronize external mailboxes via Gmail API, Microsoft Graph API, and generic IMAP/SMTP with BYO OAuth, periodic incremental sync, and unified inbox aggregation.",
+  "i18n": {
+    "textdomain": "plugin:external-mail",
+    "locales_dir": "i18n",
+    "en": {
+      "name": "External Mail Sync",
+      "description": "Connect and synchronize external mailboxes via Gmail API, Microsoft Graph API, and generic IMAP/SMTP with BYO OAuth, periodic incremental sync, and unified inbox aggregation.",
+      "readme": "Connect multiple external mailboxes via Gmail API, Microsoft Graph API, or generic IMAP/SMTP with BYO OAuth 2.0, periodic incremental background sync, attachment downloads, unified inbox aggregation, and MCP tools."
+    },
+    "zh-CN": {
+      "name": "外部邮箱聚合同步",
+      "description": "通过 Gmail API、Microsoft Graph API 与通用 IMAP/SMTP 连接外部邮箱，支持 BYO OAuth、定时增量同步与统一收件箱聚合。",
+      "readme": "支持通过 Gmail API、Microsoft Graph API 或通用 IMAP/SMTP 连接多个外部邮箱，提供 BYO OAuth 2.0 授权、后台定时增量同步、附件下载、统一收件箱聚合与 MCP 工具能力。"
+    }
+  },
+  "category": "mail",
+  "icon": "assets/icon.svg",
+  "source_version": "4.3.2"
+}

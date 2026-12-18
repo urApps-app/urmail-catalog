@@ -77,9 +77,10 @@ def plugin_manifest(version: str = "1.0.0", **over) -> dict:
 
 class ValidationTests(unittest.TestCase):
     def test_repo_allowlist(self):
-        for ok in (PLUGIN_REPO, THEME_REPO, "urApps-app/urmail-plugin-telegram-bot"):
+        for ok in (PLUGIN_REPO, "urApps-app/urmail-plugin-telegram-bot"):
             self.assertEqual(bc.validate_repo(ok), ok)
         for bad in (
+            THEME_REPO,
             "evil/urmail-plugin-x",
             "urApps-app/other",
             "urApps-app/urmail-plugin-",
@@ -104,14 +105,16 @@ class ValidationTests(unittest.TestCase):
 
     def test_asset_validation(self):
         bc.validate_asset("urmail-ai.urplug")
-        bc.validate_asset("frost.urtheme")
+        with self.assertRaises(bc.CatalogError):
+            bc.validate_asset("frost.urtheme")
         for bad in ("../x.urplug", "a/b.urplug", "a b.urplug", "a;b.urplug", "x.sh", "$(id).urplug", ".hidden.urplug", "a..b.urplug", ""):
             with self.assertRaises(bc.CatalogError, msg=bad):
                 bc.validate_asset(bad)
 
     def test_kind_from_repo(self):
         self.assertEqual(bc.kind_from_repo(PLUGIN_REPO), "plugin")
-        self.assertEqual(bc.kind_from_repo(THEME_REPO), "theme")
+        with self.assertRaises(bc.CatalogError):
+            bc.kind_from_repo(THEME_REPO)
 
     def test_cli_rejects_injected_repo(self):
         with tempfile.TemporaryDirectory() as d:
@@ -257,49 +260,15 @@ class EntryShapeTests(unittest.TestCase):
         self.assertNotIn("timeout_ms", bh[1])
         self.assertFalse(bh[1]["security_critical"])
 
-    def test_theme_entry(self):
-        manifest = {
-            "id": "t", "version": "1.0.0", "kind": "theme",
-            "compatibility": {"core_sdk": "^2.0.0"},
-            "frontend": {"entry": "dist/theme.mjs"},
-        }
-        rel = bc.build_release_entry("theme", manifest, "sha256:" + "b" * 64, "sig", "u", "t")
-        self.assertEqual(rel["ui"], {"entry": "dist/theme.mjs"})
-        self.assertNotIn("backend_hooks", rel)
-        self.assertNotIn("render_mode", rel)
+    def test_reject_theme_entry(self):
+        with self.assertRaises(bc.CatalogError):
+            bc.build_release_entry("theme", plugin_manifest(), "sha256:" + "b" * 64, "sig", "u", "t")
 
-    def test_theme_v3_records_class(self):
-        with tempfile.TemporaryDirectory() as d:
-            dd = pathlib.Path(d)
-            v3_manifest = {
-                "schema_version": 3,
-                "id": "demo",
-                "name": "Demo Theme",
-                "version": "1.0.0",
-                "kind": "theme",
-                "class": "workspace",
-                "compatibility": {"core_sdk": "^2.0.0"},
-            }
-            a_v3 = make_archive(dd, "demo.urtheme", v3_manifest)
-            items = bc.upsert_extension([], "theme", a_v3, THEME_REPO, "2026-12-10T00:00:00Z")
-            self.assertEqual(items[0]["class"], "workspace")
-            self.assertEqual(items[0]["theme_type"], "skin")
-
-            v2_manifest = {
-                "schema_version": 2,
-                "id": "legacy",
-                "name": "Legacy Theme",
-                "version": "1.0.0",
-                "kind": "theme",
-                "theme_type": "skin",
-                "compatibility": {"core_sdk": "^2.0.0"},
-            }
-            a_v2 = make_archive(dd, "legacy.urtheme", v2_manifest)
-            legacy_items = bc.upsert_extension(
-                [], "theme", a_v2, "urApps-app/urmail-theme-legacy", "2026-12-10T00:00:00Z"
-            )
-            self.assertNotIn("class", legacy_items[0])
-            self.assertEqual(legacy_items[0]["theme_type"], "skin")
+    def test_reject_valid_theme_archive(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            archive = make_archive(pathlib.Path(tmp), "demo.urtheme", plugin_manifest(kind="theme"))
+            with self.assertRaises(bc.CatalogError):
+                bc.upsert_extension([], "theme", archive, THEME_REPO, "t")
 
 
 class IdentityBindingTests(unittest.TestCase):
@@ -310,12 +279,14 @@ class IdentityBindingTests(unittest.TestCase):
 
     def test_expected_extension_id_is_bound_to_repo(self):
         self.assertEqual(bc.expected_extension_id(PLUGIN_REPO), "demo")
-        self.assertEqual(bc.expected_extension_id(THEME_REPO), "demo")
+        with self.assertRaises(bc.CatalogError):
+            bc.expected_extension_id(THEME_REPO)
         self.assertEqual(bc.expected_extension_id("urApps-app/urmail-plugin-ai"), "urmail-ai")
         self.assertEqual(bc.expected_extension_id("urApps-app/urmail-plugin-external-mail"), "external-mail")
         self.assertEqual(bc.expected_extension_id("urApps-app/urmail-plugin-telegram-bot"), "telegram-bot")
         self.assertEqual(bc.expected_extension_id("urApps-app/urmail-plugin-mcp"), "urmail-mcp")
-        self.assertEqual(bc.expected_extension_id("urApps-app/urmail-theme-frost"), "frost")
+        with self.assertRaises(bc.CatalogError):
+            bc.expected_extension_id("urApps-app/urmail-theme-frost")
 
     def test_repo_cannot_claim_another_repos_registered_id(self):
         # The legacy id urmail-ai belongs to urmail-plugin-ai; a repo whose
@@ -401,10 +372,15 @@ class WorkflowHardeningTests(unittest.TestCase):
         wf = (root / ".github/workflows/update-catalog.yml").read_text(encoding="utf-8")
         m = re.search(r"(?m)^\s*URMAILCTL_REF:\s*(\S+)\s*$", wf)
         self.assertIsNotNone(m)
-        self.assertEqual(m.group(1), "d2f0f4c2b6ba8e12cb5e36f021fed8dcc85c8d27")  # v2.14.1
+        self.assertEqual(m.group(1), "dca800353d96f6d0269975386d14ccb2823846b2")  # v2.15.0
         self.assertNotRegex(m.group(1), r"^v")
         self.assertIn("if: github.ref == 'refs/heads/main'", wf)
-        self.assertRegex(wf, r"(?m)^\s*unset URMAIL_OFFICIAL_SIGNING_KEY\s*$")
+        publish = (root / "scripts/publish.sh").read_text()
+        self.assertRegex(publish, r"(?m)^\s*unset URMAIL_OFFICIAL_SIGNING_KEY\s*$")
+        self.assertIn("bash scripts/publish.sh", wf)
+        self.assertNotIn("git reset --hard", publish)
+        self.assertIn("git diff --quiet", publish)
+        self.assertNotIn("concurrency:", wf)
 
 
 class SequenceTests(unittest.TestCase):
@@ -444,44 +420,12 @@ class SequenceTests(unittest.TestCase):
         with self.assertRaises(bc.CatalogError):
             bc.validate_index(bad)
 
-    def test_cli_end_to_end_unsigned_sequence_increments(self):
+    def test_cli_refuses_unsigned_rebuild(self):
         with tempfile.TemporaryDirectory() as d:
-            dd = pathlib.Path(d)
-            out = dd / "out"
-            out.mkdir()
-            legacy = {"schema_version": 1, "generated_at": "2026-01-01T00:00:00Z", "publisher": "urmail-official", "plugins": [], "themes": []}
-            (out / "index.json").write_text(json.dumps(legacy))
-            a1 = make_archive(dd, "demo.urplug", plugin_manifest("1.0.0"))
-            self.assertEqual(
-                bc.main(["--out-dir", str(out), "--upsert-archive", str(a1), "--repo", PLUGIN_REPO, "--tag", "v1.0.0"]), 0
-            )
-            idx = json.loads((out / "index.json").read_text())
-            self.assertEqual(idx["sequence"], 1)
-            self.assertIn("expires_at", idx)
-            self.assertEqual(list(idx)[:4], ["schema_version", "sequence", "generated_at", "expires_at"])
-            # Idempotent re-run: no change, sequence stays.
-            self.assertEqual(
-                bc.main(["--out-dir", str(out), "--upsert-archive", str(a1), "--repo", PLUGIN_REPO, "--tag", "v1.0.0"]), 0
-            )
-            self.assertEqual(json.loads((out / "index.json").read_text())["sequence"], 1)
-            # New version bumps sequence.
-            a2 = make_archive(dd, "demo.urplug", plugin_manifest("1.1.0"), extra=b"2")
-            self.assertEqual(
-                bc.main(["--out-dir", str(out), "--upsert-archive", str(a2), "--repo", PLUGIN_REPO, "--tag", "v1.1.0"]), 0
-            )
-            self.assertEqual(json.loads((out / "index.json").read_text())["sequence"], 2)
-            # Same version, different digest: failure, file untouched.
-            before = (out / "index.json").read_text()
-            a3 = make_archive(dd, "demo.urplug", plugin_manifest("1.1.0"), extra=b"tampered")
-            self.assertEqual(
-                bc.main(["--out-dir", str(out), "--upsert-archive", str(a3), "--repo", PLUGIN_REPO, "--tag", "v1.1.0"]), 1
-            )
-            self.assertEqual((out / "index.json").read_text(), before)
-            # Refresh bumps sequence without touching releases.
-            self.assertEqual(bc.main(["--out-dir", str(out), "--refresh"]), 0)
-            refreshed = json.loads((out / "index.json").read_text())
-            self.assertEqual(refreshed["sequence"], 3)
-            self.assertEqual(refreshed["plugins"], json.loads(before)["plugins"])
+            out = pathlib.Path(d) / "index.json"
+            out.write_text("{}")
+            self.assertEqual(bc.main(["--out-dir", d, "--refresh"]), 1)
+            self.assertEqual(out.read_text(), "{}")
 
     def test_refresh_requires_existing_index(self):
         with tempfile.TemporaryDirectory() as d:

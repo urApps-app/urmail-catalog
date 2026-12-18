@@ -1,0 +1,118 @@
+{
+  "version": "4.6.1",
+  "digest": "sha256:c95305054147c28a710519629bb7cd2c79ae92b66c7a755b3fffe3481e8dfeb8",
+  "download_url": "https://github.com/urApps-app/urmail-plugin-telegram-bot/releases/download/v4.6.1/telegram-bot.urplug",
+  "signature": "5l4N8BeE80lNZQi+XHRpWPphOpxPqWBquozV1bGnk47Zhs0bu/iAusho98F28klcVvup9nb0NBxdoAZ3hffTCg==",
+  "published_at": "2026-12-18T09:25:49Z",
+  "compatibility": {
+    "host_abi": "^3.0.0",
+    "host_api": "^1.0.0",
+    "core_sdk": "^3.0.0",
+    "urmail_version": ">=2.14.1 <3.0.0",
+    "tested_up_to": "2.14.1",
+    "ui_contract": 2
+  },
+  "manifest_schema": 5,
+  "host_capabilities": [
+    "core:api@1",
+    "core:kv@1",
+    "net:http@1"
+  ],
+  "scopes": [
+    "ops:read"
+  ],
+  "delegated_scopes": [
+    "mail:read",
+    "mail:send",
+    "mail:write",
+    "auth:challenge:respond"
+  ],
+  "allowed_hosts": [
+    "api.telegram.org"
+  ],
+  "events": [],
+  "hooks": [],
+  "backend_hooks": [],
+  "routes": [
+    "/webhook",
+    "/app",
+    "/app/api"
+  ],
+  "providers": {
+    "notification_channels": [
+      {
+        "id": "telegram",
+        "label_key": "plugin.telegram-bot.user_section.notifications",
+        "binding_schema": {
+          "type": "object"
+        }
+      }
+    ],
+    "event_subscriptions": [
+      {
+        "event": "auth.login_failed_anomaly.v1"
+      },
+      {
+        "event": "auth.login_challenge.v1"
+      },
+      {
+        "event": "domain.dns_error.v1"
+      },
+      {
+        "event": "quota.warning.v1"
+      },
+      {
+        "event": "bounce_rate.high.v1"
+      },
+      {
+        "event": "backup.failed.v1"
+      }
+    ]
+  },
+  "registered_at": "2026-12-18T09:26:55Z",
+  "release_notes": {
+    "zh-CN": {
+      "summary": "改善小程序写信与撤销操作，生成或推送自动摘要前重新核对授权。",
+      "upgrade_steps": "无需额外操作。"
+    },
+    "en": {
+      "summary": "Improve Mini App composition and undo, and recheck automatic summary consent before generation or delivery.",
+      "upgrade_steps": "No additional steps."
+    }
+  },
+  "requires_manual_action": false,
+  "permission_snapshot": {
+    "scopes": [
+      "ops:read"
+    ],
+    "delegated_scopes": [
+      "mail:read",
+      "mail:send",
+      "mail:write",
+      "auth:challenge:respond"
+    ],
+    "host_capabilities": [
+      "core:api@1",
+      "core:kv@1",
+      "net:http@1"
+    ],
+    "allowed_hosts": [
+      "api.telegram.org"
+    ],
+    "routes": [
+      "http /webhook",
+      "sandbox /app",
+      "sandbox /app bridge /app/api",
+      "http /app/api"
+    ],
+    "provider_access": [
+      "event.subscribe@1:auth.login_failed_anomaly.v1",
+      "event.subscribe@1:auth.login_challenge.v1",
+      "event.subscribe@1:domain.dns_error.v1",
+      "event.subscribe@1:quota.warning.v1",
+      "event.subscribe@1:bounce_rate.high.v1",
+      "event.subscribe@1:backup.failed.v1",
+      "notification.channel@1:telegram"
+    ]
+  }
+}

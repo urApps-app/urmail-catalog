@@ -1,0 +1,25 @@
+{
+  "id": "urmail-mcp",
+  "name": "MCP Server",
+  "kind": "plugin",
+  "source_repo": "urApps-app/urmail-plugin-mcp",
+  "publisher": "urmail-official",
+  "description": "Official urMail Model Context Protocol (MCP 2025-03-26) server exposing member mail, calendar, contacts, directory, tasks, notes, and plugin tools with tiered browser confirmations.",
+  "i18n": {
+    "textdomain": "plugin:urmail-mcp",
+    "locales_dir": "i18n",
+    "en": {
+      "name": "MCP Server",
+      "description": "Official urMail Model Context Protocol (MCP 2025-03-26) server exposing member mail, calendar, contacts, directory, tasks, notes, and plugin tools with tiered browser confirmations.",
+      "readme": "Safely connect external AI clients (Claude Desktop, Cursor, VS Code, Windsurf, or urmail-mcp-bridge) to your mailbox and workspace via Streamable HTTP with OAuth 2.1 or PAT. Supports per-domain capability toggles, admin security floors intersected with member preferences, browser double-confirmations for high-risk actions, and metadata-only call history."
+    },
+    "zh-CN": {
+      "name": "MCP 服务",
+      "description": "官方 urMail Model Context Protocol（MCP 2025-03-26）服务端，通过分级浏览器二次确认安全开放成员的邮件、日历、通讯录、组织目录、任务、笔记与其他插件工具。",
+      "readme": "将外部 AI 客户端（Claude Desktop、Cursor、VS Code、Windsurf 或 urmail-mcp-bridge）通过 Streamable HTTP 与 OAuth 2.1 / PAT 安全接入您的邮箱与团队工作台。支持按能力域细粒度开关、组织安全下限与个人策略交集、高危操作浏览器二次确认以及仅记录元数据的调用审计。"
+    }
+  },
+  "category": "integration",
+  "icon": "assets/icon.svg",
+  "source_version": "1.3.0"
+}

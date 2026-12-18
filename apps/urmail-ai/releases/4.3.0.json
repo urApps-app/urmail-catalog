@@ -1,0 +1,123 @@
+{
+  "version": "4.3.0",
+  "digest": "sha256:73173010ff8940a696f98a74413ce4a0209052428784b3aed63de1f5a7764140",
+  "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v4.3.0/urmail-ai.urplug",
+  "signature": "IFCOhhVLCGS+iloAmtBaqft6fRZ8nVxu0FkKdiNVziNLXkFFrdOwxIO5lvona7INO0ZWtckHbTtOQMYL7ujVDA==",
+  "published_at": "2026-12-18T07:59:10Z",
+  "compatibility": {
+    "host_abi": "^3.0.0",
+    "host_api": "^1.0.0",
+    "core_sdk": "^3.0.0",
+    "urmail_version": ">=2.0.0 <3.0.0",
+    "tested_up_to": "2.14.0",
+    "ui_contract": 2
+  },
+  "manifest_schema": 5,
+  "host_capabilities": [
+    "core:api@1",
+    "core:kv@1",
+    "net:http@1"
+  ],
+  "scopes": [],
+  "delegated_scopes": [
+    "mail:read"
+  ],
+  "allowed_hosts": [
+    "*"
+  ],
+  "events": [],
+  "hooks": [],
+  "backend_hooks": [],
+  "routes": [],
+  "providers": {
+    "ai_tasks": [
+      {
+        "task_type": "summary@1",
+        "supported_localities": [
+          "local",
+          "cloud"
+        ],
+        "cost_unit": "token"
+      },
+      {
+        "task_type": "translate@1",
+        "supported_localities": [
+          "local",
+          "cloud"
+        ],
+        "cost_unit": "token"
+      },
+      {
+        "task_type": "improve@1",
+        "supported_localities": [
+          "local",
+          "cloud"
+        ],
+        "cost_unit": "token"
+      },
+      {
+        "task_type": "draft@1",
+        "supported_localities": [
+          "local",
+          "cloud"
+        ],
+        "cost_unit": "token"
+      },
+      {
+        "task_type": "classify@1",
+        "supported_localities": [
+          "local",
+          "cloud"
+        ],
+        "cost_unit": "token"
+      },
+      {
+        "task_type": "risk@1",
+        "supported_localities": [
+          "local",
+          "cloud"
+        ],
+        "cost_unit": "token"
+      }
+    ]
+  },
+  "registered_at": "2026-12-18T08:00:51Z",
+  "release_notes": {
+    "zh-CN": {
+      "summary": "按请求语言生成邮件摘要，支持分语言复用。",
+      "upgrade_steps": "无需额外操作。"
+    },
+    "en": {
+      "summary": "Generate mail summaries in the requested language with language-specific reuse.",
+      "upgrade_steps": "No additional steps."
+    }
+  },
+  "requires_manual_action": false,
+  "permission_snapshot": {
+    "delegated_scopes": [
+      "mail:read"
+    ],
+    "host_capabilities": [
+      "core:api@1",
+      "core:kv@1",
+      "net:http@1"
+    ],
+    "allowed_hosts": [
+      "*"
+    ],
+    "provider_access": [
+      "ai.task@1:summary@1:local",
+      "ai.task@1:summary@1:cloud",
+      "ai.task@1:translate@1:local",
+      "ai.task@1:translate@1:cloud",
+      "ai.task@1:improve@1:local",
+      "ai.task@1:improve@1:cloud",
+      "ai.task@1:draft@1:local",
+      "ai.task@1:draft@1:cloud",
+      "ai.task@1:classify@1:local",
+      "ai.task@1:classify@1:cloud",
+      "ai.task@1:risk@1:local",
+      "ai.task@1:risk@1:cloud"
+    ]
+  }
+}

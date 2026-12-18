@@ -1,0 +1,112 @@
+{
+  "version": "4.0.1",
+  "digest": "sha256:8501b469f70f1e78b804efd2254d7e67ec9ee94d5f963cc62ff04ae4df685736",
+  "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v4.0.1/urmail-ai.urplug",
+  "signature": "1aqrRuwXTMkvStAFcMHwRyDoTSRUuHgRKfm526+NNC9ZiEmq0MyHpJwHnaMJF5DqbgtxzXD0cvuSANtaW0UdAA==",
+  "published_at": "2026-12-11T01:37:29Z",
+  "compatibility": {
+    "host_abi": "^3.0.0",
+    "host_api": "^1.0.0",
+    "core_sdk": "^3.0.0",
+    "urmail_version": ">=2.0.0 <3.0.0",
+    "tested_up_to": "2.0.1",
+    "ui_contract": 2
+  },
+  "manifest_schema": 5,
+  "host_capabilities": [
+    "core:api@1",
+    "core:kv@1",
+    "net:http@1"
+  ],
+  "scopes": [],
+  "delegated_scopes": [
+    "mail:read"
+  ],
+  "allowed_hosts": [
+    "*"
+  ],
+  "events": [],
+  "hooks": [],
+  "backend_hooks": [],
+  "routes": [],
+  "providers": {
+    "ai_tasks": [
+      {
+        "task_type": "summary@1",
+        "supported_localities": [
+          "local",
+          "cloud"
+        ],
+        "cost_unit": "token"
+      },
+      {
+        "task_type": "translate@1",
+        "supported_localities": [
+          "local",
+          "cloud"
+        ],
+        "cost_unit": "token"
+      },
+      {
+        "task_type": "improve@1",
+        "supported_localities": [
+          "local",
+          "cloud"
+        ],
+        "cost_unit": "token"
+      },
+      {
+        "task_type": "draft@1",
+        "supported_localities": [
+          "local",
+          "cloud"
+        ],
+        "cost_unit": "token"
+      },
+      {
+        "task_type": "classify@1",
+        "supported_localities": [
+          "local",
+          "cloud"
+        ],
+        "cost_unit": "token"
+      },
+      {
+        "task_type": "risk@1",
+        "supported_localities": [
+          "local",
+          "cloud"
+        ],
+        "cost_unit": "token"
+      }
+    ]
+  },
+  "registered_at": "2026-12-11T01:38:56Z",
+  "permission_snapshot": {
+    "delegated_scopes": [
+      "mail:read"
+    ],
+    "host_capabilities": [
+      "core:api@1",
+      "core:kv@1",
+      "net:http@1"
+    ],
+    "allowed_hosts": [
+      "*"
+    ],
+    "provider_access": [
+      "ai.task@1:summary@1:local",
+      "ai.task@1:summary@1:cloud",
+      "ai.task@1:translate@1:local",
+      "ai.task@1:translate@1:cloud",
+      "ai.task@1:improve@1:local",
+      "ai.task@1:improve@1:cloud",
+      "ai.task@1:draft@1:local",
+      "ai.task@1:draft@1:cloud",
+      "ai.task@1:classify@1:local",
+      "ai.task@1:classify@1:cloud",
+      "ai.task@1:risk@1:local",
+      "ai.task@1:risk@1:cloud"
+    ]
+  }
+}

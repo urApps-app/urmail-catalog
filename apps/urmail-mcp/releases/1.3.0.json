@@ -1,0 +1,177 @@
+{
+  "version": "1.3.0",
+  "digest": "sha256:12079f19c8d3e0c6427c15c16c82e8367a53ed9d3d9369bc1bb038edf3d445f7",
+  "download_url": "https://github.com/urApps-app/urmail-plugin-mcp/releases/download/v1.3.0/urmail-mcp.urplug",
+  "signature": "i9UPPDkxf9ka6umE83uDN9X9nCzrJaXSYPwdqcxIw92cPuaKvhkhf2oqWzhpycQn2fiDMwArzss90t4l+zVSCw==",
+  "published_at": "2026-12-18T05:38:49Z",
+  "compatibility": {
+    "host_abi": "^3.1.0",
+    "host_api": "^1.0.0",
+    "core_sdk": "^3.0.0",
+    "urmail_version": ">=2.13.0 <3.0.0",
+    "tested_up_to": "2.13.0",
+    "ui_contract": 2
+  },
+  "manifest_schema": 5,
+  "host_capabilities": [
+    "core:api@1",
+    "core:kv@1",
+    "core:mail@1",
+    "core:workspace@1",
+    "core:app_tools@1",
+    "core:collections@1"
+  ],
+  "scopes": [
+    "mail:read",
+    "mail:write",
+    "mail:draft",
+    "mail:send",
+    "mail:delete",
+    "workspace.calendar:read",
+    "workspace.calendar:write",
+    "workspace.calendar:delete",
+    "workspace.contacts:read",
+    "workspace.contacts:write",
+    "workspace.contacts:delete",
+    "workspace.directory:read",
+    "workspace.tasks:read",
+    "workspace.tasks:write",
+    "workspace.tasks:delete",
+    "workspace.notes:read",
+    "workspace.notes:write",
+    "workspace.notes:delete",
+    "app_tools:call",
+    "collections:read",
+    "collections:write"
+  ],
+  "delegated_scopes": [
+    "mail:read",
+    "mail:write",
+    "mail:draft",
+    "mail:send",
+    "mail:delete",
+    "workspace.calendar:read",
+    "workspace.calendar:write",
+    "workspace.calendar:delete",
+    "workspace.contacts:read",
+    "workspace.contacts:write",
+    "workspace.contacts:delete",
+    "workspace.directory:read",
+    "workspace.tasks:read",
+    "workspace.tasks:write",
+    "workspace.tasks:delete",
+    "workspace.notes:read",
+    "workspace.notes:write",
+    "workspace.notes:delete",
+    "app_tools:call",
+    "collections:read",
+    "collections:write"
+  ],
+  "allowed_hosts": [],
+  "events": [],
+  "hooks": [],
+  "backend_hooks": [],
+  "routes": [],
+  "providers": {
+    "nav": [
+      {
+        "id": "mcp",
+        "label_key": "plugin.urmail_mcp.nav.title",
+        "page": "ui/app.html",
+        "icon": "plug"
+      }
+    ],
+    "ui_actions": [
+      {
+        "point": "settings.tabs",
+        "id": "mcp-settings",
+        "label_key": "plugin.urmail_mcp.nav.title",
+        "page": "ui/app.html"
+      }
+    ],
+    "ext": {
+      "mcp.server@1": [
+        {
+          "id": "mcp",
+          "protocol_versions": [
+            "2025-03-26",
+            "2024-11-05"
+          ],
+          "timeout_ms": 30000
+        }
+      ]
+    }
+  },
+  "registered_at": "2026-12-18T05:40:15Z",
+  "release_notes": {
+    "zh-CN": {
+      "summary": "支持任务按日期和时区设置截止时间。",
+      "upgrade_steps": "无需额外操作。"
+    },
+    "en": {
+      "summary": "Support date-based task deadlines with time zones.",
+      "upgrade_steps": "No additional steps."
+    }
+  },
+  "requires_manual_action": false,
+  "permission_snapshot": {
+    "scopes": [
+      "mail:read",
+      "mail:write",
+      "mail:draft",
+      "mail:send",
+      "mail:delete",
+      "workspace.calendar:read",
+      "workspace.calendar:write",
+      "workspace.calendar:delete",
+      "workspace.contacts:read",
+      "workspace.contacts:write",
+      "workspace.contacts:delete",
+      "workspace.directory:read",
+      "workspace.tasks:read",
+      "workspace.tasks:write",
+      "workspace.tasks:delete",
+      "workspace.notes:read",
+      "workspace.notes:write",
+      "workspace.notes:delete",
+      "app_tools:call",
+      "collections:read",
+      "collections:write"
+    ],
+    "delegated_scopes": [
+      "mail:read",
+      "mail:write",
+      "mail:draft",
+      "mail:send",
+      "mail:delete",
+      "workspace.calendar:read",
+      "workspace.calendar:write",
+      "workspace.calendar:delete",
+      "workspace.contacts:read",
+      "workspace.contacts:write",
+      "workspace.contacts:delete",
+      "workspace.directory:read",
+      "workspace.tasks:read",
+      "workspace.tasks:write",
+      "workspace.tasks:delete",
+      "workspace.notes:read",
+      "workspace.notes:write",
+      "workspace.notes:delete",
+      "app_tools:call",
+      "collections:read",
+      "collections:write"
+    ],
+    "host_capabilities": [
+      "core:api@1",
+      "core:kv@1",
+      "core:mail@1",
+      "core:workspace@1",
+      "core:app_tools@1",
+      "core:collections@1"
+    ],
+    "provider_access": [
+      "ui.action@1:settings.tabs:mcp-settings",
+      "ext:mcp.server@1:mcp:2024-11-05,2025-03-26:30000"
+    ]
+  }
+}

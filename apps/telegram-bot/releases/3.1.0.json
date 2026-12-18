@@ -1,0 +1,86 @@
+{
+  "version": "3.1.0",
+  "digest": "sha256:8489b86af0c660a58900c51f3967d19ed1c4d1ee955ed8e1446fb6f8d089290e",
+  "download_url": "https://github.com/urApps-app/urmail-plugin-telegram-bot/releases/download/v3.1.0/telegram-bot.urplug",
+  "signature": "dzP71qa7AVWxAYhXQQW8VANkBgPXaf8xgsXPxTvoKgs14ydEqbpzZYfdNtUaokCQJJXqq7em+aeMgIFeGoTxBg==",
+  "published_at": "2026-12-10T13:47:15Z",
+  "compatibility": {
+    "host_abi": "^2.0.0",
+    "host_api": "^1.0.0",
+    "core_sdk": "^2.0.0",
+    "urmail_version": ">=1.0.0 <2.0.0",
+    "tested_up_to": "1.2.0",
+    "ui_contract": 1
+  },
+  "host_capabilities": [
+    "core:api@1",
+    "core:kv@1",
+    "net:http@1"
+  ],
+  "scopes": [
+    "ops:read"
+  ],
+  "delegated_scopes": [
+    "mail:read",
+    "mail:send",
+    "auth:challenge:respond"
+  ],
+  "allowed_hosts": [
+    "api.telegram.org"
+  ],
+  "events": [
+    "message.received.v1",
+    "auth.login_failed_anomaly.v1",
+    "auth.login_challenge.v1",
+    "domain.dns_error.v1",
+    "quota.warning.v1",
+    "bounce_rate.high.v1",
+    "backup.failed.v1"
+  ],
+  "hooks": [],
+  "backend_hooks": [],
+  "routes": [
+    "/webhook",
+    "/app",
+    "/app/api"
+  ],
+  "render_mode": "esm",
+  "ui": {
+    "entry": "dist/index.mjs"
+  },
+  "registered_at": "2026-12-10T13:48:28Z",
+  "permission_snapshot": {
+    "scopes": [
+      "ops:read"
+    ],
+    "delegated_scopes": [
+      "mail:read",
+      "mail:send",
+      "auth:challenge:respond"
+    ],
+    "host_capabilities": [
+      "core:api@1",
+      "core:kv@1",
+      "net:http@1"
+    ],
+    "allowed_hosts": [
+      "api.telegram.org"
+    ],
+    "routes": [
+      "http /webhook",
+      "static /app",
+      "static /app script-src https://telegram.org",
+      "http /app/api"
+    ],
+    "provider_access": [
+      "event.subscribe@1:message.received.v1",
+      "event.subscribe@1:auth.login_failed_anomaly.v1",
+      "event.subscribe@1:auth.login_challenge.v1",
+      "event.subscribe@1:domain.dns_error.v1",
+      "event.subscribe@1:quota.warning.v1",
+      "event.subscribe@1:bounce_rate.high.v1",
+      "event.subscribe@1:backup.failed.v1"
+    ]
+  },
+  "manifest_schema": 4
+}

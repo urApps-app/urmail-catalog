@@ -1,0 +1,14 @@
+{
+  "1.2.1": {
+    "status": "quarantined",
+    "status_reason": "archive_digest_mismatch",
+    "status_changed_at": "2026-12-18T10:30:00Z",
+    "observed_digest": "sha256:326642132a92590dfa9c82108a6bac2ba648d8a704adfc416cb62e5ac57bea99"
+  },
+  "1.1.3": {
+    "status": "quarantined",
+    "status_reason": "archive_digest_mismatch",
+    "status_changed_at": "2026-12-18T10:30:00Z",
+    "observed_digest": "sha256:f4df22b72e697bc16fd872abcffad44e9a1fcf917c5332a118100cce199a92ed"
+  }
+}

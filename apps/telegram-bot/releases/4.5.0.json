@@ -1,0 +1,107 @@
+{
+  "version": "4.5.0",
+  "digest": "sha256:4d2eaa9c77f7064ae3ae2c0df51095c5642136884c0ae0e568ec5f20481be02a",
+  "download_url": "https://github.com/urApps-app/urmail-plugin-telegram-bot/releases/download/v4.5.0/telegram-bot.urplug",
+  "signature": "h0ev8thMxCNxEHW+CknFrOi6FUQp5zGPGQmO/YhQ57yKAjNFFbJq/VmpejTS9GYKSoPDcJy0jzJzalQBsoprCA==",
+  "published_at": "2026-12-17T17:18:15Z",
+  "compatibility": {
+    "host_abi": "^3.0.0",
+    "host_api": "^1.0.0",
+    "core_sdk": "^3.0.0",
+    "urmail_version": ">=2.12.0 <3.0.0",
+    "tested_up_to": "2.12.0",
+    "ui_contract": 2
+  },
+  "manifest_schema": 5,
+  "host_capabilities": [
+    "core:api@1",
+    "core:kv@1",
+    "net:http@1"
+  ],
+  "scopes": [
+    "ops:read"
+  ],
+  "delegated_scopes": [
+    "mail:read",
+    "mail:send",
+    "mail:write",
+    "auth:challenge:respond"
+  ],
+  "allowed_hosts": [
+    "api.telegram.org"
+  ],
+  "events": [],
+  "hooks": [],
+  "backend_hooks": [],
+  "routes": [
+    "/webhook",
+    "/app",
+    "/app/api"
+  ],
+  "providers": {
+    "notification_channels": [
+      {
+        "id": "telegram",
+        "label_key": "plugin.telegram-bot.user_section.notifications",
+        "binding_schema": {
+          "type": "object"
+        }
+      }
+    ],
+    "event_subscriptions": [
+      {
+        "event": "auth.login_failed_anomaly.v1"
+      },
+      {
+        "event": "auth.login_challenge.v1"
+      },
+      {
+        "event": "domain.dns_error.v1"
+      },
+      {
+        "event": "quota.warning.v1"
+      },
+      {
+        "event": "bounce_rate.high.v1"
+      },
+      {
+        "event": "backup.failed.v1"
+      }
+    ]
+  },
+  "registered_at": "2026-12-17T17:19:59Z",
+  "permission_snapshot": {
+    "scopes": [
+      "ops:read"
+    ],
+    "delegated_scopes": [
+      "mail:read",
+      "mail:send",
+      "mail:write",
+      "auth:challenge:respond"
+    ],
+    "host_capabilities": [
+      "core:api@1",
+      "core:kv@1",
+      "net:http@1"
+    ],
+    "allowed_hosts": [
+      "api.telegram.org"
+    ],
+    "routes": [
+      "http /webhook",
+      "sandbox /app",
+      "sandbox /app bridge /app/api",
+      "http /app/api"
+    ],
+    "provider_access": [
+      "event.subscribe@1:auth.login_failed_anomaly.v1",
+      "event.subscribe@1:auth.login_challenge.v1",
+      "event.subscribe@1:domain.dns_error.v1",
+      "event.subscribe@1:quota.warning.v1",
+      "event.subscribe@1:bounce_rate.high.v1",
+      "event.subscribe@1:backup.failed.v1",
+      "notification.channel@1:telegram"
+    ]
+  }
+}

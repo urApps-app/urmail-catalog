@@ -1,0 +1,29 @@
+{
+  "version": "3.0.1",
+  "digest": "sha256:da25c7a625327c13484da530dd5dfad9ee2aa12e484a7b41ef67eb9b03fe882c",
+  "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v3.0.1/urmail-ai.urplug",
+  "signature": "RT1cFRJ0yWdFgEkVlANCRIdliA7RPjKQSAfSs0UJzPvivE8nOnL7llx7p9EaWS5yISpwYnFBBhPuu18Xm5FpBA==",
+  "published_at": "2026-12-09T15:39:12Z",
+  "compatibility": {
+    "host_abi": "^2.0.0",
+    "host_api": "^1.0.0",
+    "core_sdk": "^2.0.0",
+    "urmail_version": ">=1.0.0 <2.0.0",
+    "tested_up_to": "1.2.0"
+  },
+  "host_capabilities": [
+    "core:api@1",
+    "core:kv@1",
+    "net:http@1"
+  ],
+  "scopes": [],
+  "delegated_scopes": [
+    "mail:read"
+  ],
+  "allowed_hosts": [
+    "*"
+  ],
+  "hooks": [],
+  "routes": [],
+  "registered_at": "2026-12-10T01:40:27Z"
+}

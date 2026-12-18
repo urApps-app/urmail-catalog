@@ -1,0 +1,30 @@
+{
+  "version": "1.3.1",
+  "digest": "sha256:db1f8732a8b3ec48a4fb1374481878bf696a2228107160ccefc7d29a027d2f21",
+  "download_url": "https://github.com/urApps-app/urmail-plugin-external-mail/releases/download/v1.3.1/external-mail.urplug",
+  "signature": "PFZF+kMhybnQDHfxcO5NaO9ZMYxd7FtWjJam6A3G+f57TzTEREyoIljfNW8aSRi3b//ssmIh/8zrS8DLg/4dAQ==",
+  "published_at": "2026-12-08T08:35:54Z",
+  "compatibility": {
+    "host_abi": "^2.0.0",
+    "host_api": "^1.0.0",
+    "urmail_version": ">=1.0.0 <2.0.0",
+    "tested_up_to": "1.0.0"
+  },
+  "host_capabilities": [
+    "core:api@1",
+    "core:kv@1",
+    "net:http@1",
+    "net:imap_smtp@1"
+  ],
+  "scopes": [],
+  "delegated_scopes": [
+    "mail:read",
+    "mail:write"
+  ],
+  "allowed_hosts": [
+    "*"
+  ],
+  "hooks": [],
+  "routes": [],
+  "registered_at": "2026-12-08T08:33:38Z"
+}

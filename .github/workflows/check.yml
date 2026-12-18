@@ -1,0 +1,37 @@
+name: Review catalog inputs
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          repository: urApps-app/urmail
+          ref: dca800353d96f6d0269975386d14ccb2823846b2
+          path: .urmail-src
+          persist-credentials: false
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
+        with:
+          go-version-file: .urmail-src/go.mod
+      - name: Compile verifier and catalog tools
+        run: |
+          mkdir .urmail-src/cmd/verify-package
+          cp scripts/verify-package.go .urmail-src/cmd/verify-package/
+          cd .urmail-src
+          go build -o "$RUNNER_TEMP/urmailctl" ./cmd/urmailctl
+          go build -o "$RUNNER_TEMP/verify-package" ./cmd/verify-package
+      - name: Validate source records and offline projections
+        run: |
+          shellcheck scripts/publish.sh
+          URMAILCTL="$RUNNER_TEMP/urmailctl" python3 -m unittest discover -s tests -v
+          python3 scripts/build-catalog.py --check --urmailctl "$RUNNER_TEMP/urmailctl"

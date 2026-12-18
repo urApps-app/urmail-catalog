@@ -1,0 +1,59 @@
+{
+  "version": "3.0.4",
+  "digest": "sha256:080b17ad4e5eed0ec7742f0459599d0a7cd69d9c3b8f16f7597790a04537869b",
+  "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v3.0.4/urmail-ai.urplug",
+  "signature": "Lcp0cj7Tmj7k+YgI0uToBYbl511wMhEaRwdPFfzHS/oEslr8MVdh+U+L2Wq/EF4QtdcmfN6K9TiGZaipUqgMBw==",
+  "published_at": "2026-12-10T04:14:52Z",
+  "compatibility": {
+    "host_abi": "^2.0.0",
+    "host_api": "^1.0.0",
+    "core_sdk": "^2.0.0",
+    "urmail_version": ">=1.0.0 <2.0.0",
+    "tested_up_to": "1.2.0"
+  },
+  "host_capabilities": [
+    "core:api@1",
+    "core:kv@1",
+    "net:http@1"
+  ],
+  "scopes": [],
+  "delegated_scopes": [],
+  "allowed_hosts": [
+    "*"
+  ],
+  "hooks": [],
+  "routes": [],
+  "registered_at": "2026-12-10T04:15:57Z",
+  "permission_snapshot": {
+    "host_capabilities": [
+      "core:api@1",
+      "core:kv@1",
+      "net:http@1"
+    ],
+    "allowed_hosts": [
+      "*"
+    ],
+    "backend_hooks": [
+      {
+        "hook": "mail.message.render_meta",
+        "type": "filter",
+        "priority": 20,
+        "timeout_ms": 500
+      }
+    ]
+  },
+  "manifest_schema": 4,
+  "events": [],
+  "backend_hooks": [
+    {
+      "hook": "mail.message.render_meta",
+      "type": "filter",
+      "priority": 20,
+      "security_critical": false
+    }
+  ],
+  "render_mode": "esm",
+  "ui": {
+    "entry": "dist/index.mjs"
+  }
+}
