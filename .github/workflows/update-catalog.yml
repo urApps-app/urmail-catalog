@@ -47,7 +47,7 @@ permissions:
 env:
   # Immutable urmailctl source commit (v2.15.4). Never use a mutable tag or
   # branch here; update the full SHA deliberately after review.
-  URMAILCTL_REF: f006724b2b630c30d9536d92d904fe26909d4413
+  URMAILCTL_REF: e6a72ab0b7a5b8f9633b0c2038f79fecacafb203
 
 jobs:
   update-catalog:
