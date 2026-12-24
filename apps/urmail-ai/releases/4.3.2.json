@@ -1,0 +1,123 @@
+{
+  "version": "4.3.2",
+  "digest": "sha256:d846ea817674a6396495f9d8607d90cab987a8de96815934ac0b5f5d7038b7c2",
+  "download_url": "https://github.com/urApps-app/urmail-plugin-ai/releases/download/v4.3.2/urmail-ai.urplug",
+  "signature": "HESz94jTGTGVh42hyBAs3WRdRUFH0a6GtWKpp3x7sSCxKK1LPGYDVwAIC9TSefLtfTE1p+U7Gzgln9TGCL5wAw==",
+  "published_at": "2026-12-24T08:13:07Z",
+  "compatibility": {
+    "host_abi": "^3.0.0",
+    "host_api": "^1.0.0",
+    "core_sdk": "^3.0.0",
+    "urmail_version": ">=2.0.0 <3.0.0",
+    "tested_up_to": "2.16.0",
+    "ui_contract": 2
+  },
+  "manifest_schema": 5,
+  "host_capabilities": [
+    "core:api@1",
+    "core:kv@1",
+    "net:http@1"
+  ],
+  "scopes": [],
+  "delegated_scopes": [
+    "mail:read"
+  ],
+  "allowed_hosts": [
+    "*"
+  ],
+  "events": [],
+  "hooks": [],
+  "backend_hooks": [],
+  "routes": [],
+  "providers": {
+    "ai_tasks": [
+      {
+        "task_type": "summary@1",
+        "supported_localities": [
+          "local",
+          "cloud"
+        ],
+        "cost_unit": "token"
+      },
+      {
+        "task_type": "translate@1",
+        "supported_localities": [
+          "local",
+          "cloud"
+        ],
+        "cost_unit": "token"
+      },
+      {
+        "task_type": "improve@1",
+        "supported_localities": [
+          "local",
+          "cloud"
+        ],
+        "cost_unit": "token"
+      },
+      {
+        "task_type": "draft@1",
+        "supported_localities": [
+          "local",
+          "cloud"
+        ],
+        "cost_unit": "token"
+      },
+      {
+        "task_type": "classify@1",
+        "supported_localities": [
+          "local",
+          "cloud"
+        ],
+        "cost_unit": "token"
+      },
+      {
+        "task_type": "risk@1",
+        "supported_localities": [
+          "local",
+          "cloud"
+        ],
+        "cost_unit": "token"
+      }
+    ]
+  },
+  "release_notes": {
+    "zh-CN": {
+      "summary": "适配 urMail v2.16.0 并同步签名工具链。已有模型配置、授权与费用限制不变。",
+      "upgrade_steps": "无需额外操作"
+    },
+    "en": {
+      "summary": "Verify compatibility with urMail v2.16.0 and align signing toolchain. Model settings, consent and budget limits are unchanged.",
+      "upgrade_steps": "None"
+    }
+  },
+  "requires_manual_action": false,
+  "registered_at": "2026-12-24T08:14:47Z",
+  "permission_snapshot": {
+    "delegated_scopes": [
+      "mail:read"
+    ],
+    "host_capabilities": [
+      "core:api@1",
+      "core:kv@1",
+      "net:http@1"
+    ],
+    "allowed_hosts": [
+      "*"
+    ],
+    "provider_access": [
+      "ai.task@1:summary@1:local",
+      "ai.task@1:summary@1:cloud",
+      "ai.task@1:translate@1:local",
+      "ai.task@1:translate@1:cloud",
+      "ai.task@1:improve@1:local",
+      "ai.task@1:improve@1:cloud",
+      "ai.task@1:draft@1:local",
+      "ai.task@1:draft@1:cloud",
+      "ai.task@1:classify@1:local",
+      "ai.task@1:classify@1:cloud",
+      "ai.task@1:risk@1:local",
+      "ai.task@1:risk@1:cloud"
+    ]
+  }
+}
